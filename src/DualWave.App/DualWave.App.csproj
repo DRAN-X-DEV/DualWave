@@ -9,8 +9,8 @@
     <RootNamespace>DualWave.App</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\..\assets\branding\dualwave.ico</ApplicationIcon>
-    <Version>0.9.0-beta.5</Version>
-    <InformationalVersion>0.9.0-beta.5</InformationalVersion>
+    <Version>0.9.0-beta.6</Version>
+    <InformationalVersion>0.9.0-beta.6</InformationalVersion>
     <AssemblyTitle>DualWave</AssemblyTitle>
     <Company>DualWave</Company>
     <Product>DualWave</Product>

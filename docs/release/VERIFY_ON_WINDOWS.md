@@ -6,7 +6,7 @@ Lite-mode steps keep the installed cable and use `--force-lite`.
 
 ## 1. Build and automated checks
 
-From the repository root, with the .NET 8 SDK installed:
+From the repository root, with the SDK pinned in `global.json` installed:
 
 ```powershell
 dotnet build DualWave.sln -c Release
@@ -31,9 +31,9 @@ build, endpoint list/formats, verdicts, and metric time series.
 ## 2. First-run setup (manual)
 
 1. Start `DualWave.exe` with a clean `%AppData%\DualWave` folder if possible.
-2. Confirm the welcome/setup wizard appears, select the Realtek laptop speakers and the
-   Croma speaker, and finish.
-3. Confirm the cable is selected as the Windows default output and that the laptop speaker
+2. Confirm Home opens. In Settings, select the Realtek laptop speakers and the
+   Croma speaker.
+3. Record the original Windows default output for each role before launch and check that the laptop speaker
    is not muted by Windows.
 4. Play a familiar music track. Confirm sound comes from **both** the laptop and the Croma.
 5. In the speaker sheet, adjust each output's volume, mute, and solo. Confirm the meters
@@ -127,3 +127,17 @@ results as a substitute for listening to the two speakers together.
 The renamed solution passed the Release quality gate on 2026-12-08 with 145 Core and 27 Windows tests. The Windows endpoint probe completed on the local host and reported Bluetooth, built-in and other endpoints. Enumeration establishes that Windows exposes these devices. It does not verify two-output playback, acoustics or recovery.
 
 The previous Realtek and Croma results are historical. Run paired playback, volume, calibration and disconnect tests for wired, USB, HDMI, DisplayPort, headphone, soundbar and wireless combinations before adding compatibility claims. Verify clean install, upgrade, uninstall and default restoration in an isolated Windows profile.
+
+## Exact-candidate beta acceptance
+
+Record the source SHA, ZIP and installer SHA-256, Windows edition and build, device models and profiles, mix formats, test start time, and result for each step. Preserve the original audio defaults for the Multimedia, Console and Communications roles. Share redacted diagnostics and timing measurements.
+
+1. On Realtek + Croma, start at a comfortable level. Compare two familiar local tracks with native Windows playback at matched loudness. Turn each output from low to normal, mute and unmute it, and raise it in small steps to the highest comfortable clean level. Record any echo, distortion, clipping, crackle, interruption or unexpected change in the other output.
+2. Play a repeating click and record both speakers, equidistant from a microphone. Record the difference between the two click peaks with automatic alignment and after manual adjustment. Repeat after 60 minutes of music. Record the worst audible dropout, skew change, underruns, capture gaps and resyncs.
+3. With playback active, disconnect and reconnect each output separately. Change a playback endpoint from 44.1 kHz to 48 kHz, switch Windows defaults, swap DualWave outputs, then sleep and resume Windows. Record the time until sound returns, whether the other output keeps playing, and whether the app needs a restart.
+4. Verify the original Windows defaults after tray Exit. Use Task Manager to end DualWave during routing, then verify the watchdog or next launch restores the original defaults. Repeat in the optional virtual-cable mode where available.
+5. Repeat playback and reconnect on a second pair, ideally USB + Bluetooth or wired + wired. For each pair report whether independent volume, timing and recovery behave as expected.
+6. On a clean Windows 11 x64 VM snapshot with networking disconnected, confirm that no desktop runtime is installed separately. Use a standard user. Verify the package hashes, then install, open Home and confirm settings persist across exit. Extract the full portable ZIP into a separate folder and launch it.
+7. Restore the VM snapshot, install the preceding compatible beta, and set a visible preference. Upgrade in place and confirm the preference, shortcuts and opt-in startup state. Uninstall and check that the executable, shortcuts and startup entry disappear. Verify default devices and record retained per-user settings separately.
+8. Restore the snapshot and test cancellation or an induced write failure during upgrade in the disposable guest. Confirm the prior installation still launches and the old shortcuts and settings survive. Compare the guest's driver inventory before and after all installer tests.
+9. For each mode, record five launches from process start to visible Home. Sample CPU, private working set, handle count and thread count at idle, during steady playback, and after ten reconnect cycles. Record sustained trends separately from individual spikes.

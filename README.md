@@ -22,9 +22,9 @@ Windows normally sends an app’s audio to one playback device. DualWave lets yo
 
 **[Download the source preview from GitHub Releases](https://github.com/DRAN-X-DEV/DualWave/releases)**
 
-The public preview is distributed as source code. To run DualWave today, [build it from the current source](#build-from-source). The Windows installer and portable ZIP are pending hardware playback and offline installation verification. See the [release status](docs/release/PUBLICATION_STATUS.md).
+The public preview is distributed as source code. To run DualWave today, [build it from the current source](#build-from-source). Windows binary candidates remain unpublished during deployment and physical playback qualification. See the [release status](docs/release/PUBLICATION_STATUS.md).
 
-The Windows packages are designed to include the .NET Desktop Runtime. To use a locally built package, run `DualWave-Setup-x64.exe` or extract the entire `DualWave-Portable-x64.zip` and open `DualWave.exe`.
+The Windows packages bundle the .NET Desktop Runtime for offline use. The unsigned beta installer may trigger SmartScreen or organization policy. To use a locally built package, run `DualWave-Setup-x64.exe` or extract the entire `DualWave-Portable-x64.zip` and open `DualWave.exe`.
 
 ### System requirements
 
