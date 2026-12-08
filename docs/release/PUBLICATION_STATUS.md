@@ -84,7 +84,7 @@ Historical engineering reports describe earlier local builds. Their test counts,
 machine configuration and absence of a remote are dated evidence, not current
 repository configuration. The previous local audit recorded 173 automated tests
 passing, a clean Release build and formatting check, and no NuGet advisories.
-The exported source snapshot passed `build/quality-check.ps1` on 2026-12-08:
+The exported source snapshot passed `scripts/build/quality-check.ps1` on 2026-12-08:
 
 | Check | Result |
 | --- | --- |

@@ -10,4 +10,4 @@ The public release is a source preview. The installer and portable ZIP are pendi
 
 Choose both outputs in Settings, adjust each volume, and fine-tune timing on the mirrored output. Core playback uses Windows audio. An optional virtual cable enables processing and microphone calibration across both outputs.
 
-[User guide](docs/user-guide/GETTING_STARTED.md) · [Developer docs](docs/README.md) · [Privacy](PRIVACY.md) · [MIT license](LICENSE)
+[User guide](docs/user-guide/GETTING_STARTED.md) · [Developer docs](docs/README.md) · [Privacy](docs/security/PRIVACY.md) · [MIT license](LICENSE)

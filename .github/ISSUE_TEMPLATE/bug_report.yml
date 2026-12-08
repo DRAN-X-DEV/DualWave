@@ -9,7 +9,7 @@ body:
         Thanks for reporting! Please paste the diagnostics text from
         **Settings → Advanced → Copy diagnostics** only after reviewing it.
         Remove personal paths, device identifiers, and other private information.
-        Report security vulnerabilities privately using SECURITY.md.
+        Report security vulnerabilities privately using the security policy in .github/SECURITY.md.
   - type: textarea
     id: diagnostics
     attributes:

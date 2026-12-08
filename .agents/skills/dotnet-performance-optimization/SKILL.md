@@ -26,3 +26,11 @@ description: Diagnose and improve .NET 8 performance in DualWave's engine, WPF a
 - [dotnet-counters](https://learn.microsoft.com/dotnet/core/diagnostics/dotnet-counters)
 - [dotnet-trace](https://learn.microsoft.com/dotnet/core/diagnostics/dotnet-trace)
 - Context7 `/dotnet/docs` was checked for .NET 8+ counters, allocation and trace workflows; when indexed docs lag, confirm exact commands on Microsoft Learn.
+
+## Memory, audio deadlines and size
+
+- Measure Release idle, steady playback, calibration, device recovery and UI states. Record CPU, allocation/GC, working set, callback time, packet gaps, underruns, startup and artifact sizes; compare matching hardware and workloads.
+- Keep buffers bounded and preallocated. Avoid blocking, logging, allocation, device queries, unbounded queues and busy polling on render/capture paths. Never force GC, disable safety checks or pin memory as a speculative fix.
+- Use counters for runtime trends, traces/profilers to locate cost, and WPR/ETW for Windows scheduling. BenchmarkDotNet measures isolated code; it does not establish device or Bluetooth performance.
+- Measure executable, publish directory, ZIP, installer and installed footprint separately. Preserve source/SDK/RID/publish settings. Do not enable trimming/AOT or executable packing without WPF/native compatibility, startup and security evidence.
+- Keep captures local unless sharing is explicitly authorized; redact paths and device identifiers.

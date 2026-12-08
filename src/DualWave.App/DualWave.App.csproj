@@ -22,13 +22,13 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Assets\Fonts\*.ttf" />
-    <Resource Include="Assets\dualwave.ico" />
-    <Resource Include="Assets\dualwave-256.png" />
+    <Resource Include="..\..\assets\branding\dualwave.ico" Link="Assets\dualwave.ico" />
+    <Resource Include="..\..\assets\branding\dualwave-256.png" Link="Assets\dualwave-256.png" />
     <Resource Include="Assets\tray-white-*.png" />
     <Resource Include="Assets\tray-black-*.png" />
     <None Include="..\..\src\DualWave.Core\Settings\tuning.default.json" Link="tuning.default.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\assets\branding\dualwave.svg" Link="Assets\dualwave.svg" CopyToOutputDirectory="PreserveNewest" />
     <None Include="Assets\Fonts\Inter-LICENSE.txt" Link="Inter-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="..\..\THIRD_PARTY_NOTICES.md" Link="THIRD_PARTY_NOTICES.md" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\docs\security\THIRD_PARTY_NOTICES.md" Link="THIRD_PARTY_NOTICES.md" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
