@@ -20,6 +20,12 @@ See [publication status](docs/PUBLICATION_STATUS.md),
 [report a bug](https://github.com/DRAN-X-DEV/DualWave/issues).
 Do not download installers from unofficial mirrors.
 
+## Install on Windows
+
+**[View available GitHub releases](https://github.com/DRAN-X-DEV/DualWave/releases)** (currently source only). Do not mistake a source ZIP for the Windows installer.
+
+For an existing local development checkout, the one-click `Build-Setup.cmd` entry point builds a local candidate and opens `dist/`, where the installer, portable ZIP and checksums are kept together. Double-click `dist/DualWave-Setup-x64.exe` after a successful build. End users need neither the SDK nor the build tools for a standalone installer. See [local workspace and cleanup](docs/LOCAL_WORKSPACE.md).
+
 ## Install and choose outputs
 
 The release test target is **Windows 11 x64** with two compatible playback
@@ -47,8 +53,8 @@ crackling or dropouts persist, copy diagnostics immediately after playback.
 Install the .NET SDK pinned in `global.json`. Run
 `dotnet build DualWave.sln -c Release` and `./build/quality-check.ps1` from
 the repository root. To build the local installer, install Inno Setup 6 and
-run `./build/package.ps1 -OutputDirectory artifacts/local-release` using PowerShell 7.
-Choose a fresh output directory.
+run `Build-Setup.cmd` or `./build/local-release.ps1` using PowerShell 7.
+For advanced packaging or CI, use `./build/package.ps1 -OutputDirectory artifacts/local-release` with a fresh output directory. Preview safe cache cleanup with `./build/clean-local.ps1`.
 
 Core owns routing and stereo DSP. Windows owns endpoint enumeration, capture, rendering and recovery. App owns the WPF interface. See [contributing](CONTRIBUTING.md), [Windows verification](docs/VERIFY_ON_WINDOWS.md) and [upgrade compatibility](docs/REBRANDING.md).
 
