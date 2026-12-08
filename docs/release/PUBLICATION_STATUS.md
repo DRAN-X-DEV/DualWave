@@ -17,3 +17,9 @@ The installer and portable ZIP include the .NET Desktop Runtime. There is no bun
 - Record startup, CPU, private working set and resource trends on a representative playback system. Record the exact installer and ZIP hashes, SBOM, license notices, signing state and supported device combinations.
 
 The [test procedure](VERIFY_ON_WINDOWS.md) records expected behavior. The beta remains a prerelease and requires physical compatibility and stability evidence before a stable release.
+
+## Candidate evidence — December 9, 2026
+
+The beta.6 draft matches source commit `89cd8b1eb7e164aadc692009e633549ae85ebdd7`. All 181 automated tests passed, including two new Windows regressions. The Release build reported zero warnings and errors. Formatting, NuGet advisory checks, Gitleaks, Actionlint and CycloneDX 1.5 schema validation passed. [Hosted Windows and Linux CI](https://github.com/DRAN-X-DEV/DualWave/actions/runs/48132995328) and [hosted Windows packaging](https://github.com/DRAN-X-DEV/DualWave/actions/runs/48133069528) passed.
+
+The installer is 56,840,031 bytes and the portable ZIP is 83,918,751 bytes. Their SHA-256 values and the four supporting files match the staged GitHub draft. The setup and DualWave app are unsigned. Physical playback, acoustic timing and the isolated deployment lifecycle remain required before publication.
