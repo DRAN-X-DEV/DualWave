@@ -51,13 +51,22 @@ $components = foreach ($entry in $target.GetEnumerator()) {
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'licenses/Apache-2.0.txt') -Destination $licenseDirectory
 $components = @($components) + @(@{ type = 'data'; name = 'Inter font family'; licenses = @(@{license = @{id = 'OFL-1.1'}}) })
 $product = $target.Keys | Where-Object { $_ -like 'DualWave/*' } | Select-Object -First 1
+$application = @{
+    type = 'application'
+    name = 'DualWave'
+    version = ($product -split '/', 2)[1]
+    properties = @(@{
+        name = 'dualwave:informational-version'
+        value = (Get-Item -LiteralPath (Join-Path $PublishDirectory 'DualWave.dll')).VersionInfo.ProductVersion
+    })
+}
 $bom = @{
     bomFormat = 'CycloneDX'
     specVersion = '1.5'
     version = 1
     metadata = @{
         timestamp = [DateTime]::UtcNow.ToString('o')
-        component = @{ type = 'application'; name = 'DualWave'; version = ($product -split '/',2)[1] }
+        component = $application
     }
     components = @($components | Sort-Object { $_.name })
 }

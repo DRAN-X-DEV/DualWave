@@ -2,7 +2,7 @@
 
 The current public release is source only. Check [publication status](../release/PUBLICATION_STATUS.md) for the Windows installer status.
 
-With an approved local Windows x64 package, run the installer or extract the entire portable ZIP and open `DualWave.exe`. The packaged app includes the .NET Desktop Runtime.
+With an approved local Windows x64 package, run the installer or extract the entire portable ZIP and open `DualWave.exe`. The packaged app includes the .NET Desktop Runtime. Keep the extracted files together so the executable can find the runtime and assets. Setup installs for the current user. The unsigned candidate may trigger a Windows reputation warning.
 
 1. Connect both outputs in Windows. Pair Bluetooth speakers before opening DualWave.
 2. In DualWave Settings, select both outputs. For a laptop and Bluetooth speaker, start with the laptop as primary and Bluetooth as secondary.

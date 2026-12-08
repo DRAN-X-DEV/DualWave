@@ -3,6 +3,7 @@ name: Package Windows release candidate
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
   pull_request:
     paths:
       - '.github/workflows/package.yml'
@@ -54,7 +55,7 @@ jobs:
       - name: Verify release artifacts
         run: |
           $root = 'artifacts/tag-package'
-          $expected = 'DualWave-Setup-x64.exe', 'DualWave-Portable-x64.zip'
+          $expected = 'DualWave-Setup-x64.exe', 'DualWave-Portable-x64.zip', 'DualWave.cdx.json', 'LICENSE.txt', 'THIRD_PARTY_NOTICES.md'
           $verified = foreach ($line in Get-Content "$root/SHA256SUMS.txt") {
             $hash, $file = $line -split '\s+', 2
             if ($file -notin $expected -or (Get-FileHash "$root/$file").Hash -ne $hash) {
@@ -65,9 +66,12 @@ jobs:
           foreach ($file in $expected) {
             if ($file -notin $verified) { throw "Missing release artifact: $file" }
           }
-          $bom = Get-Content "$root/publish/DualWave.cdx.json" -Raw | ConvertFrom-Json
+          $bom = Get-Content "$root/DualWave.cdx.json" -Raw | ConvertFrom-Json
           if ($bom.bomFormat -ne 'CycloneDX' -or !$bom.components) { throw 'Invalid or empty SBOM' }
-          if (!(Test-Path "$root/publish/THIRD_PARTY_NOTICES.md")) { throw 'Missing notices' }
+          $version = $bom.metadata.component.properties | Where-Object name -eq 'dualwave:informational-version'
+          if ($version.value -cne "$($bom.metadata.component.version)+$env:GITHUB_SHA") {
+            throw 'Packaged application informational version does not match the checked-out source.'
+          }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: DualWave-windows-x64
@@ -76,5 +80,6 @@ jobs:
             artifacts/tag-package/DualWave-Setup-x64.exe
             artifacts/tag-package/DualWave-Portable-x64.zip
             artifacts/tag-package/SHA256SUMS.txt
-            artifacts/tag-package/publish/DualWave.cdx.json
-            artifacts/tag-package/publish/THIRD_PARTY_NOTICES.md
+            artifacts/tag-package/DualWave.cdx.json
+            artifacts/tag-package/LICENSE.txt
+            artifacts/tag-package/THIRD_PARTY_NOTICES.md

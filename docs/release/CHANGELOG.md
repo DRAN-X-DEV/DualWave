@@ -2,6 +2,13 @@
 
 All notable changes to DualWave are documented in this file.
 
+## 0.9.0-beta.6 — Candidate
+
+- Reopen capture after Windows invalidates its stream, preserving the default device when the route stays the same.
+- Defer releasing audio resources while a stalled worker may still be using them.
+- Preserve legacy installer files until the new payload installs.
+- Verify the packaged source revision in CI and checksum all distribution assets.
+
 ## 0.9.0-beta.5 — Candidate
 
 - Open directly to Home and keep output selection in Settings.
