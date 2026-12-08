@@ -89,3 +89,20 @@ h3 { font-size: 1.12rem; line-height: 1.3; margin-bottom: 8px; }
   .detail-list, .setup { grid-template-columns: minmax(0, 1fr); }
   .download { flex-direction: column; align-items: flex-start; }
 }
+
+/* Centered download panel, responsive in both themes. */
+.download.download-centered { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; padding: clamp(28px, 5vw, 54px) 18px; border: 1px solid var(--line); }
+.download-centered h2 { font-size: clamp(1.65rem, 3vw, 2.15rem); letter-spacing: -.035em; }
+.download-centered p { margin: 0; max-width: 65ch; }
+.download-subtitle { font-size: .95rem; }
+.download-options { display: grid; justify-items: stretch; gap: 8px; width: min(100%, 290px); margin-block: 4px; }
+.download-options .button { width: 100%; border-radius: 12px; gap: 6px; font-size: .95rem; }
+.download-primary { flex-direction: column; padding: 13px 12px; }
+.download-primary span { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+.download-primary small { font-size: .73rem; font-weight: 400; }
+.download-secondary { background: transparent; color: var(--fg); border-color: var(--line); padding: 12px; }
+.download-options .button:disabled { cursor: not-allowed; opacity: .72; }
+.download-options .button:disabled:hover { opacity: .72; }
+.download-centered .download-status { font-size: .8rem; }
+.download-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; font-size: .85rem; color: var(--muted); }
+.download-release-status { font-size: .78rem; color: var(--muted); }
