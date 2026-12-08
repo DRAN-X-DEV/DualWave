@@ -2,6 +2,11 @@
 
 All notable changes to DualWave are documented in this file.
 
+## Unreleased
+
+- Added a one-click local packaging entry point and a dedicated ignored `dist/` folder for verified candidate packages.
+- Added a preview-first cleanup helper for reproducible ignored project build caches. Existing release evidence and backups are retained.
+
 ## 0.9.0-beta.3 — Candidate
 
 - Removed the Home output picker and sound-check buttons. Both output selectors remain in Settings.

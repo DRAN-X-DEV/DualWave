@@ -1,0 +1,57 @@
+# Local workspace and installer
+
+## Install an existing package
+
+Open `dist/DualWave-Setup-x64.exe` after a successful local build with
+`Build-Setup.cmd`. The portable ZIP and SHA-256 checksums are alongside it.
+The standalone installer does not require a separate .NET SDK or desktop
+runtime on the target PC. Public binary release status is tracked in
+[PUBLICATION_STATUS.md](PUBLICATION_STATUS.md).
+
+## Build a new local candidate
+
+With the pinned SDK, PowerShell 7 and Inno Setup 6 already installed, run
+`Build-Setup.cmd` from the repository root, or:
+
+```powershell
+./build/local-release.ps1 -NoOpen
+```
+
+A successful run verifies both package hashes, replaces the local `dist`
+folder, and retains the previous folder and publish evidence under
+`artifacts/local-builds/<run-id>/`. A failed build leaves the prior
+`dist` untouched unless a filesystem failure also prevents rollback;
+the stage remains available for recovery. No public release is created.
+Keep the exact candidate and its evidence until the documented release gates pass.
+
+## Clean reproducible build caches
+
+Close the IDE and any active builds. Preview first:
+
+```powershell
+./build/clean-local.ps1
+```
+
+If the preview is correct, remove only ignored project bin/obj outputs:
+
+```powershell
+./build/clean-local.ps1 -Apply
+```
+
+The next build restores these outputs. Never use a blanket `git clean -fdx`.
+The helper intentionally does not touch `artifacts`, `dist`, test evidence,
+benchmark reports, private backups, settings, tracked source or Git history.
+
+## Review legacy local artifacts separately
+
+The old AuraLink installers, dated rebrand/reliability outputs, duplicate
+portable archives and old publish directories may be obsolete. Identify the
+exact candidate version and hashes; preserve any unique hardware, security,
+licensing, installer verification or rollback evidence. Move uncertain material
+outside the active project into an archive before considering deletion. Do not
+delete a private backup just because it is ignored by Git.
+
+The root contains source projects, solution/configuration, essential legal and
+contributor documents, and the build entry point. The `artifacts` and `dist`
+directories are ignored; GitHub Releases, rather than Git-tracked executable
+files, are the distribution channel for approved packages.
