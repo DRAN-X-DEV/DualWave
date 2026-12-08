@@ -2,6 +2,15 @@
 
 All notable changes to DualWave are documented in this file.
 
+## 0.9.0-beta.3 — Candidate
+
+- Removed the Home output picker and sound-check buttons. Both output selectors remain in Settings.
+- Removed the idle render loop for the output Windows already plays in direct mode.
+- Corrected resampler bandwidth and output buffer sizing for mismatched sample rates.
+- Adjusted the estimated Bluetooth alignment delay to account for buffering on the mirrored path.
+- Added separate capture discontinuity, renderer underrun and dropped-frame diagnostics.
+- Physical playback and clean offline installation verification remain pending.
+
 ## 0.9.0-beta.2 — In development
 
 - Retargeted the application, tests, and build tools to .NET 10 LTS.

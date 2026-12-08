@@ -12,6 +12,7 @@ public sealed class WasapiLoopbackSource : IAudioCaptureSource
     private readonly EventWaitHandle _event; private readonly int _channels; private readonly int _bits; private readonly bool _float;
     private readonly float[] _channelScratch = new float[8];
     private bool _disposed;
+    private long _discontinuities;
     private IntPtr _pendingPtr; private int _pendingFrames, _pendingOffset; private bool _packetSilent;
     public WasapiLoopbackSource(string endpointId)
     {
@@ -41,6 +42,7 @@ public sealed class WasapiLoopbackSource : IAudioCaptureSource
         }
     }
     public AudioFormat Format { get; }
+    public long Discontinuities => Interlocked.Read(ref _discontinuities);
     public bool TryRead(Span<float> stereo, out int frames, out bool silent)
     {
         frames = 0; silent = false; if ((stereo.Length & 1) != 0) throw new ArgumentException("Stereo buffer required.");
@@ -50,6 +52,8 @@ public sealed class WasapiLoopbackSource : IAudioCaptureSource
             if (_capture.GetNextPacketSize() <= 0 &&
                 (!_event.WaitOne(100) || _capture.GetNextPacketSize() <= 0)) return false;
             _pendingPtr = _capture.GetBuffer(out _pendingFrames, out var flags); _pendingOffset = 0; _packetSilent = (flags & AudioClientBufferFlags.Silent) != 0;
+            if ((flags & AudioClientBufferFlags.DataDiscontinuity) != 0)
+                Interlocked.Increment(ref _discontinuities);
         }
         frames = Math.Min(Math.Min(stereo.Length / 2, _pendingFrames - _pendingOffset), 4096); silent = _packetSilent;
         var packetPtr = IntPtr.Add(_pendingPtr, _pendingOffset * _channels * (_bits / 8));

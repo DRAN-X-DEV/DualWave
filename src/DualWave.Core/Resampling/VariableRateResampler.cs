@@ -20,7 +20,8 @@ public sealed class VariableRateResampler
             for (var tap = 0; tap < Taps; tap++)
             {
                 var x = tap - 31 - frac;
-                var sinc = Math.Abs(x) < 1e-12 ? cutoff : Math.Sin(Math.PI * cutoff * x) / (Math.PI * x);
+                // cutoff is in cycles per sample (Nyquist is 0.5).
+                var sinc = Math.Abs(x) < 1e-12 ? 2 * cutoff : Math.Sin(2 * Math.PI * cutoff * x) / (Math.PI * x);
                 var z = (2.0 * tap / (Taps - 1)) - 1;
                 var win = BesselI0(kaiserBeta * Math.Sqrt(Math.Max(0, 1 - z * z))) / denom;
                 var v = sinc * win; _table[phase * Taps + tap] = (float)v; sum += v;
@@ -32,6 +33,8 @@ public sealed class VariableRateResampler
     public int InputRate { get; }
     public int OutputRate { get; }
     public double BaseRatio => (double)InputRate / OutputRate;
+    public int MaximumOutputFrames(int inputFrames) =>
+        checked((int)Math.Ceiling(inputFrames / (BaseRatio * .997)) + 1);
     public int Process(ReadOnlySpan<float> inputStereo, Span<float> outputStereo, double adjustment = 0)
     {
         if ((inputStereo.Length & 1) != 0 || (outputStereo.Length & 1) != 0) throw new ArgumentException("Stereo buffers must contain full frames.");

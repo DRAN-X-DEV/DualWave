@@ -24,12 +24,11 @@ engineering history is private and must not be merged or pushed into this reposi
 8. Download every asset without authentication and compare SHA-256 checksums.
    Update README download links only when those assets exist and have been verified.
 
-Workflow templates are stored in `.github/workflow-templates/` because the initial
-publishing credential lacks GitHub's `workflow` permission. After authorizing that
-permission, move the YAML files into `.github/workflows/`, commit and push, and
-verify their hosted runs. Until then, run the quality script locally.
-
-The release.yml template deliberately validates source only. Add a packaging job
-only after the binary gates are resolved and its artifact contents have been reviewed.
-
-Source CI was activated through the authenticated GitHub integration and passed hosted run 48053048024. The release template remains inactive.
+Source CI builds and tests on pushes and pull requests, with direct and
+transitive vulnerability auditing on Windows. A version tag that matches the
+application version starts the Windows packaging workflow. It tests the source
+and verifies the package hashes, SBOM, and notices before uploading to Actions.
+The workflow uses read-only repository permissions. A maintainer publishes the
+exact previously tested files through GitHub Releases after the offline install
+and physical playback gates pass. An Actions rebuild is evidence of buildability
+and should be tested separately if it is selected for distribution.
