@@ -10,6 +10,8 @@ All notable changes to DualWave are documented in this file.
 
 ## Unreleased
 
+- Improved search and social metadata on the project website and added clear access to the public source preview.
+
 - Added a one-click local packaging entry point and a dedicated ignored `dist/` folder for verified candidate packages.
 - Added a preview-first cleanup helper for reproducible ignored project build caches. Existing release evidence and backups are retained.
 
