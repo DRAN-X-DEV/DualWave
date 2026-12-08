@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
     <UseWPF>true</UseWPF>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -9,8 +9,8 @@
     <RootNamespace>DualWave.App</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\..\assets\branding\dualwave.ico</ApplicationIcon>
-    <Version>0.9.0-beta</Version>
-    <InformationalVersion>0.9.0-beta</InformationalVersion>
+    <Version>0.9.0-beta.2</Version>
+    <InformationalVersion>0.9.0-beta.2</InformationalVersion>
     <AssemblyTitle>DualWave</AssemblyTitle>
     <Company>DualWave</Company>
     <Product>DualWave</Product>

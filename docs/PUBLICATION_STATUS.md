@@ -1,5 +1,43 @@
 # Publication status — 2026-12-08
 
+## Standalone binary candidate
+
+The beta.2 packaging branch pins the .NET SDK to 10.0.404 and the .NET and
+Windows Desktop runtime to 10.0.15. The installer packages the self-contained
+publish directory so the runtime loads from the application directory.
+
+Microsoft's [Windows SDK redistribution list](https://learn.microsoft.com/en-us/legal/windows-sdk/redist#microsoftwindowssdknetref)
+explicitly grants redistribution of the listed unmodified
+`Microsoft.Windows.SDK.NET.Ref` files to enable WinRT calls. DualWave uses WinRT for
+Bluetooth device status, battery reporting and reconnect assistance. Packaging
+checks the two published DLLs against the restored package and rejects developer
+metadata and drivers. Clean offline install and critical functionality verification
+are required before uploading the candidate.
+
+The local candidate resolved `Microsoft.Windows.SDK.NET.Ref` 10.0.19041.57 from
+NuGet. Both published DLLs matched the files under the package's `lib/net8.0`
+byte for byte. That directory name describes the projection package layout.
+The application's runtime configuration includes only .NET and Windows Desktop
+10.0.15. The Windows Desktop pack includes `vcruntime140_cor3.dll`.
+
+| Local candidate check | Result |
+| --- | --- |
+| Release build and formatting | Passed, zero build warnings and errors |
+| Automated tests | 146 Core and 27 Windows passed |
+| Published WPF gallery startup and exit | Passed on the development PC with a nonexistent `DOTNET_ROOT` |
+| x64 installer compilation | Passed, unsigned, 56,842,453 bytes |
+| Portable archive | 83,918,205 bytes |
+| Uncompressed application payload | 207,632,268 bytes before installer bookkeeping |
+| Clean offline install, upgrade, exit recovery and uninstall | Pending an isolated Windows test machine |
+| Physical dual-output playback and synchronization | Not tested on this candidate |
+
+The installer is about 37% smaller than the previous 90,199,041-byte local
+candidate. Application-local files avoid nested single-file compression.
+Target current supported Windows 11 releases on x64. Other Windows versions
+need deployment testing before they can be advertised as supported for DualWave.
+
+## Historical source preview
+
 ## Scope
 
 The public repository is a source preview of DualWave under its existing MIT

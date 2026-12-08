@@ -2,6 +2,13 @@
 
 All notable changes to DualWave are documented in this file.
 
+## 0.9.0-beta.2 — In development
+
+- Retargeted the application, tests, and build tools to .NET 10 LTS.
+- Prepared a single offline x64 installer containing the application and its
+  local desktop runtime. The portable package contains the same application files.
+- Added checks for the bundled runtime and byte-for-byte Windows SDK projections.
+
 ## [0.9.0-beta] — 2026-12-07 (planned first public beta)
 
 - Lite-first Windows release; no VB-CABLE driver is bundled or installed

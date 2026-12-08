@@ -29,13 +29,13 @@ public sealed class WasapiRenderEndpoint : IRenderEndpoint
         if (!_event.WaitOne(2000)) return false; var available = _client.BufferSize - _client.CurrentPadding; if (available <= 0) return true;
         frames = Math.Min(frames, available); var destination = _render.GetBuffer(frames); var channels = _format.Channels;
         for (var frame = 0; frame < frames; frame++) for (var channel = 0; channel < channels; channel++)
-            {
-                var value = channel switch { 0 => stereo[frame * 2], 1 => stereo[frame * 2 + 1], _ => 0 };
-                var offset = (frame * channels + channel) * _bytesPerSample;
-                if (_isFloat) Marshal.WriteInt32(destination, offset, BitConverter.SingleToInt32Bits(value));
-                else if (_bytesPerSample == 2) Marshal.WriteInt16(destination, offset, (short)Math.Clamp((int)MathF.Round(value * 32767), short.MinValue, short.MaxValue));
-                else { var sample = Math.Clamp((int)MathF.Round(value * 8388607), -8388608, 8388607); Marshal.WriteByte(destination, offset, (byte)sample); Marshal.WriteByte(destination, offset + 1, (byte)(sample >> 8)); Marshal.WriteByte(destination, offset + 2, (byte)(sample >> 16)); }
-            }
+        {
+            var value = channel switch { 0 => stereo[frame * 2], 1 => stereo[frame * 2 + 1], _ => 0 };
+            var offset = (frame * channels + channel) * _bytesPerSample;
+            if (_isFloat) Marshal.WriteInt32(destination, offset, BitConverter.SingleToInt32Bits(value));
+            else if (_bytesPerSample == 2) Marshal.WriteInt16(destination, offset, (short)Math.Clamp((int)MathF.Round(value * 32767), short.MinValue, short.MaxValue));
+            else { var sample = Math.Clamp((int)MathF.Round(value * 8388607), -8388608, 8388607); Marshal.WriteByte(destination, offset, (byte)sample); Marshal.WriteByte(destination, offset + 1, (byte)(sample >> 8)); Marshal.WriteByte(destination, offset + 2, (byte)(sample >> 16)); }
+        }
         _render.ReleaseBuffer(frames, AudioClientBufferFlags.None); writtenFrames = frames; return true;
     }
     public void Dispose() { try { _client.Stop(); } catch { } _event.Dispose(); _render.Dispose(); _client.Dispose(); _device.Dispose(); }

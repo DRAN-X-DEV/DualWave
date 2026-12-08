@@ -6,11 +6,12 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+if ($Runtime -ne 'win-x64') { throw 'Only win-x64 is qualified by this packaging script.' }
 $root = Split-Path $PSScriptRoot -Parent
 $output = if ([string]::IsNullOrWhiteSpace($OutputDirectory)) { Join-Path $root "artifacts" } else { [IO.Path]::GetFullPath($OutputDirectory) }
 $publish = Join-Path $output "publish"
-$zip = Join-Path $output "DualWave-portable.zip"
-$setup = Join-Path $output "DualWave-Setup.exe"
+$zip = Join-Path $output "DualWave-Portable-x64.zip"
+$setup = Join-Path $output "DualWave-Setup-x64.exe"
 $iss = Join-Path $root "installer\dualwave.iss"
 
 if ((Test-Path $publish) -or (Test-Path $zip) -or (Test-Path $setup)) {
@@ -21,7 +22,7 @@ if ([string]::IsNullOrWhiteSpace($Dotnet)) {
     $dotnetCommand = Get-Command dotnet -ErrorAction SilentlyContinue
     if ($dotnetCommand) { $Dotnet = $dotnetCommand.Source }
     if ([string]::IsNullOrWhiteSpace($Dotnet)) {
-        throw "The .NET 8 SDK was not found. Install it or pass -Dotnet <path>."
+        throw "The .NET 10 SDK was not found. Install it or pass -Dotnet <path>."
     }
 }
 
@@ -31,19 +32,53 @@ New-Item -ItemType Directory -Force -Path $publish | Out-Null
 Write-Host "Publishing DualWave ($Configuration, $Runtime)..."
 & $Dotnet publish (Join-Path $root "src\DualWave.App\DualWave.App.csproj") `
     -c $Configuration -r $Runtime --self-contained true `
-    -p:PublishSingleFile=true -p:PublishReadyToRun=true `
-    -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true `
+    -p:PublishSingleFile=false -p:PublishReadyToRun=false `
     -p:DebugType=None -p:DebugSymbols=false -p:PublishReferencesSymbols=false `
     -o $publish --nologo
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 $exe = Join-Path $publish "DualWave.exe"
 if (-not (Test-Path $exe)) { throw "Publish did not produce DualWave.exe." }
-Write-Host ("Single-file executable: {0:N1} MB" -f ((Get-Item $exe).Length / 1MB))
+Write-Host ("Application executable: {0:N1} MB" -f ((Get-Item $exe).Length / 1MB))
+
+$assetsPath = Join-Path $root 'src/DualWave.App/obj/project.assets.json'
+$assets = Get-Content -LiteralPath $assetsPath -Raw | ConvertFrom-Json -AsHashtable
+$dependencyPath = Join-Path $publish 'DualWave.deps.json'
+$dependencies = Get-Content -LiteralPath $dependencyPath -Raw | ConvertFrom-Json -AsHashtable
+$projection = @($dependencies.libraries.Keys | Where-Object {
+    $_ -like 'Microsoft.Windows.SDK.NET.Ref/*' -or $_ -like 'runtimepack.Microsoft.Windows.SDK.NET.Ref/*'
+})
+if ($projection.Count -ne 1) { throw 'Expected exactly one Windows SDK projection package.' }
+$packagePath = ($projection[0] -replace '^runtimepack\.', '').ToLowerInvariant()
+$package = $assets.packageFolders.Keys | ForEach-Object { Join-Path $_ $packagePath } |
+    Where-Object { Test-Path -LiteralPath $_ -PathType Container } | Select-Object -First 1
+if (!$package) { throw "Cannot find restored package $($projection[0])." }
+foreach ($name in 'Microsoft.Windows.SDK.NET.dll', 'WinRT.Runtime.dll') {
+    $original = Join-Path $package "lib/net8.0/$name"
+    $published = Join-Path $publish $name
+    if ((Get-FileHash -LiteralPath $original).Hash -ne (Get-FileHash -LiteralPath $published).Hash) {
+        throw "Published $name differs from the redistributable package file."
+    }
+}
+Write-Host "Verified unmodified projection DLLs from $($projection[0])."
+$runtimeConfig = Get-Content -LiteralPath (Join-Path $publish 'DualWave.runtimeconfig.json') -Raw |
+    ConvertFrom-Json
+foreach ($framework in 'Microsoft.NETCore.App', 'Microsoft.WindowsDesktop.App') {
+    if (!($runtimeConfig.runtimeOptions.includedFrameworks | Where-Object {
+        $_.name -eq $framework -and $_.version -eq '10.0.15'
+    })) {
+        throw "The self-contained runtime configuration is missing $framework 10.0.15."
+    }
+}
+foreach ($path in Get-ChildItem -LiteralPath $publish -Recurse -File) {
+    if ($path.Extension -in '.pdb', '.winmd', '.lib', '.nupkg', '.sys') {
+        throw "Unexpected file in the runtime payload: $($path.Name)"
+    }
+}
 
 & (Join-Path $PSScriptRoot 'write-release-inventory.ps1') -PublishDirectory $publish `
-    -DependencyFile (Join-Path $root "src/DualWave.App/bin/$Configuration/net8.0-windows10.0.19041.0/$Runtime/DualWave.deps.json") `
-    -AssetsFile (Join-Path $root 'src/DualWave.App/obj/project.assets.json')
+    -DependencyFile $dependencyPath `
+    -AssetsFile $assetsPath
 
 Write-Host "Creating portable zip..."
 Compress-Archive -Path (Join-Path $publish "*") -DestinationPath $zip -CompressionLevel Optimal -Force
