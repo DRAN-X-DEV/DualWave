@@ -6,8 +6,7 @@
 <p align="center">
   <a href="https://dran-x-dev.github.io/DualWave/"><strong>Official website</strong></a> ·
   <a href="#download-and-installation"><strong>Source preview</strong></a> ·
-  <a href="#quick-start">Quick start</a> ·
-  <a href="https://dran-x-dev.github.io/DualWave/">Project website</a>
+  <a href="#quick-start">Quick start</a>
 </p>
 <p align="center">
   <a href="https://github.com/DRAN-X-DEV/DualWave/actions/workflows/build.yml"><img src="https://github.com/DRAN-X-DEV/DualWave/actions/workflows/build.yml/badge.svg?branch=main" alt="Build status"></a>
