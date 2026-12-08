@@ -47,7 +47,7 @@ To restore project-pinned tools, run `dotnet tool restore`. To run the local che
 - Microsoft WinApp CLI 0.8.0 was already installed and `winapp --help` succeeded. Its generic `winapp ui` command supports UI automation. The per-user `WINAPP_CLI_TELEMETRY_OPTOUT=1` preference is set.
 - WinApp CLI / WinUI skills and Windows UI automation guidance are available in the host skill catalog. DualWave is WPF, so WinUI-only project workflows are not applicable unless a migration is separately authorized.
 - Figma is the available design integration; no separate plugin named “Product Design” needed installation because that plugin is already enabled.
-- Project-specific instructions are in `AGENTS.md`. There are 21 skills under `.agents/skills/`; the router in `AGENTS.md` maps audio, DSP, Bluetooth, UI, concurrency, quality, debugging, security, dependency, packaging and release tasks.
+- Start with the [project guidance](../../.github/AGENTS.md) and its [skill directory](../../.github/.agents/skills/) when working from the repository root. Codex discovers these files automatically when started in `.github/` or one of its subdirectories.
 
 ## Not installed and why
 

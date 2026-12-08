@@ -6,7 +6,7 @@ Environment/tool inventory: `docs/development/DEVELOPMENT_SETUP.md`. Current qua
 
 ## Project skills
 
-Load the matching skill from `.agents/skills/` for its area. Combined skills retain the unique guidance of related topics:
+Load the matching skill from [the project skill directory](.agents/skills/) for its area. Run project commands from the repository root. Combined skills retain the unique guidance of related topics:
 
 - `windows-audio-engineering`: WASAPI, endpoint selection, Lite/Full routing, Bluetooth synchronization, capture/render lifecycle and recovery.
 - `audio-dsp-engineering`: filters, resampling, dynamics, calibration DSP and presets.
