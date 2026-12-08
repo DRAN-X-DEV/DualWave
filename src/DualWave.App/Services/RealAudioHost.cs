@@ -759,9 +759,10 @@ public sealed class RealAudioHost : AudioHostBase
         for (var i = 0; i < paths.Length; i++)
         {
             var d = paths[i];
-            sb.AppendLine($"  Output {i + 1}: {d.State}; FIFO {d.FifoFillMs:F1} ms; drift {d.DriftPpm:F0} ppm; xruns {d.Xruns}; resyncs {d.Resyncs}; reconnects {d.Reconnects}; strategy S{d.Strategy}; error present={!string.IsNullOrWhiteSpace(d.LastError)}");
+            sb.AppendLine($"  Output {i + 1}: {d.State}; FIFO {d.FifoFillMs:F1} ms; drift correction {d.DriftPpm:F0} ppm; ratio {d.ResamplingRatio:F6}; xruns {d.Xruns}; renderer underruns {d.RendererUnderruns}; missing frames {d.MissingFrames}; dropped frames {d.DroppedFrames}; resyncs {d.Resyncs}; reconnects {d.Reconnects}; strategy S{d.Strategy}; error present={!string.IsNullOrWhiteSpace(d.LastError)}");
         }
         sb.AppendLine($"Capture gaps: {_engine?.CaptureGaps ?? 0}");
+        sb.AppendLine($"WASAPI capture discontinuities: {_engine?.CaptureDiscontinuities ?? 0}");
         sb.AppendLine();
         sb.AppendLine("Settings:");
         sb.AppendLine($"  Preset={CurrentSettings.Preset} MasterVolume={CurrentSettings.MasterVolumePct}% Loudness={CurrentSettings.LoudnessDb} dB");

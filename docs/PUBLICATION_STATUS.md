@@ -1,5 +1,26 @@
 # Publication status — 2026-12-08
 
+## Realtek + Croma audio retest required
+
+The installed beta.2 candidate passed two-output playback, independent volume,
+stable timing and restoration of Windows defaults. The listener reported echo,
+distortion and dropouts. These are unresolved release blockers.
+
+The beta.3 test build removes the Home action buttons, avoids scheduling a render
+worker for the Windows-owned output, sizes the resampler's output for the negotiated
+rate, corrects its passband, and reports capture discontinuities, render underruns
+and dropped frames separately. For native Bluetooth it subtracts expected mirror
+buffering before adding software delay. That estimate cannot measure Bluetooth
+transport or acoustic skew. Use Settings to choose the two outputs and place the
+slower endpoint in the secondary slot in direct playback mode. Use the primary
+speaker's manual delay adjustment if the estimate is off.
+
+Repeat listening on Realtek + Croma with the same material and volume, first with
+automatic alignment and then with manual delay if needed. Copy redacted diagnostics
+after any glitch. Record both device profiles, audible echo, clipping, dropouts,
+volume response, reconnect behavior, and restoration of defaults on exit. Confirm
+the exact build separately with offline installation and uninstall in the Windows VM.
+
 ## Standalone binary candidate
 
 The beta.2 packaging branch pins the .NET SDK to 10.0.404 and the .NET and

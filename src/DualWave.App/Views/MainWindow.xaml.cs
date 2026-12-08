@@ -210,54 +210,6 @@ public partial class MainWindow : Window
 
     private async void ConnectBluetooth_Click(object sender, RoutedEventArgs e) => await _vm.ReconnectNowAsync();
 
-    private void ChooseOutputs_Click(object sender, RoutedEventArgs e)
-    {
-        var menu = new ContextMenu { PlacementTarget = (Button)sender };
-        var candidates = _vm.Host.RenderEndpoints
-            .Where(DualWave.Core.Abstractions.DeviceSelection.IsSelectable)
-            .OrderBy(endpoint => endpoint.Name)
-            .ToArray();
-        for (var slot = 0; slot < 2; slot++)
-        {
-            var index = slot;
-            var currentId = _vm.Settings.Outputs.ElementAtOrDefault(index)?.EndpointId;
-            var name = index == 0 ? _vm.LaptopName : _vm.BluetoothName;
-            var label = index == 0 ? "Primary" : "Secondary";
-            var picker = new MenuItem { Header = $"{label}: {name}", IsEnabled = candidates.Length > 0 };
-            foreach (var endpoint in candidates)
-            {
-                var isCurrent = string.Equals(endpoint.Id, currentId, StringComparison.OrdinalIgnoreCase);
-                var item = new MenuItem
-                {
-                    Header = _vm.GetEndpointDisplay(endpoint).DisplayName,
-                    ToolTip = endpoint.Name,
-                    IsCheckable = true,
-                    IsChecked = isCurrent
-                };
-                item.Click += (_, _) => _vm.ApplyEndpoint(index, endpoint.Id);
-                picker.Items.Add(item);
-            }
-            menu.Items.Add(picker);
-        }
-
-        var primary = _vm.Settings.Outputs.ElementAtOrDefault(0)?.EndpointId;
-        var secondary = _vm.Settings.Outputs.ElementAtOrDefault(1)?.EndpointId;
-        var swap = new MenuItem
-        {
-            Header = "Swap outputs",
-            IsEnabled = candidates.Any(x => x.Id == primary) && candidates.Any(x => x.Id == secondary) && primary != secondary
-        };
-        swap.Click += (_, _) => { if (secondary is not null) _vm.ApplyEndpoint(0, secondary); };
-        menu.Items.Add(swap);
-        var refresh = new MenuItem { Header = "Refresh devices" };
-        refresh.Click += (_, _) => _vm.Host.RefreshDevices();
-        menu.Items.Add(refresh);
-        menu.IsOpen = true;
-    }
-
-    private void SoundCheck_Click(object sender, RoutedEventArgs e) =>
-        ShowSheet("Sound check", new SoundCheckView(_vm));
-
     private void FixSync_Click(object sender, RoutedEventArgs e)
     {
         if (_vm.Host.IsLiteMode)

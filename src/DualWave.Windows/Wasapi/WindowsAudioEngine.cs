@@ -112,6 +112,7 @@ public sealed class WindowsAudioEngine : IDisposable
     }
 
     public long CaptureGaps => Interlocked.Read(ref _captureGaps);
+    public long CaptureDiscontinuities => (_capture as WasapiLoopbackSource)?.Discontinuities ?? 0;
     public IReadOnlyList<int> Strategies => [.. _paths.Select(path => path is null ? 0 : (int)path.Strategy)];
     public EngineParams CurrentPlan => _router.Parameters;
     public MeterBank Meters => _router.Meters;
@@ -279,7 +280,21 @@ public sealed class WindowsAudioEngine : IDisposable
     {
         var routing = Volatile.Read(ref _routing);
         var laptopRunning = Volatile.Read(ref _paths[0]) is not null;
-        var bluetoothRunning = Volatile.Read(ref _paths[1]) is not null;
+        var secondary = Volatile.Read(ref _paths[1]);
+        var bluetoothRunning = secondary is not null;
+        if (secondary?.Renderer.IsSilentSink == true && _outputs[1].Kind == EndpointKind.Bluetooth &&
+            Volatile.Read(ref _paths[0]) is { } mirrored)
+        {
+            // The native endpoint already has a head start: budget the software
+            // delay only after allowing for the mirrored pipeline's own latency.
+            routing = routing with
+            {
+                DefaultFrontDelayMs = RoutingPlan.EstimateMirrorDelay(
+                    routing.AssumedBluetoothLatencyMs, mirrored.TargetFillMs,
+                    mirrored.Renderer is WasapiOutRenderer renderer ? renderer.EstimatedQueueMs : 0,
+                    _latencyMs)
+            };
+        }
         _router.Publish(RoutingPlan.Compute(routing, laptopRunning, bluetoothRunning,
             Volatile.Read(ref _captureScalar), _captureMuted));
     }
@@ -306,7 +321,6 @@ public sealed class WindowsAudioEngine : IDisposable
                         {
                             gapReported = true;
                             Interlocked.Increment(ref _captureGaps);
-                            for (var i = 0; i < 2; i++) Volatile.Read(ref _paths[i])?.RequestReprime();
                         }
                         // A loopback event can stay signalled while no packet is available.
                         // Yield briefly so an idle desktop does not spin a core.
@@ -376,10 +390,10 @@ public sealed class WindowsAudioEngine : IDisposable
         private readonly Thread _thread;
         private readonly CancellationTokenSource _stop = new();
         private readonly float[] _primeSilence;
-        private int _reprime;
         private int _dead;
         private int _calibrationMode;
         private long _underruns, _resyncs;
+        private long _droppedFrames, _missingFrames;
         private double _adjustment;
         private int _fadeRemaining;
         private readonly int _fadeLength;
@@ -390,8 +404,8 @@ public sealed class WindowsAudioEngine : IDisposable
             var outputRate = renderer.InputFormat.SampleRate;
             _fifo = new JitterFifo(inputRate);
             _input = new float[blockFrames * 2];
-            _output = new float[blockFrames * 2 + 256];
             _resampler = new VariableRateResampler(inputRate, outputRate);
+            _output = new float[checked(_resampler.MaximumOutputFrames(blockFrames) * 2)];
             // Bluetooth runs on its own (often unstable) clock; give it more fill headroom so
             // clock drift does not drain the FIFO into an underrun. Laptop is more stable.
             _drift = new DriftController(endpoint.Kind == EndpointKind.Bluetooth ? 80 : 60);
@@ -406,11 +420,21 @@ public sealed class WindowsAudioEngine : IDisposable
 
         public RenderStrategy Strategy { get; }
         public IRenderEndpoint Renderer => _endpoint;
+        public double TargetFillMs => _endpoint.Endpoint.Kind == EndpointKind.Bluetooth ? 80 : 60;
         public bool IsDead => Volatile.Read(ref _dead) != 0 || _endpoint.IsFaulted;
 
-        public void Start() => _thread.Start();
-        public void Queue(ReadOnlySpan<float> audio) => _fifo.Write(audio, true);
-        public void RequestReprime() => Interlocked.Exchange(ref _reprime, 1);
+        // The native Windows output has no consumer clock or audio work to perform.
+        public void Start()
+        {
+            if (!_endpoint.IsSilentSink) _thread.Start();
+        }
+
+        public void Queue(ReadOnlySpan<float> audio)
+        {
+            if (_endpoint.IsSilentSink) return;
+            var dropped = audio.Length / 2 - _fifo.Write(audio, dropOldest: false);
+            if (dropped > 0) Interlocked.Add(ref _droppedFrames, dropped);
+        }
 
         /// <summary>Calibration bursts must not be discarded by the drift controller's hard resync.</summary>
         public void BeginCalibration()
@@ -420,7 +444,6 @@ public sealed class WindowsAudioEngine : IDisposable
             _fifo.Write(_primeSilence);
             _drift.Reset();
             Volatile.Write(ref _adjustment, 0);
-            Interlocked.Exchange(ref _reprime, 0);
             _fadeRemaining = 0;
         }
 
@@ -431,7 +454,6 @@ public sealed class WindowsAudioEngine : IDisposable
             _fifo.Write(_primeSilence);
             _drift.Reset();
             Volatile.Write(ref _adjustment, 0);
-            Interlocked.Exchange(ref _reprime, 0);
             _fadeRemaining = _fadeLength;
         }
 
@@ -440,23 +462,35 @@ public sealed class WindowsAudioEngine : IDisposable
             using var mmcss = MmcssScope.Enter();
             var pending = 0;
             var offset = 0;
-            var updates = 0;
+            var lastUpdate = Environment.TickCount64;
+            var fadeAfterBlock = false;
             while (!_stop.IsCancellationRequested)
             {
                 if (_endpoint.IsFaulted) { Volatile.Write(ref _dead, 1); _audioLog.TryWrite(new AudioLogEntry(Environment.TickCount64, 3, _index, 0)); break; }
-                if (Interlocked.Exchange(ref _reprime, 0) != 0)
-                {
-                    _fifo.Clear(); _fifo.Write(_primeSilence); _drift.Reset();
-                    Volatile.Write(ref _adjustment, 0); Interlocked.Increment(ref _resyncs);
-                }
                 if (pending == 0)
                 {
                     var samples = _fifo.Read(_input);
                     var availableFrames = samples;
-                    if (availableFrames < _blockFrames) { Interlocked.Increment(ref _underruns); _input.AsSpan(availableFrames * 2).Clear(); availableFrames = _blockFrames; }
+                    fadeAfterBlock = availableFrames < _blockFrames;
+                    if (fadeAfterBlock)
+                    {
+                        Interlocked.Increment(ref _underruns);
+                        Interlocked.Add(ref _missingFrames, _blockFrames - availableFrames);
+                        var ramp = Math.Min(availableFrames, Math.Max(1, _resampler.InputRate / 200));
+                        for (var i = 0; i < ramp; i++)
+                        {
+                            var frame = availableFrames - ramp + i;
+                            var gain = (ramp - 1 - i) / (float)ramp;
+                            _input[frame * 2] *= gain;
+                            _input[frame * 2 + 1] *= gain;
+                        }
+                        _input.AsSpan(availableFrames * 2).Clear();
+                        availableFrames = _blockFrames;
+                    }
                     pending = _resampler.Process(_input.AsSpan(0, availableFrames * 2), _output, Volatile.Read(ref _adjustment));
                     if (pending == 0) continue;
                     ApplyFadeIn(pending);
+                    if (fadeAfterBlock) _fadeRemaining = _fadeLength;
                     offset = 0;
                 }
                 try
@@ -466,11 +500,13 @@ public sealed class WindowsAudioEngine : IDisposable
                     if (offset >= pending) { pending = 0; offset = 0; }
                 }
                 catch { _audioLog.TryWrite(new AudioLogEntry(Environment.TickCount64, 2, _index, 0)); Thread.Sleep(250); }
-                if (++updates >= 2)
+                var now = Environment.TickCount64;
+                var elapsed = now - lastUpdate;
+                if (elapsed >= 20)
                 {
                     if (Volatile.Read(ref _calibrationMode) == 0)
                     {
-                        _drift.Update(_fifo.FillFrames * 1000.0 / _resampler.InputRate);
+                        _drift.Update(_fifo.FillFrames * 1000.0 / _resampler.InputRate, elapsed);
                         Volatile.Write(ref _adjustment, _drift.Adjustment);
                         if (_drift.NeedsResync)
                         {
@@ -478,7 +514,7 @@ public sealed class WindowsAudioEngine : IDisposable
                             Volatile.Write(ref _adjustment, 0); Interlocked.Increment(ref _resyncs);
                         }
                     }
-                    updates = 0;
+                    lastUpdate = now;
                 }
             }
         }
@@ -497,7 +533,10 @@ public sealed class WindowsAudioEngine : IDisposable
 
         public AudioPathDiagnostics GetDiagnostics(string state, long reconnects, string? lastError) =>
             new(_endpoint.Endpoint.Name, _fifo.FillFrames * 1000.0 / _resampler.InputRate, Volatile.Read(ref _adjustment) * 1_000_000,
-                Interlocked.Read(ref _underruns), Interlocked.Read(ref _resyncs), (int)Strategy, state, reconnects, lastError);
+                Interlocked.Read(ref _underruns), Interlocked.Read(ref _resyncs), (int)Strategy, state, reconnects, lastError,
+                Interlocked.Read(ref _droppedFrames), Interlocked.Read(ref _missingFrames),
+                _endpoint is WasapiOutRenderer renderer ? renderer.Underruns : 0,
+                _resampler.BaseRatio * (1 + Volatile.Read(ref _adjustment)));
 
         public void Dispose()
         {
@@ -510,4 +549,5 @@ public sealed class WindowsAudioEngine : IDisposable
 }
 
 public sealed record AudioPathDiagnostics(string Endpoint, double FifoFillMs, double DriftPpm, long Xruns, long Resyncs, int Strategy,
-    string State = "Running", long Reconnects = 0, string? LastError = null);
+    string State = "Running", long Reconnects = 0, string? LastError = null,
+    long DroppedFrames = 0, long MissingFrames = 0, long RendererUnderruns = 0, double ResamplingRatio = 1);

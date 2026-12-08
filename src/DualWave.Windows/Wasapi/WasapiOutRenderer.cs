@@ -75,6 +75,7 @@ public sealed class WasapiOutRenderer : IRenderEndpoint
     public bool IsFaulted => Volatile.Read(ref _fault) is not null;
     public Exception? Fault => Volatile.Read(ref _fault);
     public long Underruns => _provider.Underruns;
+    public double EstimatedQueueMs => _provider.TargetFrames * 1000.0 / _providerFormat.SampleRate;
 
     public bool TryWrite(ReadOnlySpan<float> interleavedStereo, int frames, out int writtenFrames)
     {
@@ -118,6 +119,7 @@ public sealed class WasapiOutRenderer : IRenderEndpoint
 
         public WaveFormat WaveFormat => _waveFormat;
         public long Underruns => Interlocked.Read(ref _underruns);
+        public int TargetFrames => _targetFrames;
 
         public int Write(ReadOnlySpan<float> stereo, int frames)
         {

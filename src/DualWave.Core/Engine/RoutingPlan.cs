@@ -141,6 +141,9 @@ public static class RoutingPlan
         return result;
     }
 
+    public static double EstimateMirrorDelay(double nativeLatencyMs, double fifoMs, double renderQueueMs, double renderBufferMs) =>
+        Math.Clamp(nativeLatencyMs - fifoMs - renderQueueMs - renderBufferMs, 0, 500);
+
     public static double LaptopDelay(RoutingConfig config, OutputRoutingConfig laptop, OutputRoutingConfig bluetooth, bool bluetoothRunning)
     {
         if (!bluetoothRunning) return 0;

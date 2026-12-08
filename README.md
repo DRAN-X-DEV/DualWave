@@ -23,7 +23,7 @@ local development builds, not an available public installer. Local packages are
 named **DualWave-Setup.exe** and **DualWave-portable.zip**; they include the runtime
 and are unsigned. Binary distribution is withheld pending the checks above.
 
-On Home, open **Choose outputs** to pick the primary and secondary devices or swap them. DualWave remembers each Windows endpoint ID. Use **Sound check** to confirm you can hear each output. Eligible devices include built-in and wired speakers, headphones, Bluetooth stereo, USB DACs, HDMI, DisplayPort, and other Windows playback endpoints. Driver and format support vary. See the [hardware evidence](docs/COMPATIBILITY.md).
+Open **Settings** and use the primary and secondary output selectors. DualWave remembers both devices. Select a speaker card on Home to adjust its playback settings. Eligible devices include built-in and wired speakers, headphones, Bluetooth stereo, USB DACs, HDMI, DisplayPort, and other Windows playback endpoints. Driver and format support vary. See the [hardware evidence](docs/COMPATIBILITY.md).
 
 ## Playback and synchronization
 
