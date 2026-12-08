@@ -1,0 +1,4 @@
+# Project copy. Crawlers use /robots.txt at the host root.
+User-agent: *
+Allow: /
+Sitemap: https://dran-x-dev.github.io/DualWave/sitemap.xml

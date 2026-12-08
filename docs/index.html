@@ -4,17 +4,49 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>DualWave — Two speakers. One experience.</title>
-  <meta name="description" content="DualWave routes Windows audio through two compatible playback devices from one offline desktop app.">
+  <title>DualWave | Dual Audio Outputs for Windows 11</title>
+  <meta name="description" content="Play Windows audio through laptop speakers and a Bluetooth speaker at the same time. DualWave is an offline, open-source app with volume and timing controls.">
   <link rel="canonical" href="https://dran-x-dev.github.io/DualWave/">
-  <link rel="icon" href="site-assets/logo.png">
+  <link rel="icon" href="site-assets/logo.png" type="image/png">
   <link rel="stylesheet" href="site-assets/site.css">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="DualWave — Two speakers. One experience.">
-  <meta property="og:description" content="Two Windows audio outputs, with independent volume and timing controls.">
+  <meta property="og:site_name" content="DualWave">
+  <meta property="og:title" content="DualWave | Dual Audio Outputs for Windows 11">
+  <meta property="og:description" content="Play Windows audio through laptop speakers and a Bluetooth speaker at the same time. DualWave is an offline, open-source app with volume and timing controls.">
   <meta property="og:url" content="https://dran-x-dev.github.io/DualWave/">
   <meta property="og:image" content="https://dran-x-dev.github.io/DualWave/site-assets/dualwave-social.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="DualWave logo and the words Two audio outputs on Windows">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DualWave | Dual Audio Outputs for Windows 11">
+  <meta name="twitter:description" content="Play Windows audio through laptop speakers and a Bluetooth speaker at the same time. DualWave is an offline, open-source app with volume and timing controls.">
+  <meta name="twitter:image" content="https://dran-x-dev.github.io/DualWave/site-assets/dualwave-social.png">
+  <meta name="twitter:image:alt" content="DualWave logo and the words Two audio outputs on Windows">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "@id": "https://dran-x-dev.github.io/DualWave/#software",
+      "name": "DualWave",
+      "url": "https://dran-x-dev.github.io/DualWave/",
+      "description": "Play Windows audio through laptop speakers and a Bluetooth speaker at the same time. DualWave is an offline, open-source app with volume and timing controls.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Windows 11 (x64)",
+      "isAccessibleForFree": true,
+      "license": "https://github.com/DRAN-X-DEV/DualWave/blob/main/LICENSE",
+      "sameAs": "https://github.com/DRAN-X-DEV/DualWave",
+      "image": "https://dran-x-dev.github.io/DualWave/site-assets/dualwave-social.png",
+      "screenshot": "https://dran-x-dev.github.io/DualWave/site-assets/home-dark.webp",
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "USD",
+        "url": "https://github.com/DRAN-X-DEV/DualWave/releases/tag/v0.9.0-beta.1"
+      }
+    }
+  </script>
   <script src="site-assets/theme.js" defer></script>
 </head>
 <body>
@@ -23,55 +55,70 @@
     <a class="brand" href="./"><img src="site-assets/logo.png" alt="" width="32" height="32"> DualWave</a>
     <nav aria-label="Main navigation">
       <a href="#setup">Setup</a>
+      <a href="#downloads">Downloads</a>
       <a href="https://github.com/DRAN-X-DEV/DualWave">GitHub</a>
-      <button id="theme" type="button" hidden aria-label="Switch color theme"></button>
+      <button id="theme" type="button" hidden></button>
     </nav>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="shell hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">Audio routing for Windows</p>
-        <h1 id="hero-title">Two speakers.<br>One experience.</h1>
-        <p class="intro">Play the same Windows audio through two compatible outputs. Set each speaker’s volume and adjust timing from one desktop app.</p>
+        <h1 id="hero-title">Play Windows audio through two outputs</h1>
+        <p class="intro">Use your laptop speakers and a Bluetooth speaker at the same time, or choose another pair of compatible playback devices. DualWave is free, MIT-licensed, and runs offline.</p>
         <div class="actions">
-          <a class="button" href="#downloads">Windows release status <span aria-hidden="true">↗</span></a>
-          <a class="plain-link" href="https://github.com/DRAN-X-DEV/DualWave">View source</a>
+          <a class="button" href="#downloads">Get the source preview</a>
+          <a class="plain-link" href="#setup">See how it works</a>
         </div>
-        <p class="small status"><span aria-hidden="true"></span> Public source preview · Windows installer pending verification</p>
+        <p class="small">Windows 11 x64 · Installer and portable ZIP pending verification</p>
       </div>
       <figure class="preview">
-        <img src="screenshots/home-dark-100.png" width="760" height="600" alt="DualWave Home showing two example speakers, connection status, and the Windows volume slider">
-        <figcaption>DualWave Home · sample audio devices</figcaption>
+        <img src="site-assets/home-dark.webp" width="760" height="438" fetchpriority="high" alt="DualWave Home with two example speaker cards and a master volume slider">
+        <figcaption>DualWave Home with example devices</figcaption>
       </figure>
     </section>
     <section class="shell details" aria-labelledby="details-title">
-      <h2 id="details-title">Listen your way.</h2>
+      <h2 id="details-title">Two outputs, separate controls</h2>
       <div class="detail-list">
-        <article><h3>Two outputs</h3><p>Choose your devices in Settings, from built-in speakers to compatible Bluetooth, USB, or wired outputs.</p></article>
-        <article><h3>Volume and timing</h3><p>Set output levels independently. Automatic alignment estimates delay, and you can fine-tune the mirrored output by ear.</p></article>
-        <article><h3>Offline by design</h3><p>No accounts, ads, or telemetry. Read the <a href="https://github.com/DRAN-X-DEV/DualWave/blob/main/docs/security/PRIVACY.md">privacy policy</a>.</p></article>
+        <article><h3>Choose two playback devices</h3><p>Pair a Bluetooth stereo speaker with built-in speakers, or choose compatible wired, USB, or HDMI outputs. Support depends on the device and driver.</p></article>
+        <article><h3>Set volume and mute</h3><p>Open either speaker card to change that output’s volume or mute it. DualWave remembers the devices you select.</p></article>
+        <article><h3>Listen offline</h3><p>DualWave processes audio on your PC without accounts, ads, or telemetry. <a href="https://github.com/DRAN-X-DEV/DualWave/blob/main/docs/security/PRIVACY.md">Read the privacy policy</a>.</p></article>
       </div>
     </section>
     <section class="shell setup" id="setup" aria-labelledby="setup-title">
       <div>
-        <p class="eyebrow">Getting started</p>
-        <h2 id="setup-title">From desktop to dual output.</h2>
-        <p>Release testing targets Windows 11 x64 with two compatible playback endpoints. Core playback uses Windows audio and the packages bundle the desktop runtime.</p>
+        <h2 id="setup-title">Set up dual audio on Windows 11</h2>
+        <p>Use a Windows 11 x64 PC with two playback devices that Windows recognizes. <a href="https://github.com/DRAN-X-DEV/DualWave#build-from-source">Build DualWave from source</a> to try the preview.</p>
       </div>
       <ol>
-        <li>Install an approved Windows package or extract the portable ZIP.</li>
-        <li>Connect or pair both outputs in Windows.</li>
-        <li>Open DualWave, choose both outputs in Settings, and play audio.</li>
+        <li>Connect both devices in Windows. Choose the stereo Bluetooth profile when available.</li>
+        <li>Under <strong>Settings → Speakers</strong>, select both outputs. For a laptop and Bluetooth speaker, start with the laptop as primary and the Bluetooth speaker as secondary.</li>
+        <li>Start playback in an app that follows the Windows default output. Use the speaker cards to adjust volume.</li>
       </ol>
     </section>
+    <section class="shell details" aria-labelledby="sync-title">
+      <h2 id="sync-title">Adjust Bluetooth audio timing</h2>
+      <div class="detail-list timing">
+        <article><h3>Direct playback</h3><p>Windows plays the secondary output, and DualWave mirrors it to the primary. If you hear an echo, turn off automatic sync on the primary card and adjust its delay by ear. Switch the output order if the other device needs delay.</p></article>
+        <article><h3>Microphone calibration</h3><p>With an independently installed compatible virtual audio cable, DualWave can render both outputs and measure their acoustic timing with a microphone. Bluetooth transport latency remains, and timing varies by device.</p></article>
+      </div>
+      <p class="more"><a href="https://github.com/DRAN-X-DEV/DualWave/blob/main/docs/user-guide/COMPATIBILITY.md">Read hardware compatibility notes</a></p>
+    </section>
     <section class="shell download" id="downloads" aria-labelledby="download-title">
-      <div><h2 id="download-title">Windows downloads</h2><p>The current public release contains source code. The installer and portable ZIP are pending clean offline installation and physical playback checks.</p></div>
-      <a class="button secondary" href="https://github.com/DRAN-X-DEV/DualWave/releases">View GitHub releases <span aria-hidden="true">↗</span></a>
+      <div>
+        <h2 id="download-title">DualWave downloads</h2>
+        <p>The public beta preview contains source code. The Windows installer and portable ZIP are pending offline deployment and physical playback checks.</p>
+      </div>
+      <div class="download-links">
+        <a class="button" href="https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.1/DualWave-source.zip">Download source ZIP</a>
+        <a href="https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.1/SHA256SUMS.txt">Source ZIP checksum (SHA-256)</a>
+        <a href="https://github.com/DRAN-X-DEV/DualWave/releases/tag/v0.9.0-beta.1">Source preview release notes</a>
+        <a href="https://github.com/DRAN-X-DEV/DualWave/blob/main/docs/release/PUBLICATION_STATUS.md">Windows release status</a>
+      </div>
     </section>
   </main>
   <footer class="shell footer">
-    <span>DualWave · MIT licensed</span>
-    <div><a href="https://github.com/DRAN-X-DEV/DualWave/tree/main/docs">Documentation</a><a href="https://github.com/DRAN-X-DEV/DualWave/issues">Report an issue</a></div>
+    <a href="https://github.com/DRAN-X-DEV/DualWave/blob/main/LICENSE">MIT License</a>
+    <div><a href="https://github.com/DRAN-X-DEV/DualWave/blob/main/docs/README.md">Documentation</a><a href="https://github.com/DRAN-X-DEV/DualWave/issues/new/choose">Report an issue</a></div>
   </footer>
 </body>
 </html>

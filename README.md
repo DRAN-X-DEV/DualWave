@@ -2,17 +2,17 @@
   <img src="assets/branding/dualwave-128.png" width="72" height="72" alt="">
 </p>
 <h1 align="center">DualWave</h1>
-<p align="center"><strong>Play Windows audio through two outputs at once.</strong></p>
+<p align="center"><strong>Open-source dual audio for Windows 11.</strong></p>
 <p align="center">
-  <a href="#download-and-installation"><strong>Download</strong></a> ·
+  <a href="#download-and-installation"><strong>Source preview</strong></a> ·
   <a href="#quick-start">Quick start</a> ·
-  <a href="#documentation">Documentation</a>
+  <a href="https://dran-x-dev.github.io/DualWave/">Project website</a>
 </p>
 <p align="center">
   <a href="https://github.com/DRAN-X-DEV/DualWave/actions/workflows/build.yml"><img src="https://github.com/DRAN-X-DEV/DualWave/actions/workflows/build.yml/badge.svg?branch=main" alt="Build status"></a>
 </p>
 
-Windows normally sends an app’s audio to one playback device. DualWave lets you keep your laptop speakers playing alongside a Bluetooth speaker, or send playback to another pair of compatible outputs.
+DualWave plays Windows audio through your laptop speakers and a Bluetooth speaker at the same time, or through another pair of compatible playback devices. Adjust each output’s volume and tune the mirrored playback delay to reduce audible echo. The app works offline.
 
 <p align="center">
   <img src="docs/screenshots/outputs-ready.png" width="760" alt="DualWave Home showing both outputs ready, with the laptop and a second Bluetooth speaker connected.">
@@ -20,9 +20,9 @@ Windows normally sends an app’s audio to one playback device. DualWave lets yo
 
 ## Download and installation
 
-**[Download the source preview from GitHub Releases](https://github.com/DRAN-X-DEV/DualWave/releases)**
+**[Download the source ZIP](https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.1/DualWave-source.zip)**
 
-The public preview is distributed as source code. To run DualWave today, [build it from the current source](#build-from-source). The Windows installer and portable ZIP are pending hardware playback and offline installation verification. See the [release status](docs/release/PUBLICATION_STATUS.md).
+The public beta preview contains source code. See the [release notes](https://github.com/DRAN-X-DEV/DualWave/releases/tag/v0.9.0-beta.1) and [SHA-256 checksum](https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.1/SHA256SUMS.txt). To run DualWave today, [build it from the current source](#build-from-source). The Windows installer and portable ZIP are pending hardware playback and offline installation verification. See the [release status](docs/release/PUBLICATION_STATUS.md).
 
 The Windows packages are designed to include the .NET Desktop Runtime. To use a locally built package, run `DualWave-Setup-x64.exe` or extract the entire `DualWave-Portable-x64.zip` and open `DualWave.exe`.
 
