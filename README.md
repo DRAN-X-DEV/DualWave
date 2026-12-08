@@ -15,7 +15,7 @@
 Windows normally sends an app’s audio to one playback device. DualWave lets you keep your laptop speakers playing alongside a Bluetooth speaker, or send playback to another pair of compatible outputs.
 
 <p align="center">
-  <img src="docs/screenshots/home-crop.png" width="760" alt="DualWave Home showing the Windows volume slider, Fix sync control, and connected laptop and Bluetooth speaker cards.">
+  <img src="docs/screenshots/outputs-ready.png" width="760" alt="DualWave Home showing both outputs ready, with the laptop and a second Bluetooth speaker connected.">
 </p>
 
 ## Download and installation
