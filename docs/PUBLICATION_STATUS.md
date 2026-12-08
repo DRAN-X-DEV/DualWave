@@ -14,10 +14,9 @@ The source application version remains 0.9.0-beta. No stable release is claimed.
 - The applicable redistribution grant for Windows SDK projection DLLs must be
   verified before uploading a binary containing them.
 
-Accordingly, no installer or portable executable is published. Reviewed CI templates
-are stored in `.github/workflow-templates/`, inactive because the publishing credential
-lacks GitHub's separate workflow permission. Local validation passed; hosted CI has
-not run. The templates do not upload application packages. Source publication does not grant
+Accordingly, no installer or portable executable is published. Source-only CI is active
+in `.github/workflows/build.yml`. Hosted run 48053048024 passed on Windows and Linux.
+It does not upload application packages. Source publication does not grant
 additional redistribution rights to third-party dependencies.
 
 ## Verification limits

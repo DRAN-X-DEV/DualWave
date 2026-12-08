@@ -28,3 +28,5 @@ verify their hosted runs. Until then, run the quality script locally.
 
 The release.yml template deliberately validates source only. Add a packaging job
 only after the binary gates are resolved and its artifact contents have been reviewed.
+
+Source CI was activated through the authenticated GitHub integration and passed hosted run 48053048024. The release template remains inactive.

@@ -11,7 +11,7 @@ playback devices and operates offline.
 3. Make your change, add or update tests, and keep the build at 0 warnings/errors.
 4. Update `docs/PROGRESS.md` and `docs/V3_PLAN.md` if your change affects milestones.
 5. Submit a pull request with local test results. Actions templates are included;
-   hosted CI awaits activation with the required GitHub workflow permission.
+   hosted source CI is enabled for pushes and pull requests.
 
 ## Coding style
 
