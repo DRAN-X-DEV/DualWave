@@ -5,7 +5,7 @@
 <p align="center"><strong>Open-source dual audio for Windows 11.</strong></p>
 <p align="center">
   <a href="https://dran-x-dev.github.io/DualWave/"><strong>Official website</strong></a> ·
-  <a href="#download-and-installation"><strong>Source preview</strong></a> ·
+  <a href="#download-and-installation"><strong>Downloads</strong></a> ·
   <a href="#quick-start">Quick start</a>
 </p>
 <p align="center">
@@ -20,11 +20,11 @@ DualWave plays Windows audio through your laptop speakers and a Bluetooth speake
 
 ## Download and installation
 
-**[Download the source ZIP](https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.1/DualWave-source.zip)**
+**DualWave 0.9.0-beta.6 · Windows 11 x64**
 
-The public beta preview contains source code. See the [release notes](https://github.com/DRAN-X-DEV/DualWave/releases/tag/v0.9.0-beta.1) and [SHA-256 checksum](https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.1/SHA256SUMS.txt). To run DualWave today, [build it from the current source](#build-from-source). The Windows installer and portable ZIP are pending hardware playback and offline installation verification. See the [release status](docs/release/PUBLICATION_STATUS.md).
+[Download the Windows installer (54.2 MiB)](https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/DualWave-Setup-x64.exe) · [Download the portable ZIP (80.0 MiB)](https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/DualWave-Portable-x64.zip)
 
-The Windows packages are designed to include the .NET Desktop Runtime. To use a locally built package, run `DualWave-Setup-x64.exe` or extract the entire `DualWave-Portable-x64.zip` and open `DualWave.exe`.
+Run the installer or extract the entire portable ZIP and open `DualWave.exe`. Both packages include the .NET Desktop Runtime. The installer is unsigned, so Windows SmartScreen may show a warning. See the [release notes](https://github.com/DRAN-X-DEV/DualWave/releases/tag/v0.9.0-beta.6), [SHA-256 checksums](https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/SHA256SUMS.txt), or [download the source code](https://github.com/DRAN-X-DEV/DualWave/archive/refs/tags/v0.9.0-beta.6.zip).
 
 ### System requirements
 
