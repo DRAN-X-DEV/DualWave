@@ -155,11 +155,6 @@ public partial class App : Application
             AppLog.Write("Main window shown.");
         }
 
-        if (args.Contains("--setup"))
-        {
-            _main.ShowFromTray();
-            _main.Dispatcher.BeginInvoke(new Action(() => _main?.OpenSetupNow()), DispatcherPriority.ApplicationIdle);
-        }
     }
 
     private void RunTrayTest()

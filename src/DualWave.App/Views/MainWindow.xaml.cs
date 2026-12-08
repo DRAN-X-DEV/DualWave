@@ -61,10 +61,6 @@ public partial class MainWindow : Window
             await _vm.InitializeAsync();
             SyncPresetTiles();
             AnimateSurround(instant: true);
-            if (_vm.Host is RealAudioHost && !_vm.Settings.WizardCompleted)
-                OpenSetup();
-            else if (_vm.NeedsCable)
-                Toast.Show("No virtual cable found. Tap Fix it to run setup.");
         }
         catch (Exception ex)
         {
@@ -245,9 +241,6 @@ public partial class MainWindow : Window
     }
 
     private void CloseSheet() => Sheet.IsOpen = false;
-
-    /// <summary>Opens the wizard even when settings say setup is complete (used by --setup).</summary>
-    public void OpenSetupNow() => OpenSetup();
 
     // Screenshot and automation entry points keep the real UI paths exercised.
     public void ShowSettingsSheet() => ShowSheet("Settings", new SettingsView(_vm));

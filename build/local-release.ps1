@@ -5,7 +5,8 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $dist = Join-Path $root 'dist'
 $runId = (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N').Substring(0,8)
-$stage = Join-Path $root "artifacts/local-builds/$runId"
+$archive = Join-Path (Split-Path $root -Parent) 'DualWave-Archive'
+$stage = Join-Path $archive "local-builds/$runId"
 $ready = Join-Path $stage 'ready'
 $previous = Join-Path $stage 'previous-dist'
 $names = @('DualWave-Setup-x64.exe', 'DualWave-Portable-x64.zip')
@@ -30,6 +31,9 @@ try {
     New-Item -ItemType Directory -Path $ready | Out-Null
     foreach ($name in ($names + 'SHA256SUMS.txt')) {
         Move-Item -LiteralPath (Join-Path $stage $name) -Destination $ready
+    }
+    foreach ($name in 'DualWave.cdx.json', 'THIRD_PARTY_NOTICES.md', 'LICENSE.txt') {
+        Copy-Item -LiteralPath (Join-Path $stage "publish/$name") -Destination $ready
     }
 
     if (Test-Path -LiteralPath $dist) {

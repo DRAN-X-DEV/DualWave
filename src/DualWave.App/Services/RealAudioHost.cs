@@ -45,6 +45,8 @@ public sealed class RealAudioHost : AudioHostBase
     private IReadOnlyDictionary<string, DeviceFacts> _endpointFacts = new Dictionary<string, DeviceFacts>(StringComparer.OrdinalIgnoreCase);
     private bool _liteMode = true;
     private bool _ownsDefault;
+    private string? _ownedDefaultId;
+    private int _latencyRequest;
     private bool _initialized;
     private string? _error;
     private string? _btError;
@@ -87,7 +89,7 @@ public sealed class RealAudioHost : AudioHostBase
         {
             if (IsPaused || !BluetoothEndpointPresent) return false;
             var diag = DiagnosticsOrEmpty().ElementAtOrDefault(1);
-            return diag is null || diag.State != "Running";
+            return diag is null ? string.IsNullOrWhiteSpace(_error) : diag.State != "Running";
         }
     }
     public override string? BluetoothError => _btError;
@@ -173,23 +175,37 @@ public sealed class RealAudioHost : AudioHostBase
         finally { _gate.Release(); }
     }
 
-    public override async Task RestartAsync()
+    public override Task RestartAsync() => RestartCoreAsync();
+
+    protected override void OnLatencyProfileChanged()
     {
-        await _gate.WaitAsync().ConfigureAwait(false);
+        var request = Interlocked.Increment(ref _latencyRequest);
+        _ = Task.Run(async () =>
+        {
+            await Task.Delay(120).ConfigureAwait(false);
+            if (Volatile.Read(ref _disposed) == 0 && request == Volatile.Read(ref _latencyRequest))
+                await RestartCoreAsync(request).ConfigureAwait(false);
+        });
+    }
+
+    private async Task RestartCoreAsync(int? latencyRequest = null)
+    {
+        try { await _gate.WaitAsync().ConfigureAwait(false); }
+        catch (ObjectDisposedException) { return; }
         try
         {
-            if (!_initialized || IsPaused) return;
+            if (!_initialized || IsPaused || Volatile.Read(ref _disposed) != 0 ||
+                (latencyRequest is int request && request != Volatile.Read(ref _latencyRequest))) return;
             TeardownEngine();
-            await BuildAsync(first: false).ConfigureAwait(false);
+            await BuildAsync(first: false, profileChange: latencyRequest.HasValue).ConfigureAwait(false);
         }
         finally { _gate.Release(); }
     }
 
-    private async Task BuildAsync(bool first)
+    private async Task BuildAsync(bool first, bool profileChange = false)
     {
         _error = null;
-        if (_ownsDefault && !_lifecycle.RestoreAndUnlock(out _error)) { RaiseChanged(); return; }
-        _ownsDefault = false;
+        if (!profileChange && !RestoreOwnedDefault()) { RaiseChanged(); return; }
         try
         {
             IReadOnlyDictionary<string, DeviceFacts> discoveredFacts = new Dictionary<string, DeviceFacts>(StringComparer.OrdinalIgnoreCase);
@@ -221,7 +237,7 @@ public sealed class RealAudioHost : AudioHostBase
             }
             if (useLite && (!bluetooth.IsActive || string.IsNullOrWhiteSpace(bluetooth.Id)))
             {
-                _lifecycle.RestoreAndUnlock(out _);
+                if (!RestoreOwnedDefault()) { RaiseChanged(); return; }
                 _error = "Connect two playback outputs in Windows, then choose them in Settings.";
                 RaiseChanged();
                 return;
@@ -238,6 +254,10 @@ public sealed class RealAudioHost : AudioHostBase
             var routing = BuildRoutingConfig();
             var cached = new[] { CurrentSettings.Outputs[0].Strategy, CurrentSettings.Outputs[1].Strategy };
             var captureEndpoint = useLite ? bluetooth : _cable!.Value;
+            var defaultTarget = useLite ? bluetooth : (CurrentSettings.KeepCableAsDefault ? captureEndpoint : (AudioEndpoint?)null);
+            var preserveDefault = profileChange && _ownsDefault && defaultTarget is { } sameTarget &&
+                string.Equals(_ownedDefaultId, sameTarget.Id, StringComparison.OrdinalIgnoreCase);
+            if (!preserveDefault && !RestoreOwnedDefault()) { RaiseChanged(); return; }
             var renderBluetooth = useLite
                 ? bluetooth with { Id = bluetooth.Id + "|null", Name = bluetooth.Name + " (Windows native)" }
                 : bluetooth;
@@ -249,7 +269,7 @@ public sealed class RealAudioHost : AudioHostBase
                 rendererFactory: rendererFactory,
                 cachedStrategies: cached,
                 latencyMs: latencyMs,
-                smokeTestSeconds: CurrentTuning.SmokeTestSeconds,
+                smokeTestSeconds: preserveDefault ? 0 : CurrentTuning.SmokeTestSeconds,
                 openRetries: CurrentTuning.OpenRetries,
                 retryWaitMs: CurrentTuning.RetryWaitMs,
                 onStrategy: CacheStrategy,
@@ -263,16 +283,18 @@ public sealed class RealAudioHost : AudioHostBase
             catch (Exception ex) { _btError = $"Endpoint volume unavailable: {ex.Message}"; }
             if (bluetooth.IsActive && bluetooth.Kind == EndpointKind.Bluetooth) StartBluetoothMonitor(bluetooth);
 
-            var defaultTarget = useLite ? bluetooth : (CurrentSettings.KeepCableAsDefault ? captureEndpoint : (AudioEndpoint?)null);
             if (defaultTarget is { } target)
             {
-                if (!_lifecycle.SnapshotAndLock(target.Id, out var lockError))
+                if (preserveDefault)
+                    TryStartWatchdog(target.Id);
+                else if (!_lifecycle.SnapshotAndLock(target.Id, out var lockError))
                     _error = $"DualWave could not save your normal audio device: {lockError}";
                 else if (!_defaults.SetDefault(target.Id, out var switchError))
                     _error = $"Windows did not accept {target.Name} as the default device: {switchError}";
                 else
                 {
                     _ownsDefault = true;
+                    _ownedDefaultId = target.Id;
                     TryStartWatchdog(target.Id);
                 }
             }
@@ -290,6 +312,14 @@ public sealed class RealAudioHost : AudioHostBase
             _engine = null;
             RaiseChanged();
         }
+    }
+
+    private bool RestoreOwnedDefault()
+    {
+        if (_ownsDefault && !_lifecycle.RestoreAndUnlock(out _error)) return false;
+        _ownsDefault = false;
+        _ownedDefaultId = null;
+        return true;
     }
 
     private void StartBluetoothMonitor(AudioEndpoint bluetooth)

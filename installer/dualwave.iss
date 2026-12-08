@@ -11,7 +11,7 @@
 #endif
 
 #define AppName "DualWave"
-#define AppVersion "0.9.0-beta.3"
+#define AppVersion "0.9.0-beta.5"
 #define AppPublisher "DualWave"
 #define AppExe "DualWave.exe"
 

@@ -2,6 +2,12 @@
 
 All notable changes to DualWave are documented in this file.
 
+## 0.9.0-beta.5 — Candidate
+
+- Open directly to Home and keep output selection in Settings.
+- Keep the Windows default output when switching latency profiles on the same route.
+- Store packaging evidence and previous downloads outside the source workspace.
+
 ## Unreleased
 
 - Added a one-click local packaging entry point and a dedicated ignored `dist/` folder for verified candidate packages.

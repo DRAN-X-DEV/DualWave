@@ -282,10 +282,13 @@ public abstract class AudioHostBase : IAudioHost
 
     public void SetLatencyProfile(string profile)
     {
+        if (CurrentSettings.LatencyProfile == profile) return;
         CurrentSettings.LatencyProfile = profile;
         OnSettingsChanged();
-        _ = RestartAsync();
+        OnLatencyProfileChanged();
     }
+
+    protected virtual void OnLatencyProfileChanged() => _ = RestartAsync();
 
     public void SetLoopbackFollowsEndpointVolume(bool value)
     {
