@@ -5,7 +5,7 @@
 <p align="center"><strong>Open-source dual audio for Windows 11.</strong></p>
 <p align="center">
   <a href="https://dran-x-dev.github.io/DualWave/"><strong>Official website</strong></a> ·
-  <a href="#download-and-installation"><strong>Downloads</strong></a> ·
+  <a href="#download-and-installation"><strong>Download beta.6</strong></a> ·
   <a href="#quick-start">Quick start</a>
 </p>
 <p align="center">
@@ -20,11 +20,11 @@ DualWave plays Windows audio through your laptop speakers and a Bluetooth speake
 
 ## Download and installation
 
-**DualWave 0.9.0-beta.6 · Windows 11 x64**
+**[DualWave v0.9.0-beta.6](https://github.com/DRAN-X-DEV/DualWave/releases/tag/v0.9.0-beta.6) is available for Windows 11 x64.**
 
 [Download the Windows installer (54.2 MiB)](https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/DualWave-Setup-x64.exe) · [Download the portable ZIP (80.0 MiB)](https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/DualWave-Portable-x64.zip)
 
-Run the installer or extract the entire portable ZIP and open `DualWave.exe`. Both packages include the .NET Desktop Runtime. The installer is unsigned, so Windows SmartScreen may show a warning. See the [release notes](https://github.com/DRAN-X-DEV/DualWave/releases/tag/v0.9.0-beta.6), [SHA-256 checksums](https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/SHA256SUMS.txt), or [download the source code](https://github.com/DRAN-X-DEV/DualWave/archive/refs/tags/v0.9.0-beta.6.zip).
+Run the installer or extract the entire portable ZIP and open `DualWave.exe`. Both packages include the .NET Desktop Runtime. The installer is unsigned. If SmartScreen shows “Windows protected your PC,” verify the [installer’s SHA-256 checksum](https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/SHA256SUMS.txt), then select **More info → Run anyway** if Windows offers it. [Release notes](https://github.com/DRAN-X-DEV/DualWave/releases/tag/v0.9.0-beta.6) · [All SHA-256 checksums](https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/SHA256SUMS.txt) · [Source code](https://github.com/DRAN-X-DEV/DualWave/archive/refs/tags/v0.9.0-beta.6.zip)
 
 ### System requirements
 
@@ -39,7 +39,7 @@ Run the installer or extract the entire portable ZIP and open `DualWave.exe`. Bo
 3. Start playback in an app that uses the Windows default output. Open either speaker card on Home to adjust that device's volume or mute it.
 4. If you hear an echo in direct playback mode, open the primary speaker card, turn off automatic sync, and adjust its delay by ear.
 
-If an output is missing, reconnect it in Windows and select **Re-check devices** in DualWave Settings. See the [user guide](docs/user-guide/GETTING_STARTED.md).
+If an output is missing, reconnect it in Windows and select **Re-check devices** in DualWave Settings. See the [user guide](docs/user-guide/GETTING_STARTED.md) or [screenshots and the delay walkthrough](https://dran-x-dev.github.io/DualWave/#screenshots).
 
 ## Features
 

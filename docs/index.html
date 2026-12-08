@@ -104,9 +104,35 @@
       </div>
       <p class="more"><a href="https://github.com/DRAN-X-DEV/DualWave/blob/main/docs/user-guide/COMPATIBILITY.md">Read hardware compatibility notes</a></p>
     </section>
+    <section class="shell details" id="screenshots" aria-labelledby="screenshots-title">
+      <h2 id="screenshots-title">Settings, sync, and tray controls</h2>
+      <div class="detail-list screenshots">
+        <figure>
+          <a href="site-assets/settings.webp"><img src="site-assets/settings.webp" width="760" height="600" loading="lazy" alt="Enlarge the Settings screen with primary and secondary output selectors"></a>
+          <figcaption>Settings · Choose both playback devices.</figcaption>
+        </figure>
+        <figure>
+          <a href="site-assets/manual-sync.webp"><img src="site-assets/manual-sync.webp" width="760" height="600" loading="lazy" alt="Enlarge the primary speaker card with manual sync and a delay slider"></a>
+          <figcaption>Sync · Adjust delay on the mirrored output.</figcaption>
+        </figure>
+        <figure>
+          <a href="site-assets/tray.webp"><img src="site-assets/tray.webp" width="344" height="291" loading="lazy" alt="Enlarge the tray menu with volume, sound presets, and pause routing"></a>
+          <figcaption>System tray · Change volume, switch presets, or pause routing.</figcaption>
+        </figure>
+      </div>
+      <p class="more"><a href="site-assets/adjust-delay.gif">Watch the manual delay walkthrough (silent GIF)</a>. Open the primary speaker card, switch Sync to Manual, and move the delay slider while listening. The walkthrough uses example settings.</p>
+    </section>
     <section class="shell download download-centered" id="downloads" aria-labelledby="download-title">
       <h2 id="download-title">Download DualWave</h2>
       <p class="download-subtitle">Free · Open source · Windows 11 x64</p>
+      <div class="download-limits">
+        <h3>Known limits</h3>
+        <ul>
+          <li><strong>Direct playback (Lite).</strong> Delay and effects apply only to the primary, mirrored output. Windows plays the secondary output directly.</li>
+          <li><strong>Bluetooth.</strong> Use the stereo (A2DP) profile. Hands-Free playback is unsupported, and Bluetooth transport latency varies by device.</li>
+          <li><strong>Surround.</strong> Movie mode simulates surround from stereo. Dolby and DTS decoding are unsupported.</li>
+        </ul>
+      </div>
       <div class="download-options">
         <a class="button download-primary" href="https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/DualWave-Setup-x64.exe">
           <span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Download for Windows</span>
@@ -116,7 +142,7 @@
           <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 9 5v8l-9 5-9-5V8zm-9 5 9 5 9-5m-9 5v8"/></svg> Download portable ZIP · 80.0 MiB
         </a>
       </div>
-      <p class="download-status">Beta · Windows 11 x64 with two playback devices. No separate .NET or developer tools required. The installer is unsigned and may show a Windows SmartScreen warning.</p>
+      <p class="download-status">The installer is unsigned. If SmartScreen shows “Windows protected your PC,” <a href="https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/SHA256SUMS.txt">verify the SHA-256 checksum</a>, then click <strong>More info → Run anyway</strong> if Windows offers it.</p>
       <div class="download-meta">
         <a href="https://github.com/DRAN-X-DEV/DualWave/archive/refs/tags/v0.9.0-beta.6.zip">Source code</a>
         <span aria-hidden="true">·</span>

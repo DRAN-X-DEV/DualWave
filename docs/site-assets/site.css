@@ -74,6 +74,8 @@ h3 { font-size: 1.12rem; line-height: 1.3; margin-bottom: 8px; }
 .download-links > .button { min-height: 44px; }
 .timing { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .more { margin-top: 1.25rem; }
+.screenshots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+.screenshots figcaption { margin-top: .6rem; }
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; padding-block: 35px; font-size: .875rem; color: var(--muted); }
 @media (max-width: 940px) {
   .shell { width: calc(100% - 56px); }
@@ -101,8 +103,9 @@ h3 { font-size: 1.12rem; line-height: 1.3; margin-bottom: 8px; }
 .download-primary span { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
 .download-primary small { font-size: .73rem; font-weight: 400; }
 .download-secondary { background: transparent; color: var(--fg); border-color: var(--line); padding: 12px; }
-.download-options .button:disabled { cursor: not-allowed; opacity: .72; }
-.download-options .button:disabled:hover { opacity: .72; }
+.download-limits { width: min(100%, 58ch); margin-block: .65rem; text-align: start; }
+.download-limits ul { margin: 0; padding-inline-start: 1.25rem; color: var(--muted); font-size: .9rem; }
+.download-limits li + li { margin-top: .4rem; }
 .download-centered .download-status { font-size: .8rem; }
 .download-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; font-size: .85rem; color: var(--muted); }
 .download-release-status { font-size: .78rem; color: var(--muted); }
