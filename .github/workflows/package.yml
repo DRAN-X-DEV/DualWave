@@ -39,7 +39,7 @@ jobs:
           $setup = Start-Process $installer -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',("/DIR=" + [char]34 + $compilerDir + [char]34) -PassThru -Wait
           if ($setup.ExitCode -ne 0 -or !(Test-Path "$compilerDir/ISCC.exe")) { throw 'Inno Setup installation failed.' }
       - name: Package
-        run: ./build/package.ps1 -OutputDirectory artifacts/tag-package
+        run: ./scripts/build/package.ps1 -OutputDirectory artifacts/tag-package
       - name: Verify release artifacts
         run: |
           $root = 'artifacts/tag-package'

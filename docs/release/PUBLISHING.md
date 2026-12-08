@@ -3,15 +3,15 @@
 Use a clone of the public repository for future development. The original local
 engineering history is private and must not be merged or pushed into this repository.
 
-1. Create a branch, make a scoped change, update CHANGELOG.md and submit a pull request.
-2. Run `./build/quality-check.ps1`; require GitHub build jobs to pass. Review the
+1. Create a branch, make a scoped change, update this folder's `CHANGELOG.md` and submit a pull request.
+2. Run `./scripts/build/quality-check.ps1`; require GitHub build jobs to pass. Review the
    source and history for credentials, personal paths and unnecessary artifacts.
 3. For binaries, first resolve every runtime, licensing, security and critical
    functionality blocker recorded in PUBLICATION_STATUS.md. Record hardware tests
    separately from simulated tests. Unsupported combinations remain untested.
 4. Update the application version and prepare release notes with exact verification
    evidence and limitations. Use a beta version until stable gates pass.
-5. Build with `./build/package.ps1 -OutputDirectory artifacts/release-VERSION`.
+5. Build with `./scripts/build/package.ps1 -OutputDirectory artifacts/release-VERSION`.
    Verify package contents, signatures, SBOM, installation/recovery behavior and
    SHA-256 hashes. Sign before generating final checksums if signing is available.
    The x64 outputs are `DualWave-Setup-x64.exe` and `DualWave-Portable-x64.zip`.

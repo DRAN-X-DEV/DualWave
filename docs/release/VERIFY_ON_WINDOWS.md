@@ -11,9 +11,9 @@ From the repository root, with the .NET 8 SDK installed:
 ```powershell
 dotnet build DualWave.sln -c Release
 dotnet test DualWave.sln -c Release
-dotnet run --project tools/DualWave.Probe -c Release -- devices
-dotnet run --project tools/DualWave.Probe -c Release -- all
-dotnet run --project tools/DualWave.Probe -c Release -- route --minutes 2 --preset CinemaSurround
+dotnet run --project scripts/tools/DualWave.Probe -c Release -- devices
+dotnet run --project scripts/tools/DualWave.Probe -c Release -- all
+dotnet run --project scripts/tools/DualWave.Probe -c Release -- route --minutes 2 --preset CinemaSurround
 ```
 
 Expected:
@@ -91,7 +91,7 @@ Then check:
 
 ## 6. Packaging checks
 
-1. Run `powershell -ExecutionPolicy Bypass -File build\package.ps1`.
+1. Run `powershell -ExecutionPolicy Bypass -File scripts\build\package.ps1`.
 2. Confirm `artifacts\publish\DualWave.exe`, `artifacts\DualWave-portable.zip`, and (when
    Inno Setup 6 is installed) `artifacts\DualWave-Setup.exe` exist.
 3. Extract the zip to a clean folder and run `DualWave.exe --version` and

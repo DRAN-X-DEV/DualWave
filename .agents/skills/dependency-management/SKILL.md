@@ -32,5 +32,12 @@ dotnet tool restore
 
 ## References
 
-- [.NET tool security guidance](https://learn.microsoft.com/dotnet/core/tools/global-tools)
+- [.NET tool security guidance](https://learn.microsoft.com/dotnet/core/scripts/tools/global-tools)
 - [NuGet package reference guidance](https://learn.microsoft.com/nuget/consume-packages/package-references-in-project-files)
+
+## Offline security and privacy
+
+- Keep application behavior free of network clients, accounts, telemetry, remote configuration, auto-update and driver downloads. Explicit vendor/release links are user initiated.
+- Trace settings, endpoint IDs, audio buffers, logs and diagnostics to storage, clipboard and child processes. Minimize retention and redact personal paths/serials.
+- Avoid unsafe deserialization, broad registry edits, unnecessary elevation and hidden persistence. Make permissions clear and narrowly scoped.
+- Inspect dependency licenses and provenance before release; distinguish app dependencies from compiler, installer and test tooling.

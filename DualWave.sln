@@ -6,11 +6,11 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DualWave.Core", "src\DualWa
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DualWave.Core.Tests", "tests\DualWave.Core.Tests\DualWave.Core.Tests.csproj", "{F9922227-6C37-4D15-9E3B-6B32D4A8927D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DriftSim", "tools\DriftSim\DriftSim.csproj", "{842FE9EC-AF70-4501-8847-5B6C662E81AB}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DriftSim", "scripts\tools\DriftSim\DriftSim.csproj", "{842FE9EC-AF70-4501-8847-5B6C662E81AB}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DualWave.Windows", "src\DualWave.Windows\DualWave.Windows.csproj", "{85CBEBDD-6B31-4687-9B96-5793F28FB3E7}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DualWave.Probe", "tools\DualWave.Probe\DualWave.Probe.csproj", "{FBD4D8D6-A14F-4CF8-B5F3-0F9D904EF204}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DualWave.Probe", "scripts\tools\DualWave.Probe\DualWave.Probe.csproj", "{FBD4D8D6-A14F-4CF8-B5F3-0F9D904EF204}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DualWave.Windows.Tests", "tests\DualWave.Windows.Tests\DualWave.Windows.Tests.csproj", "{D7CD0E94-F5AD-445B-9EC7-A66D17AA1F2D}"
 EndProject
@@ -18,9 +18,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{1AE4CAF3-BB7
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DualWave", "src\DualWave.App\DualWave.App.csproj", "{F271D9CA-2E58-4678-8390-C59501627793}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tools", "tools", "{9A13C290-2A78-4BB5-9CDE-F76F72DCFE54}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Developer tools", "Developer tools", "{9A13C290-2A78-4BB5-9CDE-F76F72DCFE54}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ToneGen", "tools\ToneGen\ToneGen.csproj", "{D4FD7F4C-A553-4222-860B-C8EC4EA36683}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ToneGen", "scripts\tools\ToneGen\ToneGen.csproj", "{D4FD7F4C-A553-4222-860B-C8EC4EA36683}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

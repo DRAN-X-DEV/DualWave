@@ -1,13 +1,13 @@
 ---
 name: csharp-dotnet-development
-description: Develop DualWave's C# 12 and .NET 8 code, project structure, configuration and APIs with compatible, maintainable patterns. Use when editing C# or project configuration, designing Core/Windows/App boundaries, or reviewing framework/API compatibility.
+description: Develop DualWave's C# and .NET 10 code, project structure, configuration and APIs with compatible, maintainable patterns. Use when editing C# or project configuration, designing Core/Windows/App boundaries, or reviewing framework/API compatibility.
 ---
 
 # C# and .NET Development
 
 ## Project defaults
 
-DualWave uses C# 12, nullable reference types, implicit usings and warnings-as-errors from `Directory.Build.props`. Core and command-line tools target `net8.0`; WPF and Windows adapters target `net8.0-windows10.0.19041.0`. Check each project file before selecting an API or package.
+DualWave uses nullable reference types, implicit usings and warnings-as-errors from `Directory.Build.props`. Core and command-line tools target `net10.0`; WPF and Windows adapters target `net10.0-windows10.0.19041.0`. Check each project file before selecting an API or package.
 
 ## Workflow
 
@@ -21,12 +21,12 @@ DualWave uses C# 12, nullable reference types, implicit usings and warnings-as-e
 ## Common mistakes
 
 - Using Windows-only APIs in Core.
-- Assuming an API from a newer .NET target exists on net8.0.
+- Assuming an API from a newer .NET target exists in the pinned SDK/framework.
 - Adding package references to a shipping project for diagnostics/benchmarks.
 - Converting device errors into silent success or swallowing exceptions without diagnostics.
 - Hiding compiler/analyzer warnings instead of fixing or narrowly documenting a justified suppression.
 
 ## Validation
 
-Run `dotnet format DualWave.sln --verify-no-changes --no-restore`, `dotnet build DualWave.sln -c Release`, and focused tests for behavior changes. Run `build/quality-check.ps1` for the full local gate.
+Run `dotnet format DualWave.sln --verify-no-changes --no-restore`, `dotnet build DualWave.sln -c Release`, and focused tests for behavior changes. Run `scripts/build/quality-check.ps1` for the full local gate.
 

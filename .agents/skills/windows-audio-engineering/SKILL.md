@@ -10,7 +10,7 @@ description: Engineer DualWave's Windows Core Audio capture and render engine, e
 - `src/DualWave.Windows/Wasapi/`: WASAPI capture/render adapters, endpoint catalog and renderer selection.
 - `src/DualWave.Windows/Lifecycle/`: device changes, Bluetooth state and default-device recovery.
 - `src/DualWave.Core/Engine/`: platform-independent processing and output state.
-- `tests/DualWave.Windows.Tests/`: Windows adapter and lifecycle tests; `tools/DualWave.Probe/` contains hardware probes.
+- `tests/DualWave.Windows.Tests/`: Windows adapter and lifecycle tests; `scripts/tools/DualWave.Probe/` contains hardware probes.
 
 ## Change workflow
 
@@ -36,3 +36,11 @@ description: Engineer DualWave's Windows Core Audio capture and render engine, e
 - [NAudio 2.2.1 WASAPI documentation](https://github.com/naudio/NAudio/tree/v2.2.1/Docs)
 
 Use Microsoft Learn for Windows API guarantees and Context7's NAudio documentation for wrapper-specific behavior. Recheck version-specific details when packages change.
+
+## Routing and Bluetooth synchronization
+
+- Lite mode uses Windows' Bluetooth default output and mirrors loopback to the laptop; DualWave cannot independently process or delay the Windows-owned Bluetooth stream. Full mode captures an existing virtual cable and renders two controlled outputs. Never install/download a driver or route the cable as an audible output.
+- Match endpoints by stable ID and keep friendly names for presentation. Define routes for active, missing, muted, soloed and disconnected outputs. One output's failure must not stop the other. Preserve endpoint-volume semantics and avoid applying gain twice.
+- Track capture cadence, each output FIFO, resampler, drift controller, renderer and calibration path. Define units, sign, cadence, deadband, slew and reset behavior. Bound rate correction; do not conceal underruns or gross mismatch.
+- Distinguish measured inter-output skew, assumed Bluetooth transport latency and estimated A/V delay. Do not imply browser video is shifted or radio delay is removed. Reject ambiguous calibration, record provenance and preserve manual adjustment.
+- On disconnect/profile change, re-prime and reacquire timing state. Test deterministic drift/calibration/reconnect cases; hardware claims require the Windows procedure.

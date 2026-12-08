@@ -9,7 +9,7 @@ post-rebrand package measurements and component comparisons are in
 
 - Windows 11 Home Single Language, build 26300.9974, x64.
 - Intel Core i7-13650HX, .NET SDK 8.0.428, runtime .NET 8.0.34.
-- Release configuration, `win-x64`, self-contained, single-file, ReadyToRun, native library self-extraction and single-file compression enabled (same publish switches as `build/package.ps1`).
+- Release configuration, `win-x64`, self-contained, single-file, ReadyToRun, native library self-extraction and single-file compression enabled (same publish switches as `scripts/build/package.ps1`).
 - Existing artifacts were preserved; output was staged under `%TEMP%\DualWaveSetupAudit-20261207-025510`.
 
 ## Publish and archive sizes

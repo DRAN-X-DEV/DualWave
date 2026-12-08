@@ -1,49 +1,31 @@
 # DualWave agent guidance
 
-DualWave is a Windows .NET 10 WPF application that routes Windows audio to a laptop output and a Bluetooth output. Read `README.md` and the relevant architecture or verification documents under `docs/` before changing behavior. Preserve the offline, no-telemetry product contract and select routing automatically according to endpoint capabilities.
+DualWave is a Windows .NET 10 WPF application that routes Windows audio to two playback outputs. Read `README.md` and relevant architecture or verification documents under `docs/` before changing behavior. Preserve offline operation, no telemetry, endpoint-based automatic routing, independent output recovery, stable endpoint IDs, settings compatibility and honest Bluetooth latency limits.
 
-Environment/tool inventory: `docs/development/DEVELOPMENT_SETUP.md`. Quality gates and current findings: `docs/development/CODE_QUALITY.md`. Performance measurements and evidence limits: `docs/development/PERFORMANCE_BASELINE.md`.
+Environment/tool inventory: `docs/development/DEVELOPMENT_SETUP.md`. Current quality results: `docs/development/CODE_QUALITY.md`. Performance evidence and limits: `docs/development/PERFORMANCE_BASELINE.md`.
 
 ## Project skills
 
-Load the matching project skill from `.agents/skills/` whenever the task touches its area. Combine skills when a change crosses boundaries:
+Load the matching skill from `.agents/skills/` for its area. Combined skills retain the unique guidance of related topics:
 
-- Windows Core Audio engine, endpoint lifecycle, capture/render threads: `windows-audio-engineering`.
-- Endpoint selection, Lite/Full behavior, channel routing, volume and recovery: `wasapi-audio-routing`.
-- Bluetooth endpoint behavior, drift, latency estimation, calibration or synchronization: `bluetooth-audio-synchronization`.
-- Filters, resampling, dynamics, spatial processing or DSP presets: `audio-dsp-engineering`.
-- Audio callback timing, underruns, thread scheduling or performance traces: `real-time-audio-profiler`.
-- Managed runtime, concurrency or latency optimization: `dotnet-performance-optimization`.
-- C# language, .NET project structure, architecture or API usage: `csharp-dotnet-development`.
-- Shared state, task/thread ownership, cancellation or races: `multithreading-concurrency`.
-- WPF/XAML, dispatcher, accessibility or window/tray behavior: `windows-native-ui-development`.
-- Usability, keyboard/screen-reader access or scaling: `accessibility-usability`.
-- Unit/integration tests, probes, diagnostics or reproduction of failures: `automated-testing-debugging`.
-- Root-cause analysis, crash/hang investigation, dumps or resource leaks: `advanced-debugging`.
-- Allocation, buffer, CPU, GC or working-set changes: `memory-cpu-optimization`.
-- Assembly/resource/installer size or publish-mode comparisons: `binary-size-optimization`.
-- Data handling, permissions, diagnostics, dependencies or network/privacy changes: `security-offline-privacy`.
-- Package selection, version pins, licenses, advisories or dependency footprint: `dependency-management`.
-- Release workflow, self-contained publish, portable archive, Inno Setup, signing or uninstall: `windows-installer-packaging`.
-- Review requests or pre-release inspection: `production-code-review`.
-- Static analysis, dead-code/duplicate-code review or refactoring simplification: `code-quality-audit`.
-- Significant changes, release readiness, or the final quality checklist: `release-quality-gate`.
-- Any feature change that must preserve existing behavior, settings compatibility or recovery: `safe-feature-updates`.
+- `windows-audio-engineering`: WASAPI, endpoint selection, Lite/Full routing, Bluetooth synchronization, capture/render lifecycle and recovery.
+- `audio-dsp-engineering`: filters, resampling, dynamics, calibration DSP and presets.
+- `windows-native-ui-development`: WPF, accessibility, keyboard/screen-reader access, themes, scaling and tray behavior.
+- `multithreading-concurrency`: ownership, cancellation, shared state, event lifetime and races.
+- `automated-testing-debugging`: tests, probes, reproductions, crash/hang diagnosis and resource-leak investigation.
+- `dotnet-performance-optimization`: CPU, memory, allocations, audio deadlines, profiling and package-size measurement.
+- `csharp-dotnet-development`: C#/.NET APIs, project boundaries and framework compatibility.
+- `code-quality-audit`: safe cleanup, duplication, production review and regression analysis.
+- `dependency-management`: dependency provenance, licenses, security and offline/privacy review.
+- `release-quality-gate`: publish, installer, archive, upgrade/uninstall and release verification.
+- `safe-feature-updates`: cross-layer changes that preserve behavior, settings and recovery.
 
 ## Working rules
 
-- Compare existing and reusable DSP against a reproducible reference before adopting it. Review the exact source revision, dependencies, license terms and dataset provenance. Record decisions and measurement limits in docs/architecture/AUDIO_RESEARCH.md.
-
-- Inspect `git status` before editing. Do not overwrite, revert, or stage unrelated user changes. Keep edits scoped to the request.
-- Follow the existing Core / Windows / App / tests separation. Keep platform APIs in `DualWave.Windows` or `DualWave.App`; keep portable DSP and routing logic in `DualWave.Core` where practical. Keep benchmarks, coverage collectors and developer tools outside the app publish graph.
-- Treat audio callbacks and render/capture loops as deadline-sensitive. Keep UI, disk, network, blocking waits, unbounded work and avoidable allocations off those paths.
-- Keep device failure isolated per output, dispose endpoint resources deterministically, and preserve default-device recovery semantics.
-- Keep the product offline. Any proposed network access, telemetry, auto-update, driver download/install or new permission must be rejected unless the user explicitly changes the product requirement.
-- Verify current platform/library details against Microsoft Learn and Context7 before relying on API behavior. Prefer primary documentation; record useful links in the relevant skill.
-- Do not claim Bluetooth radio latency is eliminated. Keep estimates, assumptions and measurement provenance explicit.
-- For significant implementation changes, run `build/quality-check.ps1` or its supported equivalent: Release build, built-in analyzer/build diagnostics, formatting verification, automated tests, and dependency vulnerability audit. Add focused tests for behavior changes. If the user asks for code changes without verification, state checks not run; hardware claims require the documented Windows hardware procedure.
-- Do not delete code solely because a static analyzer reports it as unused. Check XAML bindings, reflection, serialization, native interop, event subscriptions, public API and runtime discovery first.
-- Never treat a microbenchmark as a hardware audio result. Compare before/after under matching conditions and preserve audio correctness.
-- Keep development-only analyzers, tools, coverage collectors and benchmark dependencies out of the app publish and installer dependency graph.
-- For installer or device-default changes, inspect install, upgrade, crash-recovery, uninstall and rollback paths before concluding the change is safe.
-- Before a production release, require a clean Release build, quality script, offline test, installer smoke test, physical-device compatibility check, performance profile, binary-size comparison, privacy/security review and code review. Record unavailable hardware checks as blockers, not passes.
+- Compare existing or reusable DSP with a reproducible reference before adopting it. Review source revision, dependencies, license and dataset provenance; record decisions and measurement limits in `docs/architecture/AUDIO_RESEARCH.md`.
+- Inspect `git status` before editing. Keep changes scoped and preserve existing user edits. Keep portable logic in Core, OS integration in Windows/App, and development tools outside the shipping dependency graph.
+- Keep UI, disk, network, blocking waits, unbounded work and avoidable allocations off audio servicing paths. Dispose endpoint resources deterministically and isolate failures per output.
+- Keep the product offline. Reject telemetry, remote configuration, auto-update, driver download/install and new permissions unless the product requirement changes explicitly.
+- Verify Windows API and package behavior against Microsoft Learn and Context7. Never claim Bluetooth radio latency is eliminated or mistake simulation/microbenchmarks for hardware evidence.
+- For significant changes run `scripts/build/quality-check.ps1` or its supported equivalent: Release build, analyzers, formatting, tests and vulnerability audit. Add focused tests for behavior changes. Record unavailable hardware checks as NOT RUN.
+- Before release require a clean build, full quality gate, offline check, installer smoke/upgrade/uninstall review, physical-device verification, performance profile, size comparison and privacy/security/code review. Preserve existing settings and rollback behavior.

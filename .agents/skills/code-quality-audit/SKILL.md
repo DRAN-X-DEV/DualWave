@@ -27,4 +27,6 @@ Report concrete correctness/maintenance risks before style. Include file/line, s
 
 ## Validation
 
-Use `dotnet format DualWave.sln --verify-no-changes --no-restore` and `build/quality-check.ps1`. Roslyn warnings are useful evidence but are not proof that runtime-discovered code is dead.
+Use `dotnet format DualWave.sln --verify-no-changes --no-restore` and `scripts/build/quality-check.ps1`. Roslyn warnings are useful evidence but are not proof that runtime-discovered code is dead.
+
+For production review, trace changed behavior through callers, settings, engine lifecycle, UI and installer. Prioritize audio deadlines, races, endpoint recovery, latency accounting, DSP clipping/NaNs, UI blocking, privacy/network changes and install/uninstall hazards. Confirm API assumptions against Microsoft Learn/Context7, and state what was not tested.

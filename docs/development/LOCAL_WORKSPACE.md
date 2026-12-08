@@ -5,7 +5,7 @@ contains the current verified installer and portable ZIP. The workspace launcher
 passes the Downloads path to the source build entry point:
 
 ```cmd
-Source\Build-Setup.cmd -DownloadDirectory "%CD%\Downloads" -ArchiveDirectory "C:\DualWave-Archive"
+Source\scripts\Build-Setup.cmd -DownloadDirectory "%CD%\Downloads" -ArchiveDirectory "C:\DualWave-Archive"
 ```
 
 Without these options, the source entry point still writes to `dist/`.
@@ -28,7 +28,7 @@ With the pinned SDK, PowerShell 7 and Inno Setup 6 already installed, run
 `Build-Setup.cmd` from the repository root, or:
 
 ```powershell
-./build/local-release.ps1 -NoOpen
+./scripts/build/local-release.ps1 -NoOpen
 ```
 
 A successful run verifies both package hashes, replaces the local `dist`
@@ -45,13 +45,13 @@ Keep the exact candidate and its evidence until the documented release gates pas
 Close the IDE and any active builds. Preview first:
 
 ```powershell
-./build/clean-local.ps1
+./scripts/build/clean-local.ps1
 ```
 
 If the preview is correct, remove only ignored project bin/obj outputs:
 
 ```powershell
-./build/clean-local.ps1 -Apply
+./scripts/build/clean-local.ps1 -Apply
 ```
 
 The next build restores these outputs. Never use a blanket `git clean -fdx`.
