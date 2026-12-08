@@ -82,7 +82,7 @@ contains the same five entries; the installer copies those files. VB-CABLE files
 excluded by default and were not present in the staged package.
 
 For DSP microbenchmark evidence and the physical performance measurements still
-required, see [PERFORMANCE_BASELINE.md](../PERFORMANCE_BASELINE.md).
+required, see [docs/development/PERFORMANCE_BASELINE.md](../development/PERFORMANCE_BASELINE.md).
 
 ## Documentation
 

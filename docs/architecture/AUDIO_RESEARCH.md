@@ -36,7 +36,7 @@ This is a shortlist. A candidate needs source and license review at a pinned rev
 | PFFFT, KissFFT | FFT kernels for calibration and convolution | Benchmark the actual transform sizes against the existing managed FFT. Include startup, memory, and interop cost. |
 | libmysofa, Resonance Audio | SOFA handling and spatial rendering references | Evaluate only for a specified rendering mode. Check each HRTF dataset separately. |
 
-No external source, binary, or dataset was added for the first implementation. The shipped dependency register remains in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+No external source, binary, or dataset was added for the first implementation. The shipped dependency register remains in [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
 
 ## Adoption criteria
 

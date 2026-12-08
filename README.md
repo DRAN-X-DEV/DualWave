@@ -1,63 +1,54 @@
-# DualWave
+<p align="center"><img src="assets/branding/dualwave-256.png" alt="DualWave logo" width="96"></p>
+<h1 align="center">DualWave</h1>
+<p align="center"><strong>Two speakers. One experience.</strong></p>
+<p align="center">Play your Windows audio through two compatible outputs with one desktop app.</p>
+<p align="center">
+  <a href="https://github.com/DRAN-X-DEV/DualWave/actions/workflows/build.yml"><img src="https://github.com/DRAN-X-DEV/DualWave/actions/workflows/build.yml/badge.svg?branch=main" alt="Build status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+</p>
+<p align="center"><a href="docs/README.md">Documentation</a> · <a href="https://github.com/DRAN-X-DEV/DualWave/issues/new/choose">Report an issue</a></p>
 
-**Two speakers. One experience.**
+## Download and installation
 
-DualWave plays Windows audio through two compatible playback outputs. It operates offline, without accounts, advertisements or telemetry.
+The current public release is a **source preview**. The standalone Windows installer and portable ZIP will be available after the offline installation and playback checks pass. [GitHub Releases](https://github.com/DRAN-X-DEV/DualWave/releases) · [Release status](docs/release/PUBLICATION_STATUS.md)
 
-![DualWave beta.3 Home screen with two example outputs](docs/screenshots/home-dark-100.png)
+The standalone packages include the .NET Desktop Runtime. If you already have a local test package, run the installer or extract the entire portable ZIP and open `DualWave.exe`.
 
-The screenshot comes from the beta.3 app with sample devices.
+## Screenshots
 
-## Release status
+<p align="center"><img src="docs/screenshots/home-dark-100.png" alt="DualWave Home showing two sample outputs and the Windows volume control" width="760"></p>
 
-This repository contains the MIT-licensed source for the **0.9.0-beta.5**
-candidate. The existing GitHub release is a source archive for developers.
-Public installer and portable downloads are pending a Realtek + Croma listening
-retest and clean offline Windows installation verification.
+Captured from DualWave using its sample audio devices.
 
-See [publication status](docs/PUBLICATION_STATUS.md),
-[releases](https://github.com/DRAN-X-DEV/DualWave/releases), and
-[report a bug](https://github.com/DRAN-X-DEV/DualWave/issues).
-Do not download installers from unofficial mirrors.
+## Features
 
-## Install on Windows
+- Play through two compatible Windows audio outputs.
+- Choose each output in Settings and adjust its volume independently.
+- Use estimated alignment or adjust the mirrored output delay manually.
+- Use Windows playback directly. An optional virtual cable enables processing and microphone calibration for both outputs.
 
-**[View available GitHub releases](https://github.com/DRAN-X-DEV/DualWave/releases)** (currently source only). Do not mistake a source ZIP for the Windows installer.
+## System requirements
 
-For an existing local development checkout, the one-click `Build-Setup.cmd` entry point builds a local candidate and opens `dist/`, where the installer, portable ZIP and checksums are kept together. Double-click `dist/DualWave-Setup-x64.exe` after a successful build. End users need neither the SDK nor the build tools for a standalone installer. See [local workspace and cleanup](docs/LOCAL_WORKSPACE.md).
+The current release test target is **Windows 11 x64** with two compatible playback endpoints. Device and format support varies. [Compatibility evidence](docs/user-guide/COMPATIBILITY.md)
 
-## Install and choose outputs
+## Quick start
 
-The release test target is **Windows 11 x64** with two compatible playback
-endpoints. The local **DualWave-Setup-x64.exe** installer and
-**DualWave-Portable-x64.zip** include the .NET 10 desktop runtime. A virtual
-audio cable is optional for processing both outputs and microphone calibration.
-The local installer is unsigned, so Windows may show a reputation warning.
+1. Connect or pair both outputs in Windows.
+2. Open DualWave and select the two outputs in **Settings**. For a laptop and a Bluetooth speaker, start with the laptop as primary.
+3. Play audio and adjust volume from Home. If an output is missing, choose **Re-check devices** in Settings.
 
-DualWave opens directly to Home. Open **Settings** and use the primary and secondary output selectors. DualWave remembers both devices. Select a speaker card on Home to adjust its playback settings. Eligible devices include built-in and wired speakers, headphones, Bluetooth stereo, USB DACs, HDMI, DisplayPort, and other Windows playback endpoints. Driver and format support vary. See the [hardware evidence](docs/COMPATIBILITY.md).
+[Setup and troubleshooting](docs/user-guide/GETTING_STARTED.md)
 
-## Playback and synchronization
+## Privacy and security
 
-DualWave chooses its capture backend automatically. With direct Windows playback, Windows plays the secondary output and DualWave mirrors its mix to the primary. Delay, balance and processing affect the mirrored copy. With an existing compatible virtual cable, DualWave renders both streams and can measure their acoustic timing with a microphone. The installer contains no audio drivers.
+DualWave works offline and has no accounts, ads, or telemetry. [Privacy policy](PRIVACY.md) · [Report a vulnerability](SECURITY.md)
 
-Use Balanced for neutral stereo. Each output card controls its Windows endpoint volume. Master volume controls the Windows default endpoint. To adjust timing by ear, disable automatic alignment on the rendered output and adjust its delay. With direct playback, swap the outputs if the other device needs delay.
+## Developer documentation
 
-If a device is missing, reconnect it in Windows and select **Re-check devices**. For Bluetooth, use the stereo endpoint. Check endpoint mute and ensure the source app follows the Windows default output. Review diagnostics before sharing them.
+Use the .NET SDK pinned in `global.json`. On Windows, run `dotnet build DualWave.sln -c Release` and `./build/quality-check.ps1`. With PowerShell 7 and Inno Setup installed, `Build-Setup.cmd` builds a local candidate.
 
-If you hear echo with direct playback, put the slower output in the secondary
-slot and adjust the primary delay. Automatic alignment is an estimate. If
-crackling or dropouts persist, copy diagnostics immediately after playback.
+[Documentation index](docs/README.md) · [Workspace and packaging](docs/development/LOCAL_WORKSPACE.md)
 
-## Develop
+## Contributing and licensing
 
-Install the .NET SDK pinned in `global.json`. Run
-`dotnet build DualWave.sln -c Release` and `./build/quality-check.ps1` from
-the repository root. To build the local installer, install Inno Setup 6 and
-run `Build-Setup.cmd` or `./build/local-release.ps1` using PowerShell 7.
-For advanced packaging or CI, use `./build/package.ps1 -OutputDirectory artifacts/local-release` with a fresh output directory. Preview safe cache cleanup with `./build/clean-local.ps1`.
-
-Core owns routing and stereo DSP. Windows owns endpoint enumeration, capture, rendering and recovery. App owns the WPF interface. See [contributing](CONTRIBUTING.md), [Windows verification](docs/VERIFY_ON_WINDOWS.md) and [upgrade compatibility](docs/REBRANDING.md).
-
-See the [privacy policy](PRIVACY.md) for local storage and microphone calibration.
-
-See [publishing updates](docs/PUBLISHING.md) for the maintainer release procedure.
+DualWave is available under the [MIT license](LICENSE). See the [contribution guide](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md), and [third-party notices](THIRD_PARTY_NOTICES.md).

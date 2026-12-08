@@ -1,0 +1,11 @@
+# DualWave documentation
+
+| Area | Start here |
+| --- | --- |
+| Use DualWave | [Quick start](user-guide/GETTING_STARTED.md) and [compatibility evidence](user-guide/COMPATIBILITY.md) |
+| Develop | [Local workspace](development/LOCAL_WORKSPACE.md) and [quality checks](development/CODE_QUALITY.md) |
+| Architecture | [Design decisions](architecture/DECISIONS.md) and [audio research](architecture/AUDIO_RESEARCH.md) |
+| Security | [Reporting policy](../SECURITY.md), [privacy](../PRIVACY.md), and [release audit](security/FINAL_SECURITY_AUDIT.md) |
+| Release | [Publication status](release/PUBLICATION_STATUS.md), [Windows verification](release/VERIFY_ON_WINDOWS.md), and [publishing guide](release/PUBLISHING.md) |
+
+Older verification and design records are retained as dated engineering evidence.

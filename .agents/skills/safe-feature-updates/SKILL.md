@@ -7,7 +7,7 @@ description: Plan and implement DualWave feature changes while preserving existi
 
 ## Before implementation
 
-1. Inspect the working tree, current product behavior in `README.md`, relevant decisions in `docs/DECISIONS.md`, progress/traceability docs, and adjacent tests. Treat uncommitted changes as user-owned.
+1. Inspect the working tree, current product behavior in `README.md`, relevant decisions in `docs/architecture/DECISIONS.md`, progress/traceability docs, and adjacent tests. Treat uncommitted changes as user-owned.
 2. Write down the user-visible behavior, affected layers (Core, Windows, App, tests, packaging), compatibility constraints, failure modes and rollback path.
 3. Identify invariants: offline operation; no automatic driver install; independent output recovery; stable endpoint IDs; per-user settings; saved-default restoration; honest Bluetooth/A/V limits.
 4. Check whether the feature requires a package, permission, network access, schema change, persistent data or installer behavior. Use the focused security/packaging skill too.

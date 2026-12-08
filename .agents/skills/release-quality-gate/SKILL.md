@@ -9,10 +9,10 @@ description: Run DualWave's pre-release engineering gate for build, tests, forma
 
 1. Inspect `git status` and exact release diff; preserve unrelated user changes.
 2. Run `build/quality-check.ps1` and resolve or document build, analyzer, formatting, test and vulnerability results.
-3. Build and package Release artifacts into a clean output. Compare executable, ZIP, installer and installed sizes with `PERFORMANCE_BASELINE.md`; verify dev tools/test dependencies are absent.
+3. Build and package Release artifacts into a clean output. Compare executable, ZIP, installer and installed sizes with `docs/development/PERFORMANCE_BASELINE.md`; verify dev tools/test dependencies are absent.
 4. Install/uninstall test in a disposable Windows profile or VM. Verify per-user scope, shortcuts, upgrades, settings retention and default-device recovery.
 5. Verify offline start and operation with network disconnected; check no telemetry, account, ad, updater or driver-download path was added.
-6. Complete physical hardware checks in `docs/VERIFY_ON_WINDOWS.md`: both outputs, sync/drift, Bluetooth reconnect, dropouts, idle/active CPU and listening. Simulation is not a hardware pass.
+6. Complete physical hardware checks in `docs/release/VERIFY_ON_WINDOWS.md`: both outputs, sync/drift, Bluetooth reconnect, dropouts, idle/active CPU and listening. Simulation is not a hardware pass.
 7. Review accessibility, security/privacy, dependency licenses/advisories and final code diff.
 
 ## Evidence table
@@ -21,7 +21,7 @@ For every gate record `PASS`, `FAIL` or `NOT RUN`, plus command/device, date and
 
 ## References
 
-- `CODE_QUALITY.md`
-- `PERFORMANCE_BASELINE.md`
-- `docs/VERIFY_ON_WINDOWS.md`
+- `docs/development/CODE_QUALITY.md`
+- `docs/development/PERFORMANCE_BASELINE.md`
+- `docs/release/VERIFY_ON_WINDOWS.md`
 - `build/quality-check.ps1`

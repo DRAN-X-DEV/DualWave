@@ -23,7 +23,7 @@ Audit date: 2026-12-07 (Windows client date). This report describes the current 
 | Tool | State |
 |---|---|
 | Roslyn compiler and .NET analyzers | Included with the .NET SDK; Release build reports 0 warnings |
-| `dotnet format` | Available in SDK 8.0.428 (format verification currently reports whitespace differences; see `CODE_QUALITY.md`) |
+| `dotnet format` | Available in SDK 8.0.428 (format verification currently reports whitespace differences; see `docs/development/CODE_QUALITY.md`) |
 | Local pinned .NET tools | `.config/dotnet-tools.json`: `dotnet-counters`, `dotnet-dump`, `dotnet-gcdump`, `dotnet-stack`, `dotnet-trace` 8.0.547301; `ilspycmd` 9.1.0.7988. `dotnet tool restore` succeeded. |
 | Existing global .NET tools | `dotnet-counters`, `dotnet-dump`, `dotnet-stack`, `dotnet-trace` 10.0.750501 were visible globally during audit. The project manifest pins the .NET 8-compatible tool line for contributors. |
 | BenchmarkDotNet | Added as a pinned 0.15.8 reference only in `tools/DualWave.Benchmarks`; two Core DSP benchmarks ran in Release. |
@@ -61,10 +61,10 @@ To restore project-pinned tools, run `dotnet tool restore`. To run the local che
 
 - `dotnet restore DualWave.sln`: passed.
 - `dotnet build DualWave.sln -c Release --no-restore`: passed, 0 warnings and 0 errors.
-- Unit/integration tests with Coverlet: 165 passed on the final run (140 Core, 25 Windows). One Windows integration test failed once on the first parallel run, then passed by itself and on the complete rerun; see `CODE_QUALITY.md`.
+- Unit/integration tests with Coverlet: 165 passed on the final run (140 Core, 25 Windows). One Windows integration test failed once on the first parallel run, then passed by itself and on the complete rerun; see `docs/development/CODE_QUALITY.md`.
 - NuGet vulnerability audit: no vulnerable packages reported by current NuGet sources.
 - `dotnet format --verify-no-changes`: failed on 160 whitespace diagnostics across 12 files. No bulk format was applied.
 - Isolated self-contained single-file win-x64 publish: succeeded. Portable ZIP succeeded. Inno Setup compilation failed at `installer/dualwave.iss` line 47 because `VersionInfoProductVersion` receives `0.9.0-beta`, which Inno rejects.
 - No physical Bluetooth/audio synchronization, installer install/uninstall, or UI accessibility hardware check was performed.
 
-See `CODE_QUALITY.md` and `PERFORMANCE_BASELINE.md` for evidence and follow-up.
+See `docs/development/CODE_QUALITY.md` and `docs/development/PERFORMANCE_BASELINE.md` for evidence and follow-up.

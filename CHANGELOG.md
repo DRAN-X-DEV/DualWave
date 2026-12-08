@@ -52,4 +52,4 @@ All notable changes to DualWave are documented in this file.
 - 106 automated tests (87 Core, 19 Windows)
 - Idle CPU reduced to 3.85% of one core
 
-See `docs/TRACEABILITY.md` and `docs/PROGRESS.md` for the full requirement matrix.
+See `docs/architecture/TRACEABILITY.md` and `docs/development/PROGRESS.md` for the full requirement matrix.
