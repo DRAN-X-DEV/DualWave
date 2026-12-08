@@ -43,7 +43,7 @@ rewrite the parts that hard-code three outputs or the old render path.
 | Endpoint catalog | `src/DualWave.Windows/Wasapi/EndpointCatalog.cs` | Use the testable classifier; add classification to verbose diagnostics; keep the parent-tree/name fallback. |
 | Windows engine | `src/DualWave.Windows/Wasapi/WindowsAudioEngine.cs` | Two paths; renderer selected through the strategy chain. |
 | Probe | `tools/DualWave.Probe/Program.cs`, `ProbeRoute.cs` | Two-output selection; `baseline`, `tone`, `smoke`, `route`, `bt-stress`, `all`. |
-| Tuning | `config/tuning.default.json`, `src/DualWave.Core/Settings/TuningStore.cs` | Add `renderer`, `smokeTestSeconds`, `openRetries`, `retryWaitMs`. |
+| Tuning | `src/DualWave.Core/Settings/tuning.default.json`, `src/DualWave.Core/Settings/TuningStore.cs` | Add `renderer`, `smokeTestSeconds`, `openRetries`, `retryWaitMs`. |
 
 ## Replaced or retired
 
