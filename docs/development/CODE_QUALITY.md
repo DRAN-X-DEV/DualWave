@@ -1,5 +1,21 @@
 # DualWave Code Quality and Release Checks
 
+## Latest pull-request verification — 2026-12-08
+
+[GitHub Actions run](https://github.com/DRAN-X-DEV/DualWave/actions/runs/48125112345) for commit `a93c4ad` on `codex/maximum-safe-cleanup`:
+
+| Check | Result | Evidence |
+|---|---|---|
+| Release build and analyzers | Pass | Windows job built `DualWave.sln` in Release with NuGet auditing enabled. |
+| NuGet vulnerability audit | Pass | `NuGetAudit=true`, `NuGetAuditMode=all`; build completed successfully. |
+| Automated tests | Pass | 152 Core + 27 Windows = 179 passed; 0 failed or skipped. |
+| Installer and portable package | Pass | Pinned Inno Setup 6.7.3 installed and `scripts/build/package.ps1` completed. |
+| Package validation | Pass | Checksum manifest, CycloneDX SBOM and third-party notices verified; combined uploaded artifacts: 139,814,917 bytes. |
+| Formatting verification | Not run | The workflow does not run `dotnet format`; the previous local result is recorded below. |
+| Offline install/uninstall and physical playback | Not run | These require an isolated Windows profile and owner hardware verification. |
+
+The local machine has .NET SDK 8.0.428 and cannot use the repository-pinned 10.0.404 SDK. Build, test and package validation ran on GitHub's Windows runner.
+
 ## Current verification — 2026-12-07
 
 | Check | Result | Evidence |
