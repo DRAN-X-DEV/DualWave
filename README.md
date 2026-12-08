@@ -1,18 +1,32 @@
-<p align="center"><img src="assets/branding/dualwave-256.png" alt="DualWave logo" width="96"></p>
+<p align="center"><img src="assets/branding/dualwave-256.png" alt="DualWave logo" width="80"></p>
 <h1 align="center">DualWave</h1>
 <p align="center"><strong>Two speakers. One experience.</strong></p>
-<p align="center">Play your Windows audio through two compatible outputs with one desktop app.</p>
 <p align="center">
-  <a href="https://github.com/DRAN-X-DEV/DualWave/actions/workflows/build.yml"><img src="https://github.com/DRAN-X-DEV/DualWave/actions/workflows/build.yml/badge.svg?branch=main" alt="Build status"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+  <a href="#system-requirements"><img src="https://img.shields.io/badge/Windows%2011-x64-343a40?style=flat-square" alt="Windows 11 x64 target"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Open%20source-MIT-343a40?style=flat-square" alt="Open source under MIT"></a>
+  <a href="PRIVACY.md"><img src="https://img.shields.io/badge/Offline-343a40?style=flat-square" alt="Works offline"></a>
 </p>
-<p align="center"><a href="docs/README.md">Documentation</a> · <a href="https://github.com/DRAN-X-DEV/DualWave/issues/new/choose">Report an issue</a></p>
+<p align="center">
+  <a href="docs/release/PUBLICATION_STATUS.md"><img src="https://img.shields.io/badge/Windows%20release%20status-238636?style=for-the-badge" alt="Check Windows release status"></a>
+</p>
+<p align="center"><sub>Public source preview available · Windows installer pending verification</sub></p>
 
-## Download and installation
+---
 
-The current public release is a **source preview**. The standalone Windows installer and portable ZIP will be available after the offline installation and playback checks pass. [GitHub Releases](https://github.com/DRAN-X-DEV/DualWave/releases) · [Release status](docs/release/PUBLICATION_STATUS.md)
+<h2 align="center">Powerful audio. Simple controls.</h2>
 
-The standalone packages include the .NET Desktop Runtime. If you already have a local test package, run the installer or extract the entire portable ZIP and open `DualWave.exe`.
+Play Windows audio through two compatible outputs with independent volume controls and timing adjustment.
+
+<table align="center">
+  <tr>
+    <td align="center"><strong>Dual output</strong><br>Play through two compatible devices.</td>
+    <td align="center"><strong>Audio synchronization</strong><br>Estimate alignment or adjust delay manually.</td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Volume control</strong><br>Adjust each output independently.</td>
+    <td align="center"><strong>Privacy first</strong><br>Works offline, with no accounts or telemetry.</td>
+  </tr>
+</table>
 
 ## Screenshots
 
@@ -20,12 +34,11 @@ The standalone packages include the .NET Desktop Runtime. If you already have a 
 
 Captured from DualWave using its sample audio devices.
 
-## Features
+## Download and installation
 
-- Play through two compatible Windows audio outputs.
-- Choose each output in Settings and adjust its volume independently.
-- Use estimated alignment or adjust the mirrored output delay manually.
-- Use Windows playback directly. An optional virtual cable enables processing and microphone calibration for both outputs.
+The [public release](https://github.com/DRAN-X-DEV/DualWave/releases) contains source code. Windows packages are pending [offline installation and playback checks](docs/release/PUBLICATION_STATUS.md).
+
+Local standalone packages include the .NET Desktop Runtime. Run the installer or extract the entire portable ZIP and open `DualWave.exe`. Direct playback uses Windows audio. An optional virtual cable enables processing and microphone calibration for both outputs.
 
 ## System requirements
 
