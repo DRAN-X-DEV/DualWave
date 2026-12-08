@@ -10,7 +10,7 @@ The screenshot comes from the beta.3 app with sample devices.
 
 ## Release status
 
-This repository contains the MIT-licensed source for the **0.9.0-beta.3**
+This repository contains the MIT-licensed source for the **0.9.0-beta.5**
 candidate. The existing GitHub release is a source archive for developers.
 Public installer and portable downloads are pending a Realtek + Croma listening
 retest and clean offline Windows installation verification.
@@ -34,7 +34,7 @@ endpoints. The local **DualWave-Setup-x64.exe** installer and
 audio cable is optional for processing both outputs and microphone calibration.
 The local installer is unsigned, so Windows may show a reputation warning.
 
-Open **Settings** and use the primary and secondary output selectors. DualWave remembers both devices. Select a speaker card on Home to adjust its playback settings. Eligible devices include built-in and wired speakers, headphones, Bluetooth stereo, USB DACs, HDMI, DisplayPort, and other Windows playback endpoints. Driver and format support vary. See the [hardware evidence](docs/COMPATIBILITY.md).
+DualWave opens directly to Home. Open **Settings** and use the primary and secondary output selectors. DualWave remembers both devices. Select a speaker card on Home to adjust its playback settings. Eligible devices include built-in and wired speakers, headphones, Bluetooth stereo, USB DACs, HDMI, DisplayPort, and other Windows playback endpoints. Driver and format support vary. See the [hardware evidence](docs/COMPATIBILITY.md).
 
 ## Playback and synchronization
 

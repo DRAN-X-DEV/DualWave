@@ -18,8 +18,10 @@ With the pinned SDK, PowerShell 7 and Inno Setup 6 already installed, run
 ```
 
 A successful run verifies both package hashes, replaces the local `dist`
-folder, and retains the previous folder and publish evidence under
-`artifacts/local-builds/<run-id>/`. A failed build leaves the prior
+folder, and retains the previous folder and publish evidence in the sibling
+`DualWave-Archive/local-builds/<run-id>/` directory. Keep that directory private.
+The SBOM and notices are alongside the packages in `dist/`.
+A failed build leaves the prior
 `dist` untouched unless a filesystem failure also prevents rollback;
 the stage remains available for recovery. No public release is created.
 Keep the exact candidate and its evidence until the documented release gates pass.
