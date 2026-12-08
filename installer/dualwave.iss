@@ -11,7 +11,7 @@
 #endif
 
 #define AppName "DualWave"
-#define AppVersion "0.9.0-beta"
+#define AppVersion "0.9.0-beta.2"
 #define AppPublisher "DualWave"
 #define AppExe "DualWave.exe"
 
@@ -29,7 +29,7 @@ PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir={#ArtifactOutputDir}
-OutputBaseFilename=DualWave-Setup
+OutputBaseFilename=DualWave-Setup-x64
 SetupIconFile=..\assets\branding\dualwave.ico
 UninstallDisplayIcon={app}\{#AppExe}
 WizardStyle=modern
@@ -61,15 +61,7 @@ Type: files; Name: "{autoprograms}\AuraLink.lnk"
 Type: files; Name: "{autodesktop}\AuraLink.lnk"
 
 [Files]
-Source: "{#PublishDir}\DualWave.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "{#PublishDir}\tuning.default.json"; DestDir: "{app}"; Flags: ignoreversion
-Source: "{#PublishDir}\THIRD_PARTY_NOTICES.md"; DestDir: "{app}"; Flags: ignoreversion
-Source: "{#PublishDir}\Inter-LICENSE.txt"; DestDir: "{app}"; Flags: ignoreversion
-Source: "{#PublishDir}\LICENSE.txt"; DestDir: "{app}"; Flags: ignoreversion
-Source: "{#PublishDir}\DualWave.cdx.json"; DestDir: "{app}"; Flags: ignoreversion
-Source: "{#PublishDir}\Licenses\*"; DestDir: "{app}\Licenses"; Flags: ignoreversion
-Source: "{#PublishDir}\Assets\dualwave.svg"; DestDir: "{app}\Assets"; Flags: ignoreversion
-
+Source: "{#PublishDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{autoprograms}\DualWave"; Filename: "{app}\{#AppExe}"

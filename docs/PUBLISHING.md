@@ -14,6 +14,9 @@ engineering history is private and must not be merged or pushed into this reposi
 5. Build with `./build/package.ps1 -OutputDirectory artifacts/release-VERSION`.
    Verify package contents, signatures, SBOM, installation/recovery behavior and
    SHA-256 hashes. Sign before generating final checksums if signing is available.
+   The x64 outputs are `DualWave-Setup-x64.exe` and `DualWave-Portable-x64.zip`.
+   Test the exact installer offline on clean Windows without a separately installed
+   desktop runtime, including first start, upgrade and uninstall.
 6. Commit source changes, push the reviewed branch and tag the tested commit.
    Never force-push or include private historical commits.
 7. Create a GitHub Release for the tag. Upload the approved installer, portable ZIP,

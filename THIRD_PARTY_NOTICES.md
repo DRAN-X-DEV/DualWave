@@ -8,7 +8,7 @@ app dependency manifest. Build, test, and installer tooling is described below.
 | Component | License and use |
 | --- | --- |
 | .NET and Windows Desktop runtime packs | MIT package metadata. The package includes Microsoft's runtime license and applicable third-party notices supplied by the restored packs. |
-| Microsoft Windows SDK .NET projection and WinRT runtime | Windows SDK terms, linked from the pinned Microsoft.Windows.SDK.NET.Ref package. See [Microsoft's terms](https://aka.ms/WinSDKLicenseURL). |
+| Microsoft Windows SDK .NET projection and WinRT runtime | `Microsoft.Windows.SDK.NET.dll` and `WinRT.Runtime.dll` are distributed unmodified from `Microsoft.Windows.SDK.NET.Ref` to enable Bluetooth WinRT calls. See [Microsoft's terms](https://aka.ms/WinSDKLicenseURL) and the [explicit SDK redistribution list](https://learn.microsoft.com/en-us/legal/windows-sdk/redist#microsoftwindowssdknetref). |
 | NAudio 2.2.1 and its component packages | MIT. Based on the license in the exact NuGet package and the component package metadata. Copyright Mark Heath and contributors. |
 | Serilog 4.3.0 and Serilog.Sinks.File 6.0.0 | Apache 2.0. Copyright Serilog contributors. Apache license text included. |
 | Inter | SIL Open Font License 1.1. The bundled font files and their license contain the attribution to The Inter Project Authors. |
