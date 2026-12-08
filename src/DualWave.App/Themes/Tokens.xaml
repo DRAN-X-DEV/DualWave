@@ -1,0 +1,55 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+                    xmlns:conv="clr-namespace:DualWave.App.Converters">
+
+    <!-- Typography -->
+    <FontFamily x:Key="AppFont">pack://application:,,,/Assets/Fonts/#Inter</FontFamily>
+    <FontFamily x:Key="FallbackFont">Segoe UI Variable Text, Segoe UI</FontFamily>
+    <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+    <sys:Double x:Key="FontSizeLargeTitle">28</sys:Double>
+    <sys:Double x:Key="FontSizeHeadline">17</sys:Double>
+    <sys:Double x:Key="FontSizeBody">15</sys:Double>
+    <sys:Double x:Key="FontSizeCaption">12</sys:Double>
+    <sys:Double x:Key="FontSizeSmall">11</sys:Double>
+
+    <!-- Shape and spacing -->
+    <CornerRadius x:Key="CardRadius">20</CornerRadius>
+    <CornerRadius x:Key="ControlRadius">12</CornerRadius>
+    <CornerRadius x:Key="PillRadius">18</CornerRadius>
+    <Thickness x:Key="PagePadding">24</Thickness>
+    <Thickness x:Key="CardPadding">20</Thickness>
+    <sys:Double x:Key="Gap">16</sys:Double>
+
+    <!-- Motion -->
+    <Duration x:Key="QuickMotion">0:0:0.18</Duration>
+    <Duration x:Key="SheetMotion">0:0:0.28</Duration>
+
+    <!-- Brand geometry: seven bars, relative heights 80,145,290,625,290,145,80 -->
+    <Geometry x:Key="IconStandard">M3,16 H5 V20 H3 Z M7,12 H9 V20 H7 Z M11,7 H13 V20 H11 Z M15,3 H17 V20 H15 Z M19,7 H21 V20 H19 Z M23,12 H25 V20 H23 Z M27,16 H29 V20 H27 Z</Geometry>
+    <Geometry x:Key="IconCinema">M3,5 H21 V19 H3 Z M6,8 H9 V11 H6 Z M12,8 H15 V11 H12 Z M18,8 H18.01 V11 H18 Z M6,14 H18 V16 H6 Z</Geometry>
+    <Geometry x:Key="IconNight">M14,3 A9,9 0 1 0 21,15 A7,7 0 0 1 14,3 Z</Geometry>
+    <Geometry x:Key="IconBass">M3,10 H5 V14 H3 Z M7,7 H9 V17 H7 Z M11,4 H13 V20 H11 Z M15,8 H17 V16 H15 Z M19,11 H21 V13 H19 Z</Geometry>
+    <Geometry x:Key="IconGear">M12,8.5 A3.5,3.5 0 1 0 12,15.5 A3.5,3.5 0 1 0 12,8.5 Z M10.5,2 H13.5 L14,4.2 L16.2,5.1 L18.1,3.9 L20.1,5.9 L18.9,7.8 L19.8,10 L22,10.5 V13.5 L19.8,14 L18.9,16.2 L20.1,18.1 L18.1,20.1 L16.2,18.9 L14,19.8 L13.5,22 H10.5 L10,19.8 L7.8,18.9 L5.9,20.1 L3.9,18.1 L5.1,16.2 L4.2,14 L2,13.5 V10.5 L4.2,10 L5.1,7.8 L3.9,5.9 L5.9,3.9 L7.8,5.1 L10,4.2 Z</Geometry>
+    <Geometry x:Key="IconMute">M4,9 H8 L13,4 V20 L8,15 H4 Z M16,9 L20,13 M20,9 L16,13</Geometry>
+    <Geometry x:Key="IconVolume">M4,9 H8 L13,4 V20 L8,15 H4 Z M16,8 A5,5 0 0 1 16,16 M18.5,5.5 A9,9 0 0 1 18.5,18.5</Geometry>
+    <Geometry x:Key="IconLaptop">M5,4 H19 A2,2 0 0 1 21,6 V16 H3 V6 A2,2 0 0 1 5,4 Z M2,18 H22 L20,16 H4 Z</Geometry>
+    <Geometry x:Key="IconSpeaker">M8,3 H16 A3,3 0 0 1 19,6 V18 A3,3 0 0 1 16,21 H8 A3,3 0 0 1 5,18 V6 A3,3 0 0 1 8,3 Z M12,7 A4,4 0 1 0 12,15 A4,4 0 1 0 12,7 Z M12,10 A1,1 0 1 0 12,12 A1,1 0 1 0 12,10 Z</Geometry>
+    <Geometry x:Key="IconCheck">M4,12 L9,17 L20,6</Geometry>
+    <Geometry x:Key="IconClose">M6,6 L18,18 M18,6 L6,18</Geometry>
+    <Geometry x:Key="IconChevron">M8,5 L15,12 L8,19</Geometry>
+    <Geometry x:Key="IconMinimize">M5,12 H19</Geometry>
+    <Geometry x:Key="IconMinus">M5,12 H19</Geometry>
+    <Geometry x:Key="IconPlus">M12,5 V19 M5,12 H19</Geometry>
+    <Geometry x:Key="IconRefresh">M20,12 A8,8 0 1 1 17,5.7 M20,4 V10 H14</Geometry>
+
+    <!-- Converters -->
+    <conv:LevelToGlowConverter x:Key="LevelToGlow"/>
+    <conv:PercentTextConverter x:Key="PercentText"/>
+    <conv:InverseBooleanConverter x:Key="InverseBool"/>
+    <conv:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVisibility"/>
+    <conv:NonEmptyStringToVisibilityConverter x:Key="NonEmptyToVisibility"/>
+    <conv:BooleanToOpacityConverter x:Key="BoolToOpacity"/>
+    <conv:MillisecondsTextConverter x:Key="MsText"/>
+    <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
+</ResourceDictionary>

@@ -1,0 +1,38 @@
+<UserControl x:Class="DualWave.App.Views.AvHelpView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontFamily="{StaticResource AppFont}" FontSize="{StaticResource FontSizeBody}"
+             Foreground="{DynamicResource TextBrush}">
+    <StackPanel>
+        <TextBlock x:Name="LeadText" Style="{StaticResource Headline}" TextWrapping="Wrap" FontSize="15"/>
+        <TextBlock Text="Browser streaming cannot be adjusted. Use the player's own audio delay control."
+                   Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,6,0,16"/>
+
+        <Border Background="{DynamicResource ChipBrush}" CornerRadius="12" Padding="12,10" Margin="0,0,0,16">
+            <StackPanel>
+                <TextBlock Text="A/V sync test" FontSize="13" FontWeight="SemiBold"/>
+                <TextBlock Text="Keep the room quiet. DualWave plays two short bursts and measures their arrival with the laptop microphone."
+                           Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,4,0,8"/>
+                <ProgressBar Value="{Binding CalibrationFraction}" Maximum="1" Height="3" Margin="0,0,0,6"/>
+                <TextBlock x:Name="TestStatus" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                <Button x:Name="MeasureButton" Style="{StaticResource PillButton}" Content="Run A/V sync test"
+                        HorizontalAlignment="Left" Click="Measure_Click" AutomationProperties.Name="Run A/V sync test"/>
+            </StackPanel>
+        </Border>
+
+        <TextBlock Text="VLC" Style="{StaticResource SectionLabel}"/>
+        <TextBlock Text="Tools → Track Synchronization → Audio track synchronization. Move the audio earlier by the number above."
+                   FontSize="13" TextWrapping="Wrap" Margin="0,0,0,12"/>
+
+        <TextBlock Text="mpv" Style="{StaticResource SectionLabel}"/>
+        <TextBlock Text="Press J or J repeatedly, or start mpv with --audio-delay=-0.18 (seconds)."
+                   FontSize="13" TextWrapping="Wrap" Margin="0,0,0,12"/>
+
+        <TextBlock Text="MPC-HC" Style="{StaticResource SectionLabel}"/>
+        <TextBlock Text="View → Options → Audio → Audio time shift. Enter the same number in milliseconds as a negative value."
+                   FontSize="13" TextWrapping="Wrap" Margin="0,0,0,16"/>
+
+        <Button Style="{StaticResource PrimaryPillButton}" Content="Got it" HorizontalAlignment="Right" Click="Done_Click"
+                AutomationProperties.Name="Close A/V help"/>
+    </StackPanel>
+</UserControl>

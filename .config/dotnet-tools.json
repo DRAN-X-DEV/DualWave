@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "isRoot": true,
+  "tools": {
+    "dotnet-counters": {
+      "version": "8.0.547301",
+      "commands": [
+        "dotnet-counters"
+      ]
+    },
+    "dotnet-dump": {
+      "version": "8.0.547301",
+      "commands": [
+        "dotnet-dump"
+      ]
+    },
+    "dotnet-gcdump": {
+      "version": "8.0.547301",
+      "commands": [
+        "dotnet-gcdump"
+      ]
+    },
+    "dotnet-stack": {
+      "version": "8.0.547301",
+      "commands": [
+        "dotnet-stack"
+      ]
+    },
+    "dotnet-trace": {
+      "version": "8.0.547301",
+      "commands": [
+        "dotnet-trace"
+      ]
+    },
+    "ilspycmd": {
+      "version": "9.1.0.7988",
+      "commands": [
+        "ilspycmd"
+      ]
+    }
+  }
+}

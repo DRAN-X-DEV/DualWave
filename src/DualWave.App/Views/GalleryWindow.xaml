@@ -1,0 +1,211 @@
+<Window x:Class="DualWave.App.Views.GalleryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="clr-namespace:DualWave.App.Controls"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="DualWave UI Gallery" Icon="pack://application:,,,/Assets/dualwave.ico"
+        Width="780" Height="1270" WindowStyle="None" ResizeMode="CanResize"
+        WindowStartupLocation="CenterScreen" Background="{DynamicResource WindowBaseBrush}"
+        FontFamily="{StaticResource AppFont}" FontSize="{StaticResource FontSizeBody}"
+        Foreground="{DynamicResource TextBrush}" UseLayoutRounding="True" SnapsToDevicePixels="True">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="46" ResizeBorderThickness="6" CornerRadius="0"
+                            GlassFrameThickness="0" UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+
+    <Grid>
+        <Border Background="{DynamicResource WindowBaseBrush}"/>
+        <Border Background="{DynamicResource WindowGradientBrush}" Opacity="0.96"/>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="46"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Background="Transparent">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="18,0,0,0" IsHitTestVisible="False">
+                    <c:BrandLogo Width="20" Height="20" ShowTile="True"/>
+                    <TextBlock Text="DualWave design gallery" FontSize="13" FontWeight="SemiBold" Margin="9,0,0,0" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="ThemeLabel" Style="{StaticResource Caption}" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0"
+                            shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Button Style="{StaticResource WindowButton}" Click="Minimize_Click" AutomationProperties.Name="Minimize">
+                        <Path Data="{StaticResource IconMinimize}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                              StrokeThickness="1.2" Width="10" Height="10" Stretch="Uniform"/>
+                    </Button>
+                    <Button Style="{StaticResource CloseWindowButton}" Click="Close_Click" AutomationProperties.Name="Close">
+                        <Path Data="{StaticResource IconClose}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                              StrokeThickness="1.3" Width="10" Height="10" Stretch="Uniform"/>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="24,4,18,12">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="14"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Typography -->
+                        <c:GlassCard>
+                            <StackPanel>
+                                <TextBlock Text="Typography" Style="{StaticResource SectionLabel}"/>
+                                <TextBlock Text="DualWave" Style="{StaticResource LargeTitle}"/>
+                                <TextBlock Text="Two speakers. One room." Style="{StaticResource Headline}" Margin="0,2,0,0"/>
+                                <TextBlock Text="Body text is Inter at 15 px with a comfortable line height." Style="{StaticResource Body}"
+                                           TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                <TextBlock Text="Secondary caption for hints and device details." Style="{StaticResource Caption}"
+                                           TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                <WrapPanel Margin="0,10,0,0">
+                                    <c:StatusPill Content="Connected" Status="Success" Margin="0,0,6,6"/>
+                                    <c:StatusPill Content="Reconnecting" Status="Warning" Margin="0,0,6,6"/>
+                                    <c:StatusPill Content="Unavailable" Status="Error" Margin="0,0,6,6"/>
+                                    <c:StatusPill Content="Off" Status="Neutral" Margin="0,0,0,6"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </c:GlassCard>
+
+                        <!-- Buttons -->
+                        <c:GlassCard Grid.Column="2">
+                            <StackPanel>
+                                <TextBlock Text="Buttons" Style="{StaticResource SectionLabel}"/>
+                                <WrapPanel>
+                                    <Button Style="{StaticResource PillButton}" Content="Pill" Margin="0,0,8,8"/>
+                                    <Button Style="{StaticResource PrimaryPillButton}" Content="Primary" Margin="0,0,8,8"/>
+                                    <Button Style="{StaticResource IconButton}" Margin="0,0,8,8">
+                                        <Path Data="{StaticResource IconRefresh}" Stroke="{DynamicResource SecondaryTextBrush}" StrokeThickness="1.6"
+                                              Width="15" Height="15" Stretch="Uniform"/>
+                                    </Button>
+                                    <Button Style="{StaticResource LinkButton}" Content="Link action" Margin="0,0,8,8"/>
+                                    <Button Style="{StaticResource PillButton}" Content="Disabled" IsEnabled="False" Margin="0,0,8,8"/>
+                                </WrapPanel>
+                                <Button Style="{StaticResource ListRowButton}" Margin="0,4,0,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Data="{StaticResource IconSpeaker}" Stroke="{DynamicResource SilverBarBrush}" StrokeThickness="1.4"
+                                              Width="16" Height="18" Stretch="Uniform" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Croma 10W CRSP1520" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Selected" Style="{StaticResource Caption}" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                                <TextBlock Text="States" Style="{StaticResource SectionLabel}" Margin="0,10,0,4"/>
+                                <WrapPanel>
+                                    <Button Style="{StaticResource PillButton}" Content="Normal" Margin="0,0,6,6"/>
+                                    <Button Style="{StaticResource GalleryHoverButton}" Content="Hover" Margin="0,0,6,6"/>
+                                    <Button Style="{StaticResource GalleryPressedButton}" Content="Pressed" Margin="0,0,6,6"/>
+                                    <Button Style="{StaticResource GalleryFocusedButton}" Content="Focused" Margin="0,0,6,6"/>
+                                    <Button Style="{StaticResource PillButton}" Content="Disabled" IsEnabled="False" Margin="0,0,6,6"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </c:GlassCard>
+                    </Grid>
+
+                    <!-- Controls -->
+                    <c:GlassCard Margin="0,14,0,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="24"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Toggles and checks" Style="{StaticResource SectionLabel}"/>
+                                <Grid Margin="0,0,0,10">
+                                    <TextBlock Text="Start with Windows" FontSize="13" VerticalAlignment="Center"/>
+                                    <c:ToggleSwitch HorizontalAlignment="Right" IsChecked="True"/>
+                                </Grid>
+                                <Grid Margin="0,0,0,10">
+                                    <TextBlock Text="Automatic sync" FontSize="13" VerticalAlignment="Center"/>
+                                    <c:ToggleSwitch HorizontalAlignment="Right"/>
+                                </Grid>
+                                <CheckBox Content="Audio enhancements are off" IsChecked="True" Margin="0,4"/>
+                                <CheckBox Content="Spatial Sound is off" Margin="0,4"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Segments" Style="{StaticResource SectionLabel}"/>
+                                <c:SegmentedControl x:Name="Segments" Margin="0,0,0,12"/>
+                                <TextBlock Text="Latency profile" Style="{StaticResource SectionLabel}"/>
+                                <c:SegmentedControl x:Name="Latency"/>
+                            </StackPanel>
+                        </Grid>
+                    </c:GlassCard>
+
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="14"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Sliders -->
+                        <c:GlassCard>
+                            <StackPanel>
+                                <TextBlock Text="Sliders" Style="{StaticResource SectionLabel}"/>
+                                <Grid Margin="0,0,0,8">
+                                    <TextBlock Text="Master" FontSize="13" VerticalAlignment="Center"/>
+                                    <TextBlock Text="72%" Style="{StaticResource Caption}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                </Grid>
+                                <c:BigSlider Value="72" Margin="0,0,0,10"/>
+                                <Grid Margin="0,0,0,8">
+                                    <TextBlock Text="Surround" FontSize="13" VerticalAlignment="Center"/>
+                                    <TextBlock Text="40%" Style="{StaticResource Caption}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                </Grid>
+                                <c:BigSlider Value="40" Height="28"/>
+                            </StackPanel>
+                        </c:GlassCard>
+
+                        <!-- Feedback -->
+                        <c:GlassCard Grid.Column="2">
+                            <StackPanel>
+                                <TextBlock Text="Feedback" Style="{StaticResource SectionLabel}"/>
+                                <ProgressBar Value="0.55" Maximum="1" Margin="0,0,0,12"/>
+                                <c:ToastPill IsOpen="True" Content="Sync fixed. The speakers are aligned." HorizontalAlignment="Left"/>
+                                <TextBlock Text="Toasts auto-dismiss; sheets slide from the bottom with a scrim."
+                                           Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,10,0,0"/>
+                            </StackPanel>
+                        </c:GlassCard>
+                    </Grid>
+
+                    <!-- Presets -->
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <c:PresetTile Grid.Column="0" Title="Standard" Caption="As recorded" IconData="{StaticResource IconStandard}"/>
+                        <c:PresetTile Grid.Column="2" Title="Cinema" Caption="Wide" IconData="{StaticResource IconCinema}" IsChecked="True"/>
+                        <c:PresetTile Grid.Column="4" Title="Night" Caption="Quiet" IconData="{StaticResource IconNight}"/>
+                        <c:PresetTile Grid.Column="6" Title="Bass" Caption="Deep" IconData="{StaticResource IconBass}"/>
+                    </Grid>
+
+                    <!-- Speakers -->
+                    <c:GlassCard Margin="0,14,0,0" Padding="12,8">
+                        <StackPanel>
+                            <TextBlock Text="Speakers" Style="{StaticResource SectionLabel}"/>
+                            <Grid Height="150">
+                                <c:SpeakerOrb Width="150" Height="146" HorizontalAlignment="Left" Margin="10,0,0,0"
+                                              SpeakerName="Primary output" StatusText="Connected" Level="0.55" Peak="0.7"/>
+                                <c:SpeakerOrb Width="150" Height="146" HorizontalAlignment="Right" Margin="0,0,10,0"
+                                              IsBluetooth="True" SpeakerName="Croma 10W CRSP1520" StatusText="Connected"
+                                              Level="0.35" Peak="0.5" BatteryText="80%"/>
+                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,30,0,0">
+                                    <c:LevelBars Width="90" Height="34" Level="0.65" Peak="0.8"
+                                                 BarBrush="{DynamicResource SilverBarBrush}"/>
+                                    <TextBlock Text="Seven-bar meter" Style="{StaticResource Caption}" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </c:GlassCard>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>

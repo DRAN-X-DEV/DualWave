@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "renderer": "wasapiout",
+  "smokeTestSeconds": 2,
+  "openRetries": 3,
+  "retryWaitMs": 1000,
+  "drift": { "kpPerMs": 0.0002, "kiPerMsSec": 0.00001, "clampPpm": 3000, "updateMs": 20, "fillLpfMs": 200, "hardResyncMs": 100 },
+  "resampler": { "taps": 64, "phases": 512, "kaiserBeta": 8, "cutoffFactor": 0.46 },
+  "delay": { "slewMsPerSec": 10, "crossfadeMs": 20, "commitDebounceMs": 100 },
+  "latencyProfiles": {
+    "Low":      { "bufferMs": 20,  "fifoTargetMs": 20 },
+    "Balanced": { "bufferMs": 50,  "fifoTargetMs": 40 },
+    "Safe":     { "bufferMs": 120, "fifoTargetMs": 80 }
+  },
+  "assumedBluetoothLatencyMs": 170,
+  "defaultFrontDelayMs": 150,
+  "limiter": { "lookaheadMs": 3, "releaseMs": 80 },
+  "reverb": { "lengthsAt48k": [1423, 1783, 1973, 2099, 2557, 2879, 3221, 3803] },
+  "compressorAutoMakeupFactor": 0.6,
+  "autoRemap": { "enabled": true, "crossfadeMs": 300 },
+  "bluetoothStress": { "warnXrunsPerMin": 1, "failXrunsPerMin": 5 },
+  "calibration": {
+    "runs": 5, "requiredValidRuns": 3, "recordMs": 2500, "preRollMs": 250,
+    "burstDurationMs": 250, "burstLowHz": 300, "burstHighHz": 6000, "burstLevelDb": -20,
+    "gapMs": 250, "peakToMedianThreshold": 6, "maxLaptopDelayMs": 500, "consistencyToleranceMs": 20
+  },
+  "presetOverrides": { "CinemaSurround": {}, "NightDialogue": {}, "BassTheatre": {}, "Standard": {} }
+}

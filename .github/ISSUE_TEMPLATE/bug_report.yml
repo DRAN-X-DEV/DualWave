@@ -1,0 +1,58 @@
+name: Bug report
+description: Report a problem with DualWave
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please paste the diagnostics text from
+        **Settings → Advanced → Copy diagnostics** only after reviewing it.
+        Remove personal paths, device identifiers, and other private information.
+        Report security vulnerabilities privately using SECURITY.md.
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics text
+      description: Paste only relevant, reviewed and redacted diagnostics.
+      placeholder: Paste diagnostics here...
+    validations:
+      required: false
+  - type: input
+    id: speaker_model
+    attributes:
+      label: Bluetooth speaker model
+      description: For example "Croma 10W CRSP1520" or "Realtek laptop speakers".
+      placeholder: e.g. Croma 10W CRSP1520
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Capture mode
+      options: ["Full (virtual cable)", "Lite (no driver)", "Not available"]
+    validations:
+      required: true
+  - type: dropdown
+    id: preset
+    attributes:
+      label: DSP preset
+      options: ["Standard", "CinemaSurround", "NightDialogue", "BassTheatre", "VoiceFocus"]
+    validations:
+      required: true
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What did you hear (or not hear)?
+      description: Describe what you expected versus what happened.
+      placeholder: Both speakers played but the laptop was quiet...
+    validations:
+      required: true
+  - type: input
+    id: windows_version
+    attributes:
+      label: Windows version
+      description: For example "Windows 11 24H2" or "Windows 10 22H2".
+      placeholder: e.g. Windows 11 24H2
+    validations:
+      required: true

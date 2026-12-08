@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>DualWave</AssemblyName>
+    <RootNamespace>DualWave.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\..\assets\branding\dualwave.ico</ApplicationIcon>
+    <Version>0.9.0-beta</Version>
+    <InformationalVersion>0.9.0-beta</InformationalVersion>
+    <AssemblyTitle>DualWave</AssemblyTitle>
+    <Company>DualWave</Company>
+    <Product>DualWave</Product>
+    <Description>Two speakers. One experience.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DualWave.Core\DualWave.Core.csproj" />
+    <ProjectReference Include="..\DualWave.Windows\DualWave.Windows.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\Fonts\*.ttf" />
+    <Resource Include="Assets\dualwave.ico" />
+    <Resource Include="Assets\dualwave-256.png" />
+    <Resource Include="Assets\tray-white-*.png" />
+    <Resource Include="Assets\tray-black-*.png" />
+    <None Include="..\..\config\tuning.default.json" Link="tuning.default.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\assets\branding\dualwave.svg" Link="Assets\dualwave.svg" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Assets\Fonts\Inter-LICENSE.txt" Link="Inter-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\THIRD_PARTY_NOTICES.md" Link="THIRD_PARTY_NOTICES.md" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

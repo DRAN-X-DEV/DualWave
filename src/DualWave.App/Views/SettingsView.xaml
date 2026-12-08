@@ -1,0 +1,144 @@
+<UserControl x:Class="DualWave.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:DualWave.App.Controls"
+             FontFamily="{StaticResource AppFont}" FontSize="{StaticResource FontSizeBody}"
+             Foreground="{DynamicResource TextBrush}">
+    <StackPanel>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="14"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="General" Style="{StaticResource SectionLabel}"/>
+                <Border Background="{DynamicResource ChipBrush}" CornerRadius="12" Padding="14,10">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,8">
+                            <StackPanel>
+                                <TextBlock Text="Start with Windows" FontSize="13" FontWeight="Medium"/>
+                                <TextBlock Text="Starts quietly in the tray." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <c:ToggleSwitch HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="{Binding StartWithWindows, Mode=TwoWay}"
+                                            AutomationProperties.Name="Start with Windows"/>
+                        </Grid>
+                        <Grid Margin="0,0,0,8">
+                            <StackPanel>
+                                <TextBlock Text="Start in tray" FontSize="13" FontWeight="Medium"/>
+                                <TextBlock Text="Keep the window hidden." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <c:ToggleSwitch HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="{Binding StartMinimized, Mode=TwoWay}"
+                                            AutomationProperties.Name="Start in tray"/>
+                        </Grid>
+                        <Grid Margin="0,0,0,8">
+                            <StackPanel>
+                                <TextBlock Text="Close to tray" FontSize="13" FontWeight="Medium"/>
+                                <TextBlock Text="Keep playing when the window closes." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <c:ToggleSwitch HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="{Binding CloseToTray, Mode=TwoWay}"
+                                            AutomationProperties.Name="Close to tray"/>
+                        </Grid>
+                        <Grid>
+                            <TextBlock Text="Appearance" FontSize="13" FontWeight="Medium" VerticalAlignment="Center"/>
+                            <c:SegmentedControl x:Name="AppearanceSegments" Width="186" HorizontalAlignment="Right"
+                                                SelectionChanged="Appearance_SelectionChanged" AutomationProperties.Name="Appearance"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="Sound" Style="{StaticResource SectionLabel}"/>
+                <Border Background="{DynamicResource ChipBrush}" CornerRadius="12" Padding="14,10">
+                    <StackPanel>
+                        <TextBlock Text="Latency profile" FontSize="13" FontWeight="Medium"/>
+                        <TextBlock Text="Stable adds buffering; Fastest is for wired speakers." Style="{StaticResource Caption}"
+                                   TextWrapping="Wrap" Margin="0,2,0,8"/>
+                        <c:SegmentedControl x:Name="LatencySegments" SelectionChanged="Latency_SelectionChanged" AutomationProperties.Name="Latency profile"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <TextBlock Text="Speakers" Style="{StaticResource SectionLabel}" Margin="0,14,0,8"/>
+        <Border Background="{DynamicResource ChipBrush}" CornerRadius="12" Padding="14,10">
+            <StackPanel>
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="Primary output" FontSize="13" FontWeight="Medium"/>
+                        <TextBlock x:Name="LaptopNameText" Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                    </StackPanel>
+                    <Button Style="{StaticResource PillButton}" Content="Change" HorizontalAlignment="Right" VerticalAlignment="Center"
+                            MinHeight="28" Padding="12,4" FontSize="12" Click="LaptopPicker_Click" AutomationProperties.Name="Change primary output"/>
+                </Grid>
+                <StackPanel x:Name="LaptopPicker" Visibility="Collapsed" Margin="0,10,0,0"/>
+                <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="0,8"/>
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="Secondary output" FontSize="13" FontWeight="Medium"/>
+                        <TextBlock x:Name="BluetoothNameText" Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                        <TextBlock x:Name="BluetoothStatusText" Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                    </StackPanel>
+                    <Button Style="{StaticResource PillButton}" Content="Change" HorizontalAlignment="Right" VerticalAlignment="Center"
+                            MinHeight="28" Padding="12,4" FontSize="12" Click="BluetoothPicker_Click" AutomationProperties.Name="Change secondary output"/>
+                </Grid>
+                <StackPanel x:Name="BluetoothPicker" Visibility="Collapsed" Margin="0,10,0,0"/>
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <Button Style="{StaticResource LinkButton}" Content="Re-check devices" Click="RecheckDevices_Click"/>
+                    <Button Style="{StaticResource LinkButton}" Content="Re-run setup" Margin="14,0,0,0" Click="RerunSetup_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <Button Style="{StaticResource LinkButton}" Content="Advanced" HorizontalAlignment="Left" Margin="0,12,0,6"
+                Click="Advanced_Click" AutomationProperties.Name="Advanced settings"/>
+        <Border x:Name="AdvancedPanel" Visibility="Collapsed" Background="{DynamicResource ChipBrush}" CornerRadius="12" Padding="14,10">
+            <StackPanel>
+                <TextBlock Text="Capture source" Style="{StaticResource Caption}"/>
+                <TextBlock x:Name="CaptureText" FontSize="12" Margin="0,2,0,10" TextWrapping="Wrap"/>
+                <Grid Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock Text="Use cable volume" FontSize="13" FontWeight="Medium"/>
+                        <TextBlock Text="Let the Windows volume of the virtual cable control DualWave." Style="{StaticResource Caption}"
+                                   Margin="0,2,0,0" TextWrapping="Wrap" MaxWidth="420" HorizontalAlignment="Left"/>
+                    </StackPanel>
+                    <c:ToggleSwitch HorizontalAlignment="Right" VerticalAlignment="Center"
+                                    IsChecked="{Binding LoopbackFollowsEndpointVolume, Mode=TwoWay}"
+                                    AutomationProperties.Name="Use cable volume"/>
+                </Grid>
+                <Grid Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock Text="Use Windows playback loopback" FontSize="13" FontWeight="Medium"/>
+                        <TextBlock Text="Use the secondary output as the Windows playback device even when a capture cable is available." Style="{StaticResource Caption}"
+                                   Margin="0,2,0,0" TextWrapping="Wrap" MaxWidth="420" HorizontalAlignment="Left"/>
+                    </StackPanel>
+                    <c:ToggleSwitch HorizontalAlignment="Right" VerticalAlignment="Center"
+                                    IsChecked="{Binding ForceLiteMode, Mode=TwoWay}"
+                                    AutomationProperties.Name="Use Windows playback loopback"/>
+                </Grid>
+                <TextBlock Text="Diagnostics" Style="{StaticResource Caption}"/>
+                <Border Background="{DynamicResource ControlFillBrush}" CornerRadius="8" Padding="10" Margin="0,4,0,10">
+                    <TextBlock x:Name="DiagnosticsTextBlock" Text="{Binding DiagnosticsText}" FontFamily="Consolas"
+                               FontSize="10.5" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap"/>
+                </Border>
+                <StackPanel Orientation="Horizontal">
+                    <Button Style="{StaticResource PillButton}" Content="Open logs" Click="OpenLogs_Click" Margin="0,0,8,0"
+                            MinHeight="28" Padding="12,4" FontSize="12"/>
+                    <Button Style="{StaticResource PillButton}" Content="Copy diagnostics" Click="CopyDiagnostics_Click"
+                            MinHeight="28" Padding="12,4" FontSize="12" AutomationProperties.Name="Copy diagnostics"/>
+                    <Button Style="{StaticResource PillButton}" Content="Why is it silent?" Click="WhyIsItSilent_Click"
+                            Margin="8,0,0,0" MinHeight="28" Padding="12,4" FontSize="12" AutomationProperties.Name="Why is it silent?"/>
+                    <Button x:Name="ResetButton" Style="{StaticResource PillButton}" Content="Reset defaults" Click="Reset_Click"
+                            MinHeight="28" Padding="12,4" FontSize="12"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <Grid Margin="0,14,0,0">
+            <TextBlock Text="Changes are saved automatically." Style="{StaticResource Caption}" VerticalAlignment="Center"/>
+            <Button Style="{StaticResource PrimaryPillButton}" Content="Done" HorizontalAlignment="Right" Click="Done_Click"
+                    AutomationProperties.Name="Close settings"/>
+        </Grid>
+    </StackPanel>
+</UserControl>

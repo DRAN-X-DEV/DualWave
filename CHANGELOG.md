@@ -1,0 +1,28 @@
+# Changelog
+
+All notable changes to DualWave are documented in this file.
+
+## [0.9.0-beta] — 2026-12-07 (planned first public beta)
+
+- Lite-first Windows release; no VB-CABLE driver is bundled or installed
+- Full mode uses a virtual cable already installed by the user; Lite mode needs no driver
+- Windows 10 and Windows 11, x64
+- Form-factor-based laptop speaker detection (Realtek, Intel SST, AMD, Conexant, Cirrus)
+- Manual delay control is available; automatic two-output calibration is Full-mode only
+- Copy diagnostics button, issue template, compatibility matrix
+- Shared diagnostics omit device names and identifiers, Bluetooth addresses, machine names, file paths, and raw logs
+- Candidate packages include SHA-256 checksums, third-party license notices, and a Windows app SBOM.
+- GitHub Actions use pinned revisions, read-only build permissions, and a separate draft release job.
+- Beta installers are unsigned. Windows may display a reputation warning.
+
+## [v2-working] — 2026-12-05
+
+- Two-output engine: laptop speakers + one Bluetooth speaker (Croma 10W CRSP1520)
+- VB-CABLE loopback capture with keep-alive, S1–S5 renderer fallback
+- DSP presets, dialogue routing, mid/side widening, Haas delay, reverb, night compressor, bass enhancer, limiter
+- Two-burst microphone calibration (230.3 ms inter-speaker delta, 5/5 consistent)
+- Graphite-and-silver WPF UI, setup wizard, tray popover, autostart, crash-safe defaults
+- 106 automated tests (87 Core, 19 Windows)
+- Idle CPU reduced to 3.85% of one core
+
+See `docs/TRACEABILITY.md` and `docs/PROGRESS.md` for the full requirement matrix.
