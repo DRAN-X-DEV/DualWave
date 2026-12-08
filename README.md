@@ -4,6 +4,7 @@
 <h1 align="center">DualWave</h1>
 <p align="center"><strong>Open-source dual audio for Windows 11.</strong></p>
 <p align="center">
+  <a href="https://dran-x-dev.github.io/DualWave/"><strong>Official website</strong></a> ·
   <a href="#download-and-installation"><strong>Source preview</strong></a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="https://dran-x-dev.github.io/DualWave/">Project website</a>
