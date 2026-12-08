@@ -9,10 +9,10 @@ Last updated: 2026-12-07 — DualWave rebrand and release verification
 | M0 — two outputs, classification, settings v2 | Done | commit `8dcbee8` |
 | M1 — WasapiOut render path, S1–S5, probe commands | Done | commit `5b34489` |
 | M2 — two-speaker route, remap, reconnect, volume follow | Done | commit `def8acb` |
-| Gate 1 | Waived by owner | `docs/GATE1.md` records real results |
+| Gate 1 | Waived by owner | `docs/release/GATE1.md` records real results |
 | M3 — two-speaker DSP and presets | Done | DSP + tests; `probe route` Cinema 2 min and `probe all` run |
-| M4 — two-burst calibration, A/V lag | Done | Core + Windows calibrator; real Croma run 5/5 valid, delta 230.3 ms; `docs/GATE2.md` |
-| Gate 2 | Waived by owner | `docs/GATE2.md` records the real results |
+| M4 — two-burst calibration, A/V lag | Done | Core + Windows calibrator; real Croma run 5/5 valid, delta 230.3 ms; `docs/release/GATE2.md` |
+| Gate 2 | Waived by owner | `docs/release/GATE2.md` records the real results |
 | M5 — UI (tokens, gallery, screens) | Done | Custom WPF templates; 54 screenshots at 100/150/200% in Dark/Light (including tray popover); real UI shows both outputs and 324 ms A/V; real UI calibration 219 ms |
 | M6 — tray, Bluetooth monitor, lifecycle, CLI | Done | Win32 tray + popover, Bluetooth monitor, crash-safe defaults, autostart, pause/resume, `--tray`/`--restore-defaults`/`--selftest`/`--diagnostics`, single-instance activation, MMCSS/process hardening; real tray accepted and popover opened; close-to-tray and second-instance activation verified; 92/92 tests |
 | M7 — packaging, installer, zip, CI | In progress | DualWave self-contained publish (92.12 MiB), portable ZIP (86.23 MiB), and Inno Setup installer (85.96 MiB) compiled in a fresh temp stage; extracted ZIP opened DualWave UI. Clean install/upgrade/uninstall still requires a disposable profile or VM. |
@@ -64,7 +64,7 @@ Last updated: 2026-12-07 — DualWave rebrand and release verification
 
 ## User-requested improvement pass — Step 1 audit
 
-- Wrote `docs/AUDIT.md` without changing application code. It inventories user-facing screens, controls and status messages, records the measured gain chain, and ranks ten weaknesses.
+- Wrote `docs/security/AUDIT.md` without changing application code. It inventories user-facing screens, controls and status messages, records the measured gain chain, and ranks ten weaknesses.
 - Pink-noise figures are deterministic offline `AudioEngine` dBFS outputs, not an acoustic microphone/SPL recording. Per-preset, per-output and LP200 data are documented with that limit. Below 120 Hz remains unmeasured.
 - DSP results show Cinema −2.38 dB, Night −3.37 dB, and Bass −2.28 dB against Standard on the aligned two-buffer sum. Standard laptop LP200 is −19.02 dBFS versus Croma −19.06 dBFS.
 - Final post-audit checks: Release build 0 warnings/errors; 92/92 tests passed. `probe all` default switching, smoke, tone, and volume checks passed. Cable loopback warned because packets arrived but RMS was 0; the two-minute route warned (7 Realtek xruns, 1 Croma xrun, 0 reconnects/resyncs). No audibility is claimed.
@@ -132,20 +132,20 @@ Last updated: 2026-12-07 — DualWave rebrand and release verification
 
 ## V3 — Public Release (in progress)
 
-Baseline tag `v2-working` (commit `66d683c`). Plan: `docs/V3_PLAN.md`.
+Baseline tag `v2-working` (commit `66d683c`). Plan: `docs/development/V3_PLAN.md`.
 
 | Milestone | Status | Notes |
 |-----------|--------|-------|
-| P0 — tag v2-working, audit vs spec, write docs/V3_PLAN.md | Done | Tag `v2-working`; plan lists reusable code and gaps |
+| P0 — tag v2-working, audit vs spec, write docs/development/V3_PLAN.md | Done | Tag `v2-working`; plan lists reusable code and gaps |
 | P1 — Section 4 quality fixes, A/B button, 2-hour soak | Done | Preset loudness ±1.5 dB of Standard (test), per-preset limiter ceilings applied (test), volume once / master 100% unity (test), 180 Hz HP below -30 dB under 120 Hz (test), A/B button implemented (UI). Underruns: probe route 2-min CinemaSurround now clean PASS with 0 xruns on both Realtek and Croma (was 6-11 underruns, WARN). Idle CPU and 2-hour soak need real measurement; prior idle was 3.85% of one core. |
 | P2 — ICaptureMode, Lite mode, mode selection, fake-endpoint tests | Done | ICaptureMode abstraction + Full/Lite/NotAvailable modes written and build clean. CaptureModeSelector decision logic tested (6 tests, all pass). CaptureModeFactory builds concrete modes. Real-hardware Lite run deferred to GATE A. |
 | P3 — Hardware generalization, manual sync and clap test | Done | Form-factor-based laptop detection in EndpointClassifier (form factor, not "Realtek"); display/USB/HFP/virtual-cable exclusion; "Speaker A/B" wording applied to UI. 9 classifier/fake-hardware tests pass. Manual sync + clap test UI deferred to after GATE A. |
-| P4 — Bundled driver install, uninstall, VB_AUDIO_PERMISSION.md, notices | Done (docs) | docs/VB_AUDIO_PERMISSION.md (owner TODO recorded), docs/CODE_SIGNING.md, THIRD_PARTY_NOTICES.md, LICENSE written. Actual driver install flow in Inno Setup is gated on owner recording the VB-Audio bundling answer in docs/VB_AUDIO_PERMISSION.md. |
-| GATE A — docs/GATE_A.md, owner tests Full + Lite mode | In progress | Full mode VERIFIED (probe route 2-min CinemaSurround: clean PASS, 0 xruns on both Realtek and Croma). Lite mode PENDING — requires uninstalling VB-CABLE and real-hardware test. |
-| P5 — Diagnostics button, issue template, COMPATIBILITY.md, "Why is it silent?" | Done | .github/ISSUE_TEMPLATE/bug_report.yml, docs/COMPATIBILITY.md written. Copy-diagnostics button (Settings → Advanced + tray menu) and "Why is it silent?" button built and build-clean. |
+| P4 — Bundled driver install, uninstall, VB_AUDIO_PERMISSION.md, notices | Done (docs) | docs/security/VB_AUDIO_PERMISSION.md (owner TODO recorded), docs/release/CODE_SIGNING.md, THIRD_PARTY_NOTICES.md, LICENSE written. Actual driver install flow in Inno Setup is gated on owner recording the VB-Audio bundling answer in docs/security/VB_AUDIO_PERMISSION.md. |
+| GATE A — docs/release/GATE_A.md, owner tests Full + Lite mode | In progress | Full mode VERIFIED (probe route 2-min CinemaSurround: clean PASS, 0 xruns on both Realtek and Croma). Lite mode PENDING — requires uninstalling VB-CABLE and real-hardware test. |
+| P5 — Diagnostics button, issue template, COMPATIBILITY.md, "Why is it silent?" | Done | .github/ISSUE_TEMPLATE/bug_report.yml, docs/user-guide/COMPATIBILITY.md written. Copy-diagnostics button (Settings → Advanced + tray menu) and "Why is it silent?" button built and build-clean. |
 | P6 — Release engineering: README, licenses, Actions workflow, checksums | Done | README rewritten for strangers; LICENSE, THIRD_PARTY_NOTICES.md, CODE_SIGNING.md, CHANGELOG.md written; .github/workflows/release.yml builds, tests, packages (installer + zip + SHA256SUMS.txt), and creates GitHub Release on tag v*. Checksums generated in workflow. |
 | P7 — Linux backend + Avalonia UI, AppImage + .deb | Not started | Phase 2 |
-| P8 — Final audit, honest three-list report | Done | docs/P8_FINAL_AUDIT.md: all three lists (Implemented and tested / Needs real-hardware check / Not implemented or failing). 125/125 tests pass (100 Core, 25 Windows); Full mode verified on real hardware. |
+| P8 — Final audit, honest three-list report | Done | docs/security/P8_FINAL_AUDIT.md: all three lists (Implemented and tested / Needs real-hardware check / Not implemented or failing). 125/125 tests pass (100 Core, 25 Windows); Full mode verified on real hardware. |
 
 ## V3.1 — 0.9.0-beta (in progress)
 
@@ -166,12 +166,12 @@ Baseline: tag `v2-working` (commit `66d683c`), plus the V3 P1–P8 work above.
 
 ### Owner TODO (must complete before the beta is published)
 
-- **Lite mode listening/recovery check on real hardware**: launch `DualWave.exe --force-lite` with VB-CABLE still installed, play audio on the Croma + laptop, disconnect/reconnect the speaker, and confirm the UI and default restoration. Record the result in `docs/GATE_A.md`. Automatic calibration is not supported in Lite.
+- **Lite mode listening/recovery check on real hardware**: launch `DualWave.exe --force-lite` with VB-CABLE still installed, play audio on the Croma + laptop, disconnect/reconnect the speaker, and confirm the UI and default restoration. Record the result in `docs/release/GATE_A.md`. Automatic calibration is not supported in Lite.
 - Confirm the draft release assets (installer + zip + checksums) before publishing it.
 
 ### Not done
 
-- The draft GitHub release cannot be created from this checkout when there is no git remote or authenticated release path. Release notes are in `docs/RELEASE_NOTES_0.9.0-beta.md`.
+- The draft GitHub release cannot be created from this checkout when there is no git remote or authenticated release path. Release notes are in `docs/release/RELEASE_NOTES_0.9.0-beta.md`.
 - Screenshots for Dark/Light at 100/150/200 % were not regenerated in this pass; the screenshot runner (`DualWave.exe --screenshots`) produces them unchanged.
 
 ## 2026-12-07 release audit update
@@ -197,8 +197,8 @@ Baseline: tag `v2-working` (commit `66d683c`), plus the V3 P1–P8 work above.
 
 - Public UI, window titles, tray text, assembly metadata, app icon, installer display, shortcut names, artifact names, CI/release names, and user documentation now use DualWave.
 - Existing `%AppData%\DualWave` storage, Inno AppId, install directory, mutex/event, and Run-value name remain unchanged for upgrades. Setup rewrites an old `DualWave.exe` autostart target to `DualWave.exe`.
-- Project/source namespaces and filesystem paths remain `DualWave.*` to keep XAML, tests, project references, and persisted type names stable. See `docs/REBRANDING.md`.
+- Project/source namespaces and filesystem paths remain `DualWave.*` to keep XAML, tests, project references, and persisted type names stable. See `docs/user-guide/REBRANDING.md`.
 - Current quality gate: Release build 0 warnings/errors; Core 140/140, Windows 27/27, vulnerability audit clean. The overall script exits 1 because of 160 whitespace diagnostics across 12 files.
 - `build/package.ps1 -OutputDirectory <fresh temp path>` built a PDB-free executable, portable ZIP, and installer. Installer compilation and extracted ZIP launch passed; clean install/upgrade/uninstall was not run against the existing DualWave installation.
-- Publish comparisons and component sizes are in `docs/SIZE_COMPARISON.md`. The smallest tested self-contained publish is 75.66 MiB; the 27.29 MiB framework-dependent build requires the .NET 8 Windows Desktop Runtime.
+- Publish comparisons and component sizes are in `docs/release/SIZE_COMPARISON.md`. The smallest tested self-contained publish is 75.66 MiB; the 27.29 MiB framework-dependent build requires the .NET 8 Windows Desktop Runtime.
 - The launched UI reached Lite mode on Realtek + Croma. This does not establish listening quality or synchronization accuracy. VB-CABLE is absent, and no Full route or physical calibration is claimed.

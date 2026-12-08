@@ -1,12 +1,26 @@
 # Local workspace and installer
 
+In the separated Windows workspace, `Source/` contains Git and `Downloads/`
+contains the current verified installer and portable ZIP. The workspace launcher
+passes the Downloads path to the source build entry point:
+
+```cmd
+Source\Build-Setup.cmd -DownloadDirectory "%CD%\Downloads" -ArchiveDirectory "C:\DualWave-Archive"
+```
+
+Without these options, the source entry point still writes to `dist/`.
+Retain the most recent known-good candidate, unique QA evidence, and backups
+outside the source tree. Review older stages using their hashes and test records
+before removing duplicate packages. Keep interrupted stages until the failure
+is understood.
+
 ## Install an existing package
 
 Open `dist/DualWave-Setup-x64.exe` after a successful local build with
 `Build-Setup.cmd`. The portable ZIP and SHA-256 checksums are alongside it.
 The standalone installer does not require a separate .NET SDK or desktop
 runtime on the target PC. Public binary release status is tracked in
-[PUBLICATION_STATUS.md](PUBLICATION_STATUS.md).
+[PUBLICATION_STATUS.md](../release/PUBLICATION_STATUS.md).
 
 ## Build a new local candidate
 

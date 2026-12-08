@@ -11,4 +11,4 @@ DualWave uses the permissions of the current Windows user. See [Privacy](PRIVACY
 for local data handling. Local beta artifacts are unsigned.
 
 Only a source preview is currently published. No binary version is supported for
-production use. See [publication status](docs/PUBLICATION_STATUS.md).
+production use. See [publication status](docs/release/PUBLICATION_STATUS.md).

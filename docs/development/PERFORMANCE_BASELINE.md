@@ -3,7 +3,7 @@
 Baseline date: 2026-12-07. This is a local-machine snapshot, not a cross-device claim.
 The publish-size table below is a historical pre-symbol-removal run. Current
 post-rebrand package measurements and component comparisons are in
-[SIZE_COMPARISON.md](docs/SIZE_COMPARISON.md).
+[SIZE_COMPARISON.md](../release/SIZE_COMPARISON.md).
 
 ## Environment
 
@@ -42,16 +42,16 @@ ReadyToRun executable at 96,592,145 bytes (92.12 MiB), the portable ZIP at 90,39
 bytes (86.23 MiB), and the compiled installer at 90,180,745 bytes (85.96 MiB). The
 package contains no PDBs, tests, or developer tools. It includes third-party notices
 and the Inter font license. Historical alternate publish measurements remain in
-[SIZE_COMPARISON.md](docs/SIZE_COMPARISON.md).
+[SIZE_COMPARISON.md](../release/SIZE_COMPARISON.md).
 A self-contained single-file build without ReadyToRun measured 79,331,888 bytes
 (75.66 MiB). A framework-dependent single-file measured 28,614,206 bytes
 (27.29 MiB) and requires the .NET 8 Windows Desktop Runtime. Full publish modes,
 component attribution, and migration trade-offs are recorded in
-[SIZE_COMPARISON.md](docs/SIZE_COMPARISON.md).
+[SIZE_COMPARISON.md](../release/SIZE_COMPARISON.md).
 
 ## Not measured in this setup
 
-Idle/active DualWave CPU and RAM, startup time, real capture/render block deadline margins, underrun/dropout frequency, microphone calibration, inter-output skew and Bluetooth A/V latency require a running audio session and physical devices. No output device/default was changed and no hardware pass is claimed. Follow `docs/VERIFY_ON_WINDOWS.md` and record the exact speaker, Bluetooth profile, OS build and measurement method.
+Idle/active DualWave CPU and RAM, startup time, real capture/render block deadline margins, underrun/dropout frequency, microphone calibration, inter-output skew and Bluetooth A/V latency require a running audio session and physical devices. No output device/default was changed and no hardware pass is claimed. Follow `docs/release/VERIFY_ON_WINDOWS.md` and record the exact speaker, Bluetooth profile, OS build and measurement method.
 
 `wpr.exe` is available with `Audio`, `CPU`, `DotNET` and `Heap` profiles; PerfView 4.0.2 and .NET counters/trace/dump tools are installed. WPA is absent and requires a Windows ADK/WPT install, which was deferred pending administrator approval.
 

@@ -1,7 +1,7 @@
 # Final pre-publication audit
 
 This is the historical local binary-candidate audit. For the current public source
-preview and repository configuration, see [publication status](PUBLICATION_STATUS.md).
+preview and repository configuration, see [publication status](../release/PUBLICATION_STATUS.md).
 The NO-GO below applies to the installer/portable candidate, not source publication.
 
 **Decision: NO-GO.** The Windows x64 candidate includes .NET and Windows Desktop
@@ -37,7 +37,7 @@ Code review found no application HTTP/telemetry service or audio uploads. The us
 can open a vendor link, and Bluetooth service queries use Windows Bluetooth APIs.
 Microphone calibration buffers audio in memory. Local settings store device IDs
 and timing or EQ measurements. Local diagnostics, logs, and records are described
-in [PRIVACY.md](../PRIVACY.md). A disconnected full playback session and network
+in [PRIVACY.md](../../PRIVACY.md). A disconnected full playback session and network
 trace remain unverified.
 
 ## Licensing
@@ -56,7 +56,7 @@ lists resolved project NuGet metadata, including test and benchmark packages.
 The Windows SDK projection is governed by separate SDK terms linked in its
 package. The exact redistribution grant for the bundled SDK DLLs still needs
 confirmation against the applicable redist list. Installer engine and build tools
-are described separately in [third-party notices](../THIRD_PARTY_NOTICES.md).
+are described separately in [third-party notices](../../THIRD_PARTY_NOTICES.md).
 
 No VB-CABLE installer, third-party audio driver, or Dolby decoder was identified in
 the package manifest. Repository branding, screenshots, fonts, and DSP were reviewed

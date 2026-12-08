@@ -27,8 +27,8 @@ Honest report using exactly the three categories. No audibility or sync-quality 
 - **Preset loudness** within ±1.5 dB of Standard (offline pink-noise test); per-preset limiter ceilings applied; volume applied exactly once, master 100% = unity; laptop high-pass below −30 dB under 120 Hz (tested).
 - **Copy diagnostics button** (Settings → Advanced + tray menu), clipboard text report, no personal data.
 - **"Why is it silent?" button** with default-device, cable/mode state, volume, mute checks.
-- **Issue template** `.github/ISSUE_TEMPLATE/bug_report.yml`; `docs/COMPATIBILITY.md` seeded with Dell G16 + Croma.
-- **Release docs**: LICENSE (MIT), THIRD_PARTY_NOTICES.md, CHANGELOG.md, CONTRIBUTING.md, SECURITY.md, CODE_OF_CONDUCT.md, docs/CODE_SIGNING.md, docs/VB_AUDIO_PERMISSION.md.
+- **Issue template** `.github/ISSUE_TEMPLATE/bug_report.yml`; `docs/user-guide/COMPATIBILITY.md` seeded with Dell G16 + Croma.
+- **Release docs**: LICENSE (MIT), THIRD_PARTY_NOTICES.md, CHANGELOG.md, CONTRIBUTING.md, SECURITY.md, CODE_OF_CONDUCT.md, docs/release/CODE_SIGNING.md, docs/security/VB_AUDIO_PERMISSION.md.
 - **README rewrite** for strangers: pitch, download link, 3-step quick start, modes, limits, privacy, uninstall.
 - **GitHub Actions release workflow**: build+test on PR/tag; on tag `v*` publishes single-file exe, portable zip, installer, SHA256SUMS.txt, creates GitHub Release.
 - **GATE_A.md** written with exact Full-mode and Lite-mode test steps.
@@ -46,7 +46,7 @@ These were implemented and tested digitally/programmatically, but I have not lis
 - Live Croma battery/status reading.
 - Clean xrun-free route on a second, different PC.
 - Code signing with SignPath or a purchased certificate (unsigned installer; SmartScreen "More info → Run anyway" documented).
-- VB-CABLE driver bundling in the installer (gated on owner recording the bundling answer in docs/VB_AUDIO_PERMISSION.md).
+- VB-CABLE driver bundling in the installer (gated on owner recording the bundling answer in docs/security/VB_AUDIO_PERMISSION.md).
 
 ## Not implemented or failing
 
@@ -77,7 +77,7 @@ These were implemented and tested digitally/programmatically, but I have not lis
 A stranger on Windows 10/11 can download one installer from GitHub Releases and get laptop + Bluetooth speakers playing together, with Full mode when the driver installs and Lite mode when it does not. Every failure shows a plain message and a way to copy diagnostics. The default output is always restored. No network traffic.
 
 **Blocking before first public release:**
-1. Owner records the VB-Audio bundling answer in `docs/VB_AUDIO_PERMISSION.md` (email template provided; owner must send it manually).
+1. Owner records the VB-Audio bundling answer in `docs/security/VB_AUDIO_PERMISSION.md` (email template provided; owner must send it manually).
 2. Owner verifies Lite mode on real hardware (uninstall VB-CABLE, test, reinstall) and reports results.
 3. Owner chooses a code-signing path or accepts the unsigned SmartScreen warning.
 

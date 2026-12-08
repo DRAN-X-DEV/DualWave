@@ -10,7 +10,7 @@ description: Design and debug DualWave's Core unit tests, Windows adapter tests,
 - `tests/DualWave.Core.Tests`: deterministic routing, DSP, resampling, settings and state-machine tests. Prefer this layer for policy and math.
 - `tests/DualWave.Windows.Tests`: adapter/lifecycle integration with fakes and Windows-targeted behavior.
 - `tools/DualWave.Probe`, `tools/DriftSim`, `tools/ToneGen`: explicit diagnostics, measurements and reproducible signal generation.
-- `docs/VERIFY_ON_WINDOWS.md`: real endpoint, Bluetooth, installer and listening checks. Simulated tests do not prove hardware compatibility.
+- `docs/release/VERIFY_ON_WINDOWS.md`: real endpoint, Bluetooth, installer and listening checks. Simulated tests do not prove hardware compatibility.
 
 ## Workflow
 

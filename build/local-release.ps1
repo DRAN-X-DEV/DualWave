@@ -1,11 +1,18 @@
 [CmdletBinding()]
-param([switch]$NoOpen)
+param(
+    [switch]$NoOpen,
+    [string]$DownloadDirectory,
+    [string]$ArchiveDirectory
+)
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
-$dist = Join-Path $root 'dist'
+$dist = if ($DownloadDirectory) { [IO.Path]::GetFullPath($DownloadDirectory) } else { Join-Path $root 'dist' }
 $runId = (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N').Substring(0,8)
-$archive = Join-Path (Split-Path $root -Parent) 'DualWave-Archive'
+$archive = if ($ArchiveDirectory) { [IO.Path]::GetFullPath($ArchiveDirectory) } else { Join-Path (Split-Path $root -Parent) 'DualWave-Archive' }
+if ([IO.Path]::GetPathRoot($dist) -ne [IO.Path]::GetPathRoot($archive)) {
+    throw 'The download and archive folders must be on the same drive for a safe replacement.'
+}
 $stage = Join-Path $archive "local-builds/$runId"
 $ready = Join-Path $stage 'ready'
 $previous = Join-Path $stage 'previous-dist'

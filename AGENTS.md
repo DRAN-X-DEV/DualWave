@@ -1,8 +1,8 @@
 # DualWave agent guidance
 
-DualWave is a Windows .NET 8 WPF application that routes Windows audio to a laptop output and a Bluetooth output. Read `README.md` and the relevant architecture or verification documents under `docs/` before changing behavior. Preserve the offline, no-telemetry product contract and select routing automatically according to endpoint capabilities.
+DualWave is a Windows .NET 10 WPF application that routes Windows audio to a laptop output and a Bluetooth output. Read `README.md` and the relevant architecture or verification documents under `docs/` before changing behavior. Preserve the offline, no-telemetry product contract and select routing automatically according to endpoint capabilities.
 
-Environment/tool inventory: `DEVELOPMENT_SETUP.md`. Quality gates and current findings: `CODE_QUALITY.md`. Performance measurements and evidence limits: `PERFORMANCE_BASELINE.md`.
+Environment/tool inventory: `docs/development/DEVELOPMENT_SETUP.md`. Quality gates and current findings: `docs/development/CODE_QUALITY.md`. Performance measurements and evidence limits: `docs/development/PERFORMANCE_BASELINE.md`.
 
 ## Project skills
 
@@ -32,7 +32,7 @@ Load the matching project skill from `.agents/skills/` whenever the task touches
 
 ## Working rules
 
-- Compare existing and reusable DSP against a reproducible reference before adopting it. Review the exact source revision, dependencies, license terms and dataset provenance. Record decisions and measurement limits in docs/AUDIO_RESEARCH.md.
+- Compare existing and reusable DSP against a reproducible reference before adopting it. Review the exact source revision, dependencies, license terms and dataset provenance. Record decisions and measurement limits in docs/architecture/AUDIO_RESEARCH.md.
 
 - Inspect `git status` before editing. Do not overwrite, revert, or stage unrelated user changes. Keep edits scoped to the request.
 - Follow the existing Core / Windows / App / tests separation. Keep platform APIs in `DualWave.Windows` or `DualWave.App`; keep portable DSP and routing logic in `DualWave.Core` where practical. Keep benchmarks, coverage collectors and developer tools outside the app publish graph.
@@ -47,4 +47,3 @@ Load the matching project skill from `.agents/skills/` whenever the task touches
 - Keep development-only analyzers, tools, coverage collectors and benchmark dependencies out of the app publish and installer dependency graph.
 - For installer or device-default changes, inspect install, upgrade, crash-recovery, uninstall and rollback paths before concluding the change is safe.
 - Before a production release, require a clean Release build, quality script, offline test, installer smoke test, physical-device compatibility check, performance profile, binary-size comparison, privacy/security review and code review. Record unavailable hardware checks as blockers, not passes.
-

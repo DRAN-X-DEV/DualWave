@@ -6,7 +6,7 @@ if errorlevel 1 (
     pause
     exit /b 1
 )
-pwsh.exe -NoLogo -NoProfile -File "%~dp0build\local-release.ps1"
+pwsh.exe -NoLogo -NoProfile -File "%~dp0build\local-release.ps1" %*
 set "result=%ERRORLEVEL%"
 if not "%result%"=="0" (
     echo Packaging failed. Review the error above. Existing downloads were not intentionally replaced.

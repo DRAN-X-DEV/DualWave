@@ -10,7 +10,7 @@
 | Built-in analyzer/build diagnostics | Pass | The quality script Release build completed with 0 warnings and 0 errors. |
 | NuGet vulnerability audit | Pass | Quality script checked all solution projects with current NuGet sources; no vulnerable packages reported. |
 | Formatting verification | Fail | Quality script exits 1 because `dotnet format --verify-no-changes` reports 160 `WHITESPACE` diagnostics across 12 files. No blanket formatter rewrite was applied to the user-owned working tree. |
-| Self-contained publish and portable ZIP | Pass | Isolated package stage; executable 96,592,130 bytes, ZIP 90,393,421 bytes. No PDBs or developer tools in the portable archive. See [size comparison](docs/SIZE_COMPARISON.md). |
+| Self-contained publish and portable ZIP | Pass | Isolated package stage; executable 96,592,130 bytes, ZIP 90,393,421 bytes. No PDBs or developer tools in the portable archive. See [size comparison](../release/SIZE_COMPARISON.md). |
 | Installer compilation | Pass | Inno Setup 6.7.3 successfully compiled `DualWave-Setup.exe` (90,182,293 bytes) from `installer/dualwave.iss`; VB-CABLE bundling default remains off. |
 | Extracted portable launch | Pass | Extracted `DualWave.exe` opened one WPF window titled “DualWave” and reached Lite status on the detected Realtek and Croma endpoints. This is a launch check, not a listening, sync, or compatibility pass. Temporary process was stopped. |
 
@@ -34,4 +34,4 @@ The current formatter diagnostics affect `src/DualWave.App/Services/RealAudioHos
 - Review allocations, thread ownership, deadlines, disposal, exception behavior, endpoint recovery, settings compatibility, security, and installer rollback when relevant.
 - Do not claim performance improvements without comparable measurements.
 - Keep test coverage, benchmark, analyzer, and developer-tool dependencies outside the shipped app project graph.
-- Keep tests offline and deterministic; physical audio claims require the Windows hardware procedure in `docs/VERIFY_ON_WINDOWS.md`.
+- Keep tests offline and deterministic; physical audio claims require the Windows hardware procedure in `docs/release/VERIFY_ON_WINDOWS.md`.

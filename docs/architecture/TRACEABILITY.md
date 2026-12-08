@@ -45,7 +45,7 @@ Status values:
 | R28 | Probe tool for hardware verification | 14.5 | `tools/DualWave.Probe/` | `devices`, `all`, `route`, `calibrate`, `avlag` run on Realtek + Croma | Verified |
 | R29 | Crash recovery of default devices | 12.2 | `src/DualWave.Windows/Lifecycle/DefaultDeviceRecovery.cs`, `running.lock`, `defaults.snapshot.json` | Atomic snapshot/lock/restore tests; real kill-and-restart not performed | Implemented (Needs Windows HW) |
 | R30 | All automated tests green | 14 | `tests/DualWave.Core.Tests/`, `tests/DualWave.Windows.Tests/` | `build/quality-check.ps1` on 2026-12-08: 143 Core + 27 Windows = 170 passed; format verification, Release build (0 warnings/errors), and NuGet vulnerability audit passed. | Automated quality gate passed; physical hardware checks remain open |
-| R31 | DualWave public branding with DualWave upgrade compatibility | Release | `src/DualWave.App/`, `installer/dualwave.iss`, `build/package.ps1`, `.github/workflows/`, `docs/REBRANDING.md` | Release build, full tests, Inno compile, extracted ZIP launch, metadata inspection, and compatibility identifier regression test | Implemented; in-place upgrade install test pending |
+| R31 | DualWave public branding with DualWave upgrade compatibility | Release | `src/DualWave.App/`, `installer/dualwave.iss`, `build/package.ps1`, `.github/workflows/`, `docs/user-guide/REBRANDING.md` | Release build, full tests, Inno compile, extracted ZIP launch, metadata inspection, and compatibility identifier regression test | Implemented; in-place upgrade install test pending |
 
 ## Current beta-specific status
 
