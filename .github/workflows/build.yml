@@ -35,11 +35,7 @@ jobs:
           dotnet-version: 10.0.404
 
       - name: Restore and build
-        run: dotnet build DualWave.sln -c Release
+        run: dotnet build DualWave.sln -c Release -p:NuGetAudit=true -p:NuGetAuditMode=all
 
       - name: Run all tests
         run: dotnet test DualWave.sln -c Release --no-build
-
-      # Binary distribution is withheld until the runtime and redistribution
-      # gates in docs/PUBLICATION_STATUS.md are resolved.
-

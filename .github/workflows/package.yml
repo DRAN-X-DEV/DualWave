@@ -1,0 +1,59 @@
+name: Package Windows release candidate
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+        with:
+          global-json-file: global.json
+      - name: Check tag and audit dependencies
+        run: |
+          [xml]$project = Get-Content src/DualWave.App/DualWave.App.csproj
+          $version = $project.Project.PropertyGroup.Version
+          if ($env:GITHUB_REF_NAME -cne "v$version") { throw 'Tag does not match application version.' }
+          dotnet build DualWave.sln -c Release -p:NuGetAudit=true -p:NuGetAuditMode=all
+      - name: Run automated tests
+        run: dotnet test DualWave.sln -c Release --no-build
+      - name: Package
+        run: ./build/package.ps1 -OutputDirectory artifacts/tag-package
+      - name: Verify release artifacts
+        run: |
+          $root = 'artifacts/tag-package'
+          $expected = 'DualWave-Setup-x64.exe', 'DualWave-Portable-x64.zip'
+          $verified = foreach ($line in Get-Content "$root/SHA256SUMS.txt") {
+            $hash, $file = $line -split '\s+', 2
+            if ($file -notin $expected -or (Get-FileHash "$root/$file").Hash -ne $hash) {
+              throw "Invalid release checksum entry: $file"
+            }
+            $file
+          }
+          foreach ($file in $expected) {
+            if ($file -notin $verified) { throw "Missing release artifact: $file" }
+          }
+          $bom = Get-Content "$root/publish/DualWave.cdx.json" -Raw | ConvertFrom-Json
+          if ($bom.bomFormat -ne 'CycloneDX' -or !$bom.components) { throw 'Invalid or empty SBOM' }
+          if (!(Test-Path "$root/publish/THIRD_PARTY_NOTICES.md")) { throw 'Missing notices' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: DualWave-windows-x64
+          if-no-files-found: error
+          path: |
+            artifacts/tag-package/DualWave-Setup-x64.exe
+            artifacts/tag-package/DualWave-Portable-x64.zip
+            artifacts/tag-package/SHA256SUMS.txt
+            artifacts/tag-package/publish/DualWave.cdx.json
+            artifacts/tag-package/publish/THIRD_PARTY_NOTICES.md

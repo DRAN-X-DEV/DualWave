@@ -4,12 +4,16 @@
 
 DualWave plays Windows audio through two compatible playback outputs. It operates offline, without accounts, advertisements or telemetry.
 
+![DualWave beta.3 Home screen with two example outputs](docs/screenshots/home-dark-100.png)
+
+The screenshot comes from the beta.3 app with sample devices.
+
 ## Release status
 
-This is the official **source preview**, licensed under MIT. No installer or portable
-download is approved for public distribution yet. The local 0.9.0-beta candidate
-uses an unsupported .NET 8 runtime, and the Windows SDK projection redistribution
-terms require confirmation. This is not a stable 1.0.0 release.
+This repository contains the MIT-licensed source for the **0.9.0-beta.3**
+candidate. The existing GitHub release is a source archive for developers.
+Public installer and portable downloads are pending a Realtek + Croma listening
+retest and clean offline Windows installation verification.
 
 See [publication status](docs/PUBLICATION_STATUS.md),
 [releases](https://github.com/DRAN-X-DEV/DualWave/releases), and
@@ -18,10 +22,11 @@ Do not download installers from unofficial mirrors.
 
 ## Install and choose outputs
 
-The current source targets Windows x64, build 19041 or newer. The following describes
-local development builds, not an available public installer. Local packages are
-named **DualWave-Setup.exe** and **DualWave-portable.zip**; they include the runtime
-and are unsigned. Binary distribution is withheld pending the checks above.
+The release test target is **Windows 11 x64** with two compatible playback
+endpoints. The local **DualWave-Setup-x64.exe** installer and
+**DualWave-Portable-x64.zip** include the .NET 10 desktop runtime. A virtual
+audio cable is optional for processing both outputs and microphone calibration.
+The local installer is unsigned, so Windows may show a reputation warning.
 
 Open **Settings** and use the primary and secondary output selectors. DualWave remembers both devices. Select a speaker card on Home to adjust its playback settings. Eligible devices include built-in and wired speakers, headphones, Bluetooth stereo, USB DACs, HDMI, DisplayPort, and other Windows playback endpoints. Driver and format support vary. See the [hardware evidence](docs/COMPATIBILITY.md).
 
@@ -33,14 +38,17 @@ Use Balanced for neutral stereo. Each output card controls its Windows endpoint 
 
 If a device is missing, reconnect it in Windows and select **Re-check devices**. For Bluetooth, use the stereo endpoint. Check endpoint mute and ensure the source app follows the Windows default output. Review diagnostics before sharing them.
 
+If you hear echo with direct playback, put the slower output in the secondary
+slot and adjust the primary delay. Automatic alignment is an estimate. If
+crackling or dropouts persist, copy diagnostics immediately after playback.
+
 ## Develop
 
-Install the .NET 8 SDK and Inno Setup 6. Run `dotnet build DualWave.sln -c Release`, `./build/quality-check.ps1`, and `./build/package.ps1 -OutputDirectory artifacts/local-release` from the repository root. Choose a fresh package directory.
-
-.NET 8 is retained here to reproduce the current source. It is out of support;
-qualifying a supported runtime is required before distributing application packages.
-Inno Setup is needed only for local installer compilation, not for building or testing
-the source. Review third-party terms before redistributing locally built binaries.
+Install the .NET SDK pinned in `global.json`. Run
+`dotnet build DualWave.sln -c Release` and `./build/quality-check.ps1` from
+the repository root. To build the local installer, install Inno Setup 6 and
+run `./build/package.ps1 -OutputDirectory artifacts/local-release` using PowerShell 7.
+Choose a fresh output directory.
 
 Core owns routing and stereo DSP. Windows owns endpoint enumeration, capture, rendering and recovery. App owns the WPF interface. See [contributing](CONTRIBUTING.md), [Windows verification](docs/VERIFY_ON_WINDOWS.md) and [upgrade compatibility](docs/REBRANDING.md).
 
