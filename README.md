@@ -12,7 +12,7 @@
   <a href="https://github.com/DRAN-X-DEV/DualWave/actions/workflows/build.yml"><img src="https://github.com/DRAN-X-DEV/DualWave/actions/workflows/build.yml/badge.svg?branch=main" alt="Build status"></a>
 </p>
 
-DualWave keeps your laptop speakers playing while sending the same Windows audio to a Bluetooth speaker. Use it when you want to hear the same music or video through both, or choose another pair of compatible outputs.
+Windows normally sends an app’s audio to one playback device. DualWave lets you keep your laptop speakers playing alongside a Bluetooth speaker, or send playback to another pair of compatible outputs.
 
 <p align="center">
   <img src="docs/screenshots/home-crop.png" width="760" alt="DualWave Home showing the Windows volume slider, Fix sync control, and connected laptop and Bluetooth speaker cards.">
