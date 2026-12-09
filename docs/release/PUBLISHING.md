@@ -29,7 +29,8 @@ engineering history is private and must not be merged or pushed into this reposi
    release pinned to the verified public tag even when newer draft tags exist.
    Include experimental ARM64 links in both places only after verifying public
    ARM64 assets. Run `node scripts/site/check-release.mjs --online` to compare
-   both pages and the manifest against the unauthenticated public release API.
+   both pages and the manifest against the GitHub release API. CI uses its
+   read-only repository token for API quota. The validator rejects drafts.
 
 Source CI builds and tests on pushes and pull requests, with direct and
 transitive vulnerability auditing on Windows. A version tag that matches the

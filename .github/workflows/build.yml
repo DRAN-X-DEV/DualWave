@@ -16,6 +16,8 @@ jobs:
         with:
           persist-credentials: false
       - run: node scripts/site/check-release.mjs --online
+        env:
+          DUALWAVE_RELEASE_API_TOKEN: ${{ github.token }}
 
   core:
     strategy:

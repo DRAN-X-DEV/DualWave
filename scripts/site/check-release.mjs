@@ -19,8 +19,12 @@ function requireThat(condition, message) {
 
 async function publicRelease(tag) {
   requireThat(tagPattern.test(tag), 'Expected a version tag such as v0.9.0-beta.6');
+  const headers = { Accept: 'application/vnd.github+json' };
+  if (process.env.DUALWAVE_RELEASE_API_TOKEN) {
+    headers.Authorization = `Bearer ${process.env.DUALWAVE_RELEASE_API_TOKEN}`;
+  }
   const response = await fetch(`${api}/releases/tags/${tag}`, {
-    headers: { Accept: 'application/vnd.github+json' },
+    headers,
     signal: AbortSignal.timeout(30000),
   });
   requireThat(response.ok, `Public release lookup failed: HTTP ${response.status}`);
