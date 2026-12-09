@@ -103,4 +103,3 @@ if (option === '--refresh') {
   }
   console.log(`README and website match the ${manifest.version} release manifest`);
 }
-
