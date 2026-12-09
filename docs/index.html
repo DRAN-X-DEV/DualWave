@@ -1,18 +1,18 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>DualWave | Dual Audio Outputs for Windows 11</title>
-  <meta name="description" content="Play Windows audio through laptop speakers and a Bluetooth speaker at the same time. DualWave is an offline, open-source app with volume and timing controls.">
+  <meta name="description" content="Play Windows 11 x64 audio through laptop speakers and a Bluetooth speaker at the same time. DualWave is offline and open source, with separate volume and timing controls.">
   <link rel="canonical" href="https://dran-x-dev.github.io/DualWave/">
   <link rel="icon" href="site-assets/logo.png" type="image/png">
   <link rel="stylesheet" href="site-assets/site.css">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DualWave">
   <meta property="og:title" content="DualWave | Dual Audio Outputs for Windows 11">
-  <meta property="og:description" content="Play Windows audio through laptop speakers and a Bluetooth speaker at the same time. DualWave is an offline, open-source app with volume and timing controls.">
+  <meta property="og:description" content="Play Windows 11 x64 audio through laptop speakers and a Bluetooth speaker at the same time. DualWave is offline and open source, with separate volume and timing controls.">
   <meta property="og:url" content="https://dran-x-dev.github.io/DualWave/">
   <meta property="og:image" content="https://dran-x-dev.github.io/DualWave/site-assets/dualwave-social.png">
   <meta property="og:image:type" content="image/png">
@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="DualWave logo and the words Two audio outputs on Windows">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="DualWave | Dual Audio Outputs for Windows 11">
-  <meta name="twitter:description" content="Play Windows audio through laptop speakers and a Bluetooth speaker at the same time. DualWave is an offline, open-source app with volume and timing controls.">
+  <meta name="twitter:description" content="Play Windows 11 x64 audio through laptop speakers and a Bluetooth speaker at the same time. DualWave is offline and open source, with separate volume and timing controls.">
   <meta name="twitter:image" content="https://dran-x-dev.github.io/DualWave/site-assets/dualwave-social.png">
   <meta name="twitter:image:alt" content="DualWave logo and the words Two audio outputs on Windows">
   <script type="application/ld+json">
@@ -31,7 +31,7 @@
       "@id": "https://dran-x-dev.github.io/DualWave/#software",
       "name": "DualWave",
       "url": "https://dran-x-dev.github.io/DualWave/",
-      "description": "Play Windows audio through laptop speakers and a Bluetooth speaker at the same time. DualWave is an offline, open-source app with volume and timing controls.",
+      "description": "Play Windows 11 x64 audio through laptop speakers and a Bluetooth speaker at the same time. DualWave is offline and open source, with separate volume and timing controls.",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Windows 11 (x64)",
       "softwareVersion": "0.9.0-beta.6",
@@ -57,6 +57,7 @@
     <nav aria-label="Main navigation">
       <a href="#setup">Setup</a>
       <a href="#downloads">Downloads</a>
+      <a href="#faq">FAQ</a>
       <a href="https://github.com/DRAN-X-DEV/DualWave">GitHub</a>
       <button id="theme" type="button" hidden></button>
     </nav>
@@ -65,7 +66,7 @@
     <section class="shell hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <h1 id="hero-title">Play Windows audio through two outputs</h1>
-        <p class="intro">Use your laptop speakers and a Bluetooth speaker at the same time, or choose another pair of compatible playback devices. DualWave is free, MIT-licensed, and runs offline.</p>
+        <p class="intro">Use your laptop speakers and a Bluetooth speaker at the same time, or choose another pair of compatible playback devices. DualWave is free, MIT-licensed, and runs offline on Windows 11 x64.</p>
         <div class="actions">
           <a class="button" href="#downloads">Download for Windows</a>
           <a class="plain-link" href="#setup">See how it works</a>
@@ -121,28 +122,31 @@
         </figure>
       </div>
       <p class="more"><a href="site-assets/adjust-delay.gif">Watch the manual delay walkthrough (silent GIF)</a>. Open the primary speaker card, switch Sync to Manual, and move the delay slider while listening. The walkthrough uses example settings.</p>
+      <p id="demo" class="small more">Full demo video pending.</p>
     </section>
     <section class="shell download download-centered" id="downloads" aria-labelledby="download-title">
       <h2 id="download-title">Download DualWave</h2>
       <p class="download-subtitle">Free · Open source · Windows 11 x64</p>
+      <p class="platform-notes"><a href="#compatibility">Windows 10 and Snapdragon compatibility</a></p>
       <div class="download-limits">
         <h3>Known limits</h3>
         <ul>
           <li><strong>Direct playback (Lite).</strong> Delay and effects apply only to the primary, mirrored output. Windows plays the secondary output directly.</li>
           <li><strong>Bluetooth.</strong> Use the stereo (A2DP) profile. Hands-Free playback is unsupported, and Bluetooth transport latency varies by device.</li>
+          <li><strong>Devices.</strong> Compatibility depends on the playback device, Windows driver, and audio format.</li>
           <li><strong>Surround.</strong> Movie mode simulates surround from stereo. Dolby and DTS decoding are unsupported.</li>
         </ul>
       </div>
       <div class="download-options">
         <a class="button download-primary" href="https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/DualWave-Setup-x64.exe">
-          <span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Download for Windows</span>
+          <span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Download Windows x64 installer</span>
           <small>Installer · 54.2 MiB · Includes .NET runtime</small>
         </a>
         <a class="button download-secondary" href="https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/DualWave-Portable-x64.zip">
-          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 9 5v8l-9 5-9-5V8zm-9 5 9 5 9-5m-9 5v8"/></svg> Download portable ZIP · 80.0 MiB
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 9 5v8l-9 5-9-5V8zm-9 5 9 5 9-5m-9 5v8"/></svg> Download x64 portable ZIP · 80.0 MiB
         </a>
       </div>
-      <p class="download-status">The installer is unsigned. If SmartScreen shows “Windows protected your PC,” <a href="https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/SHA256SUMS.txt">verify the SHA-256 checksum</a>, then click <strong>More info → Run anyway</strong> if Windows offers it.</p>
+      <p class="download-status">The installer is unsigned. <a href="#verify-installer">Verify the installer before responding to SmartScreen</a>.</p>
       <div class="download-meta">
         <a href="https://github.com/DRAN-X-DEV/DualWave/archive/refs/tags/v0.9.0-beta.6.zip">Source code</a>
         <span aria-hidden="true">·</span>
@@ -151,6 +155,43 @@
         <a href="https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/SHA256SUMS.txt">SHA-256 checksums</a>
       </div>
       <a class="download-release-status" href="https://github.com/DRAN-X-DEV/DualWave/blob/main/docs/release/PUBLICATION_STATUS.md">Windows release status</a>
+    </section>
+    <section class="shell details follow-up" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>Does DualWave work on Windows 10 or Snapdragon PCs?</summary>
+          <p id="compatibility">Windows 11 x64 is the verified platform for this beta. Windows 10 22H2 x64 is a legacy target with deployment unverified. Windows 11 ARM64 (including Snapdragon PCs) is experimental and untested on physical hardware. This beta has no native ARM64 package.</p>
+          <p>Microsoft ended regular Windows 10 22H2 servicing in October 2025. Extended Security Updates are available for eligible PCs. See <a href="https://learn.microsoft.com/en-us/lifecycle/faq/windows">Windows lifecycle information</a> and <a href="https://learn.microsoft.com/en-us/dotnet/core/install/windows">Microsoft’s .NET support matrix</a>.</p>
+        </details>
+        <details>
+          <summary>Why do I hear an echo?</summary>
+          <p>The speakers may play the same sound at different times. Bluetooth adds transport latency. In direct playback, open the primary speaker card, switch Sync to Manual, and adjust its delay by ear. Swap the selected outputs if the other device needs delay.</p>
+        </details>
+        <details>
+          <summary>Can I play through three or more outputs?</summary>
+          <p>DualWave routes to two playback outputs.</p>
+        </details>
+        <details>
+          <summary>Does DualWave send data anywhere?</summary>
+          <p>DualWave processes audio locally and works offline. It has no accounts, telemetry, audio uploads, or automatic updater. Optional microphone calibration analyzes samples in memory and stores calibration results locally.</p>
+        </details>
+        <details open>
+          <summary>Why is the installer unsigned?</summary>
+          <p id="verify-installer">This beta has no code-signing signature. To compare the installer with the published checksum, run this PowerShell command from the folder containing it.</p>
+          <pre><code>Get-FileHash -Algorithm SHA256 .\DualWave-Setup-x64.exe</code></pre>
+          <p>If SmartScreen warns about the unsigned installer, confirm the file came from the official release and compare its SHA-256 with the <a href="https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/SHA256SUMS.txt">published value</a>. If it matches and your PC’s policy permits it, you can choose <strong>More info → Run anyway</strong> when Windows offers that option.</p>
+        </details>
+      </div>
+    </section>
+    <section class="shell details" id="comparison" aria-labelledby="comparison-title">
+      <h2 id="comparison-title">How DualWave compares</h2>
+      <p class="more">DualWave focuses on playing the same Windows mix through two outputs with separate volume controls and adjustable delay. It runs offline, is MIT-licensed, and bundles no audio drivers.</p>
+      <div class="detail-list">
+        <article><h3><a href="https://vb-audio.com/Voicemeeter/">Voicemeeter</a></h3><p>Virtual mixer with audio inputs, outputs, and virtual devices for mixing and routing multiple sources.</p></article>
+        <article><h3><a href="https://github.com/audiorouterdev/audio-router">Audio Router</a></h3><p>Routes individual programs to different playback devices and can duplicate a program’s audio stream.</p></article>
+        <article><h3><a href="https://sourceforge.net/projects/equalizerapo/">Equalizer APO</a></h3><p>System-wide equalization and filtering through the Windows Audio Processing Object framework.</p></article>
+      </div>
     </section>
   </main>
   <footer class="shell footer">

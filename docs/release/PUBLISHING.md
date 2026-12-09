@@ -22,7 +22,14 @@ engineering history is private and must not be merged or pushed into this reposi
 7. Create a GitHub Release for the tag. Upload the approved installer, portable ZIP,
    SHA256SUMS.txt and SBOM. Mark beta releases as prereleases, never as stable latest.
 8. Download every asset without authentication and compare SHA-256 checksums.
-   Update README download links only when those assets exist and have been verified.
+   After approving and verifying the public assets, refresh the public release metadata
+   with `node scripts/site/check-release.mjs --refresh vVERSION` (Node.js 22 or later).
+   Use [the manifest](../release-manifest.json) to update versions, links and size
+   labels in the README and website in the same pull request. Keep the listed
+   release pinned to the verified public tag even when newer draft tags exist.
+   Include experimental ARM64 links in both places only after verifying public
+   ARM64 assets. Run `node scripts/site/check-release.mjs --online` to compare
+   both pages and the manifest against the unauthenticated public release API.
 
 Source CI builds and tests on pushes and pull requests, with direct and
 transitive vulnerability auditing on Windows. A version tag that matches the

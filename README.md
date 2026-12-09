@@ -5,7 +5,7 @@
 <p align="center"><strong>Open-source dual audio for Windows 11.</strong></p>
 <p align="center">
   <a href="https://dran-x-dev.github.io/DualWave/"><strong>Official website</strong></a> ·
-  <a href="#download-and-installation"><strong>Download beta.6</strong></a> ·
+  <a href="#download-and-installation"><strong>Download 0.9.0-beta.6</strong></a> ·
   <a href="#quick-start">Quick start</a>
 </p>
 <p align="center">
@@ -22,13 +22,21 @@ DualWave plays Windows audio through your laptop speakers and a Bluetooth speake
 
 **[DualWave v0.9.0-beta.6](https://github.com/DRAN-X-DEV/DualWave/releases/tag/v0.9.0-beta.6) is available for Windows 11 x64.**
 
-[Download the Windows installer (54.2 MiB)](https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/DualWave-Setup-x64.exe) · [Download the portable ZIP (80.0 MiB)](https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/DualWave-Portable-x64.zip)
+[Download the x64 Windows installer (54.2 MiB)](https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/DualWave-Setup-x64.exe) · [Download the x64 portable ZIP (80.0 MiB)](https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/DualWave-Portable-x64.zip)
 
-Run the installer or extract the entire portable ZIP and open `DualWave.exe`. Both packages include the .NET Desktop Runtime. The installer is unsigned. If SmartScreen shows “Windows protected your PC,” verify the [installer’s SHA-256 checksum](https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/SHA256SUMS.txt), then select **More info → Run anyway** if Windows offers it. [Release notes](https://github.com/DRAN-X-DEV/DualWave/releases/tag/v0.9.0-beta.6) · [All SHA-256 checksums](https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/SHA256SUMS.txt) · [Source code](https://github.com/DRAN-X-DEV/DualWave/archive/refs/tags/v0.9.0-beta.6.zip)
+Run the installer or extract the entire portable ZIP and open `DualWave.exe`. Both packages include the .NET Desktop Runtime. [Release notes](https://github.com/DRAN-X-DEV/DualWave/releases/tag/v0.9.0-beta.6) · [SHA-256 checksums](https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/SHA256SUMS.txt) · [Source ZIP](https://github.com/DRAN-X-DEV/DualWave/archive/refs/tags/v0.9.0-beta.6.zip)
+
+If SmartScreen warns about the unsigned installer, confirm the file came from the official release and compare its SHA-256 with the [published value](https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/SHA256SUMS.txt). If it matches and your PC’s policy permits it, you can choose **More info → Run anyway** when Windows offers that option. From the download folder, run the following command.
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\DualWave-Setup-x64.exe
+```
 
 ### System requirements
 
-- Windows 11 on a 64-bit Intel or AMD PC (x64).
+- **Windows 11 x64** on a 64-bit Intel or AMD PC is the verified platform for this beta.
+- Windows 10 22H2 x64 is a legacy target with deployment unverified. See [Windows lifecycle information](https://learn.microsoft.com/en-us/lifecycle/faq/windows) and [Microsoft’s .NET support matrix](https://learn.microsoft.com/en-us/dotnet/core/install/windows).
+- Windows 11 ARM64 (including Snapdragon PCs) is experimental and untested on physical hardware. This beta has no native ARM64 package.
 - Two compatible playback devices recognized by Windows. Use the **Stereo** profile (A2DP) for Bluetooth playback.
 - A microphone is optional for playback and required for acoustic calibration with a compatible virtual audio cable.
 
@@ -56,6 +64,16 @@ DualWave selects a routing mode based on the available playback and capture devi
 - **Virtual cable (Full).** With an independently installed compatible virtual audio cable, DualWave renders and can process both outputs. A microphone can measure the acoustic timing difference during calibration. DualWave ships without audio drivers.
 
 Bluetooth adds transport latency. Direct playback uses a timing estimate, so the best delay setting can vary by device and material. Bluetooth Hands-Free playback and Dolby or DTS decoding are unsupported. Movie mode uses stereo processing to simulate surround. See the [hardware compatibility notes](docs/user-guide/COMPATIBILITY.md).
+
+## How DualWave compares
+
+DualWave focuses on playing the same Windows mix through two outputs with separate volume controls and adjustable delay. It runs offline, is MIT-licensed, and bundles no audio drivers.
+
+- [Voicemeeter](https://vb-audio.com/Voicemeeter/). Virtual mixer with audio inputs, outputs, and virtual devices for mixing and routing multiple sources.
+- [Audio Router](https://github.com/audiorouterdev/audio-router). Routes individual programs to different playback devices and can duplicate a program’s audio stream.
+- [Equalizer APO](https://sourceforge.net/projects/equalizerapo/). System-wide equalization and filtering through the Windows Audio Processing Object framework.
+
+See the [website FAQ](https://dran-x-dev.github.io/DualWave/#faq) for compatibility, echo, and installer questions.
 
 ## Privacy
 

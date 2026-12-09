@@ -1,0 +1,50 @@
+{
+  "version": "0.9.0-beta.6",
+  "status": "public-prerelease",
+  "releaseUrl": "https://github.com/DRAN-X-DEV/DualWave/releases/tag/v0.9.0-beta.6",
+  "sourceUrl": "https://github.com/DRAN-X-DEV/DualWave/archive/refs/tags/v0.9.0-beta.6.zip",
+  "assets": [
+    {
+      "name": "DualWave-Portable-x64.zip",
+      "architecture": "x64",
+      "downloadUrl": "https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/DualWave-Portable-x64.zip",
+      "sizeBytes": 83918751,
+      "sha256": "4402169c5a854bc9692cf1360842e398ad8a0c7cdcbeeb64317152392638a535"
+    },
+    {
+      "name": "DualWave-Setup-x64.exe",
+      "architecture": "x64",
+      "downloadUrl": "https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/DualWave-Setup-x64.exe",
+      "sizeBytes": 56840031,
+      "sha256": "d8bc3e8626086be10546085b09cea6dcea829153bead0597e12e5266587c04c1"
+    },
+    {
+      "name": "DualWave.cdx.json",
+      "architecture": null,
+      "downloadUrl": "https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/DualWave.cdx.json",
+      "sizeBytes": 5960,
+      "sha256": "ef2dbce3c86fb174bcf555259068b46166625e95d5c57a57020b5701dee07d08"
+    },
+    {
+      "name": "LICENSE.txt",
+      "architecture": null,
+      "downloadUrl": "https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/LICENSE.txt",
+      "sizeBytes": 1094,
+      "sha256": "bffceb439b36444581d135e78cef192e567261f3cfbf7a608ecb94bf66fd6a33"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "architecture": null,
+      "downloadUrl": "https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/SHA256SUMS.txt",
+      "sizeBytes": 437,
+      "sha256": "1836c43c74e9b0d69a080301c8bcf90e9de7354b4fbdd2512324b44390d3c631"
+    },
+    {
+      "name": "THIRD_PARTY_NOTICES.md",
+      "architecture": null,
+      "downloadUrl": "https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/THIRD_PARTY_NOTICES.md",
+      "sizeBytes": 2573,
+      "sha256": "07a0c704e232f237690a7f01a7bbf8e168c084820c5cfdbc50347fef0753c5f5"
+    }
+  ]
+}
