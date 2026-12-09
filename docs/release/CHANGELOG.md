@@ -10,6 +10,8 @@ All notable changes to DualWave are documented in this file.
 
 ## Unreleased
 
+- Added a website FAQ and comparisons, clarified platform qualification, and added a public download manifest validated against the README and website in CI.
+
 - Improved search and social metadata on the project website and added clear access to the public source preview.
 
 - Added a one-click local packaging entry point and a dedicated ignored `dist/` folder for verified candidate packages.
