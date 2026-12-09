@@ -121,7 +121,8 @@
           <figcaption>System tray · Change volume, switch presets, or pause routing.</figcaption>
         </figure>
       </div>
-      <p id="demo" class="more"><a href="site-assets/adjust-delay.gif">Watch the manual delay walkthrough (silent GIF)</a>. Open the primary speaker card, switch Sync to Manual, and move the delay slider while listening. The walkthrough uses example settings.</p>
+      <p class="more"><a href="site-assets/adjust-delay.gif">Watch the manual delay walkthrough (silent GIF)</a>. Open the primary speaker card, switch Sync to Manual, and move the delay slider while listening. The walkthrough uses example settings.</p>
+      <p id="demo" class="small more">Full demo video pending.</p>
     </section>
     <section class="shell download download-centered" id="downloads" aria-labelledby="download-title">
       <h2 id="download-title">Download DualWave</h2>
@@ -158,9 +159,9 @@
     <section class="shell details follow-up" id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">Frequently asked questions</h2>
       <div class="faq-list">
-        <details id="compatibility" open>
+        <details open>
           <summary>Does DualWave work on Windows 10 or Snapdragon PCs?</summary>
-          <p>Windows 11 x64 is the verified platform for this beta. Windows 10 22H2 x64 is a legacy target with deployment unverified. Windows 11 ARM64 (including Snapdragon PCs) is experimental and untested on physical hardware. This beta has no native ARM64 package.</p>
+          <p id="compatibility">Windows 11 x64 is the verified platform for this beta. Windows 10 22H2 x64 is a legacy target with deployment unverified. Windows 11 ARM64 (including Snapdragon PCs) is experimental and untested on physical hardware. This beta has no native ARM64 package.</p>
           <p>Microsoft ended regular Windows 10 22H2 servicing in October 2025. Extended Security Updates are available for eligible PCs. See <a href="https://learn.microsoft.com/en-us/lifecycle/faq/windows">Windows lifecycle information</a> and <a href="https://learn.microsoft.com/en-us/dotnet/core/install/windows">Microsoft’s .NET support matrix</a>.</p>
         </details>
         <details>
@@ -175,9 +176,9 @@
           <summary>Does DualWave send data anywhere?</summary>
           <p>DualWave processes audio locally and works offline. It has no accounts, telemetry, audio uploads, or automatic updater. Optional microphone calibration analyzes samples in memory and stores calibration results locally.</p>
         </details>
-        <details id="verify-installer" open>
+        <details open>
           <summary>Why is the installer unsigned?</summary>
-          <p>This beta has no code-signing signature. To compare the installer with the published checksum, run this PowerShell command from the folder containing it.</p>
+          <p id="verify-installer">This beta has no code-signing signature. To compare the installer with the published checksum, run this PowerShell command from the folder containing it.</p>
           <pre><code>Get-FileHash -Algorithm SHA256 .\DualWave-Setup-x64.exe</code></pre>
           <p>If SmartScreen warns about the unsigned installer, confirm the file came from the official release and compare its SHA-256 with the <a href="https://github.com/DRAN-X-DEV/DualWave/releases/download/v0.9.0-beta.6/SHA256SUMS.txt">published value</a>. If it matches and your PC’s policy permits it, you can choose <strong>More info → Run anyway</strong> when Windows offers that option.</p>
         </details>
