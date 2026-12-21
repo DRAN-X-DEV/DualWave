@@ -111,6 +111,78 @@ public class EngineIntegrationTests
         act.Should().Throw<InvalidOperationException>().WithMessage("Calibration requires active physical renderers for both outputs.");
     }
 
+    [Fact]
+    public async Task Invalidated_capture_stops_reading_the_closed_stream()
+    {
+        var capture = new InvalidatedCapture();
+        using var engine = new WindowsAudioEngine(Cable, [Laptop, Bluetooth],
+            rendererFactory: new FakeFactory(), smokeTestSeconds: 0, openRetries: 1, retryWaitMs: 0,
+            capture: capture, enableNotifications: false);
+        engine.Start();
+
+        await WaitUntil(() => engine.CaptureInvalidated, 2000);
+        capture.Reads.Should().Be(1);
+    }
+
+    [Fact]
+    public async Task Disposal_waits_to_release_capture_resources_until_a_stalled_read_returns()
+    {
+        var capture = new StalledCapture();
+        using var engine = new WindowsAudioEngine(Cable, [Laptop, Bluetooth],
+            rendererFactory: new FakeFactory(), smokeTestSeconds: 0, openRetries: 1, retryWaitMs: 0,
+            capture: capture, enableNotifications: false);
+        engine.Start();
+
+        try
+        {
+            capture.Entered.Wait(TimeSpan.FromSeconds(2)).Should().BeTrue();
+            await Task.Run(engine.Dispose).WaitAsync(TimeSpan.FromSeconds(5));
+            capture.Released.Should().BeFalse();
+        }
+        finally
+        {
+            capture.Unblock.Set();
+        }
+
+        await WaitUntil(() => capture.Released, 2000);
+        capture.Entered.Dispose();
+        capture.Unblock.Dispose();
+    }
+
+    private sealed class StalledCapture : IAudioCaptureSource
+    {
+        public AudioFormat Format { get; } = new(48_000, 2);
+        public ManualResetEventSlim Entered { get; } = new();
+        public ManualResetEventSlim Unblock { get; } = new();
+        private int _released;
+        public bool Released => Volatile.Read(ref _released) != 0;
+
+        public bool TryRead(Span<float> interleavedStereo, out int frames, out bool silent)
+        {
+            Entered.Set();
+            Unblock.Wait();
+            frames = 0;
+            silent = true;
+            return false;
+        }
+
+        public void Dispose() => Volatile.Write(ref _released, 1);
+    }
+
+    private sealed class InvalidatedCapture : IAudioCaptureSource
+    {
+        public AudioFormat Format { get; } = new(48_000, 2);
+        public int Reads { get; private set; }
+
+        public bool TryRead(Span<float> interleavedStereo, out int frames, out bool silent)
+        {
+            Reads++;
+            throw new System.Runtime.InteropServices.COMException("Capture endpoint invalidated", unchecked((int)0x88890004));
+        }
+
+        public void Dispose() { }
+    }
+
     private static async Task WaitUntil(Func<bool> condition, int timeoutMs)
     {
         var watch = Stopwatch.StartNew();

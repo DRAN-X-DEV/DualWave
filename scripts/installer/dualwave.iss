@@ -11,7 +11,7 @@
 #endif
 
 #define AppName "DualWave"
-#define AppVersion "0.9.0-beta.5"
+#define AppVersion "0.9.0-beta.6"
 #define AppPublisher "DualWave"
 #define AppExe "DualWave.exe"
 
@@ -54,12 +54,6 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 Name: "autostart"; Description: "Start DualWave with Windows"; GroupDescription: "Startup:"; Flags: unchecked
 
-[InstallDelete]
-; Remove files and shortcuts left by the prior AuraLink build during in-place upgrade.
-Type: files; Name: "{app}\AuraLink.exe"
-Type: files; Name: "{autoprograms}\AuraLink.lnk"
-Type: files; Name: "{autodesktop}\AuraLink.lnk"
-
 [Files]
 Source: "{#PublishDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
@@ -85,6 +79,10 @@ var
 begin
   if CurStep = ssPostInstall then
   begin
+    { Preserve legacy files until the new payload has been installed. }
+    DeleteFile(ExpandConstant('{app}\AuraLink.exe'));
+    DeleteFile(ExpandConstant('{autoprograms}\AuraLink.lnk'));
+    DeleteFile(ExpandConstant('{autodesktop}\AuraLink.lnk'));
     if RegQueryStringValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'AuraLink', RunValue) then
     begin
       if (CompareText(RunValue, '"' + ExpandConstant('{app}\AuraLink.exe') + '" --tray') = 0) or

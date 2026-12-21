@@ -98,14 +98,20 @@ if ($iscc) {
     $outputDefine = "/DArtifactOutputDir=$($output.Replace('\', '/'))"
     & $iscc $publishDefine $outputDefine $iss
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-    if (Test-Path $setup) { Write-Host ("Installer: {0}" -f $setup) }
+    if (!(Test-Path -LiteralPath $setup -PathType Leaf)) { throw 'Installer compilation did not produce the expected executable.' }
+    Write-Host "Installer: $setup"
 }
 else {
     Write-Warning "Inno Setup 6 was not found. The portable zip and scripts\installer\dualwave.iss were produced."
     Write-Warning "Install Inno Setup 6 from https://jrsoftware.org/isinfo.php, then run this script again to build the DualWave installer."
 }
 
-$checksums = foreach ($file in @($zip, $setup) | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf }) {
+$supportFiles = foreach ($name in 'DualWave.cdx.json', 'LICENSE.txt', 'THIRD_PARTY_NOTICES.md') {
+    $destination = Join-Path $output $name
+    Copy-Item -LiteralPath (Join-Path $publish $name) -Destination $destination
+    $destination
+}
+$checksums = foreach ($file in @($zip, $setup) + $supportFiles | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf }) {
     "{0}  {1}" -f (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant(), (Split-Path $file -Leaf)
 }
 $checksums | Set-Content -LiteralPath (Join-Path $output 'SHA256SUMS.txt') -Encoding ascii

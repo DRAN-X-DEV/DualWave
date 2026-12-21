@@ -1,8 +1,8 @@
 # Getting started
 
-The current public release is source only. Check [publication status](../release/PUBLICATION_STATUS.md) for the Windows installer status.
+The current public prerelease is [DualWave 0.9.0-beta.6](https://github.com/DRAN-X-DEV/DualWave/releases/tag/v0.9.0-beta.6) for Windows 11 x64. Check [publication status](../release/PUBLICATION_STATUS.md) for verified downloads and limitations.
 
-With an approved local Windows x64 package, run the installer or extract the entire portable ZIP and open `DualWave.exe`. The packaged app includes the .NET Desktop Runtime.
+Download the Windows x64 package from that release and run the installer or extract the entire portable ZIP and open `DualWave.exe`. The packaged app includes the .NET Desktop Runtime. Keep the extracted files together so the executable can find the runtime and assets. Setup installs for the current user. The unsigned candidate may trigger a Windows reputation warning.
 
 1. Connect both outputs in Windows. Pair Bluetooth speakers before opening DualWave.
 2. In DualWave Settings, select both outputs. For a laptop and Bluetooth speaker, start with the laptop as primary and Bluetooth as secondary.

@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using DualWave.Core.Abstractions;
 using DualWave.Core.Buffers;
 using DualWave.Core.Engine;
@@ -42,6 +43,7 @@ public sealed class WindowsAudioEngine : IDisposable
     private bool _started;
     private int _disposed;
     private long _captureGaps;
+    private int _captureInvalidated;
 
     public WindowsAudioEngine(
         AudioEndpoint cable,
@@ -111,6 +113,7 @@ public sealed class WindowsAudioEngine : IDisposable
         _controlThread = new Thread(ControlLoop) { IsBackground = true, Name = "DualWave output control", Priority = ThreadPriority.AboveNormal };
     }
 
+    public bool CaptureInvalidated => Volatile.Read(ref _captureInvalidated) != 0;
     public long CaptureGaps => Interlocked.Read(ref _captureGaps);
     public long CaptureDiscontinuities => (_capture as WasapiLoopbackSource)?.Discontinuities ?? 0;
     public IReadOnlyList<int> Strategies => [.. _paths.Select(path => path is null ? 0 : (int)path.Strategy)];
@@ -221,6 +224,7 @@ public sealed class WindowsAudioEngine : IDisposable
             var now = DateTimeOffset.UtcNow;
             for (var i = 0; i < 2; i++)
             {
+                if (_stop.IsCancellationRequested) return;
                 var path = Volatile.Read(ref _paths[i]);
                 if (path is not null && path.IsDead)
                 {
@@ -249,6 +253,11 @@ public sealed class WindowsAudioEngine : IDisposable
                 throw new RenderOpenException("open", "No endpoint is selected for this slot.");
             var result = _chain.Open(_outputs[index], _cachedStrategies[index], _latencyMs, _smokeTestSeconds);
             renderer = result.Renderer;
+            if (_stop.IsCancellationRequested)
+            {
+                renderer.Dispose();
+                return false;
+            }
             var path = new Path(_outputs[index], renderer, result.Strategy, _capture.Format.SampleRate, _blockFrames, index, _audioLog);
             renderer = null;
             if (_started) path.Start();
@@ -341,6 +350,12 @@ public sealed class WindowsAudioEngine : IDisposable
                 _router.Process(input);
                 for (var i = 0; i < 2; i++) Volatile.Read(ref _paths[i])?.Queue(_router.Outputs[i].AsSpan(0, frames * 2));
             }
+            catch (COMException ex) when (ex.HResult == unchecked((int)RenderErrors.DeviceInvalidated))
+            {
+                _audioLog.TryWrite(new AudioLogEntry(Environment.TickCount64, 1, -1, 0));
+                Volatile.Write(ref _captureInvalidated, 1);
+                return;
+            }
             catch
             {
                 _audioLog.TryWrite(new AudioLogEntry(Environment.TickCount64, 1, -1, 0));
@@ -362,10 +377,13 @@ public sealed class WindowsAudioEngine : IDisposable
         if (Interlocked.Exchange(ref _disposed, 1) != 0) return;
         _stop.Cancel();
         if (_started)
-        {
-            _captureThread.Join(TimeSpan.FromSeconds(2));
-            _controlThread.Join(TimeSpan.FromSeconds(2));
-        }
+            AudioWorkerShutdown.AfterExit(DisposeResources, _captureThread, _controlThread);
+        else
+            DisposeResources();
+    }
+
+    private void DisposeResources()
+    {
         if (_notifications is not null)
         {
             _notifications.DeviceStateChanged -= OnDeviceStateChanged;
@@ -541,9 +559,11 @@ public sealed class WindowsAudioEngine : IDisposable
         public void Dispose()
         {
             _stop.Cancel();
-            if (_thread.IsAlive) _thread.Join(TimeSpan.FromSeconds(2));
-            _endpoint.Dispose();
-            _stop.Dispose();
+            AudioWorkerShutdown.AfterExit(() =>
+            {
+                _endpoint.Dispose();
+                _stop.Dispose();
+            }, _thread);
         }
     }
 }

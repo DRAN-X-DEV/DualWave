@@ -188,24 +188,25 @@ public sealed class RealAudioHost : AudioHostBase
         });
     }
 
-    private async Task RestartCoreAsync(int? latencyRequest = null)
+    private async Task RestartCoreAsync(int? latencyRequest = null, WindowsAudioEngine? invalidatedEngine = null)
     {
         try { await _gate.WaitAsync().ConfigureAwait(false); }
         catch (ObjectDisposedException) { return; }
         try
         {
             if (!_initialized || IsPaused || Volatile.Read(ref _disposed) != 0 ||
+                (invalidatedEngine is not null && !ReferenceEquals(invalidatedEngine, _engine)) ||
                 (latencyRequest is int request && request != Volatile.Read(ref _latencyRequest))) return;
             TeardownEngine();
-            await BuildAsync(first: false, profileChange: latencyRequest.HasValue).ConfigureAwait(false);
+            await BuildAsync(first: false, preserveMatchingDefault: latencyRequest.HasValue || invalidatedEngine is not null).ConfigureAwait(false);
         }
         finally { _gate.Release(); }
     }
 
-    private async Task BuildAsync(bool first, bool profileChange = false)
+    private async Task BuildAsync(bool first, bool preserveMatchingDefault = false)
     {
         _error = null;
-        if (!profileChange && !RestoreOwnedDefault()) { RaiseChanged(); return; }
+        if (!preserveMatchingDefault && !RestoreOwnedDefault()) { RaiseChanged(); return; }
         try
         {
             IReadOnlyDictionary<string, DeviceFacts> discoveredFacts = new Dictionary<string, DeviceFacts>(StringComparer.OrdinalIgnoreCase);
@@ -255,7 +256,7 @@ public sealed class RealAudioHost : AudioHostBase
             var cached = new[] { CurrentSettings.Outputs[0].Strategy, CurrentSettings.Outputs[1].Strategy };
             var captureEndpoint = useLite ? bluetooth : _cable!.Value;
             var defaultTarget = useLite ? bluetooth : (CurrentSettings.KeepCableAsDefault ? captureEndpoint : (AudioEndpoint?)null);
-            var preserveDefault = profileChange && _ownsDefault && defaultTarget is { } sameTarget &&
+            var preserveDefault = preserveMatchingDefault && _ownsDefault && defaultTarget is { } sameTarget &&
                 string.Equals(_ownedDefaultId, sameTarget.Id, StringComparison.OrdinalIgnoreCase);
             if (!preserveDefault && !RestoreOwnedDefault()) { RaiseChanged(); return; }
             var renderBluetooth = useLite
@@ -380,7 +381,9 @@ public sealed class RealAudioHost : AudioHostBase
                 }
                 _knownBluetoothIds = known;
 
-                if (changed && (_engine is null || string.IsNullOrWhiteSpace(selectedId)
+                if (_engine is { CaptureInvalidated: true } invalidatedEngine)
+                    _ = RestartCoreAsync(invalidatedEngine: invalidatedEngine);
+                else if (changed && (_engine is null || string.IsNullOrWhiteSpace(selectedId)
                     || (_liteMode && wasActive != (selected is not null))))
                     _ = RestartAsync();
                 if (changed) RaiseChanged();
