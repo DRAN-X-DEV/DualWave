@@ -40,7 +40,7 @@ try {
         Move-Item -LiteralPath (Join-Path $stage $name) -Destination $ready
     }
     foreach ($name in 'DualWave.cdx.json', 'THIRD_PARTY_NOTICES.md', 'LICENSE.txt') {
-        Copy-Item -LiteralPath (Join-Path $stage "publish/$name") -Destination $ready
+        Copy-Item -LiteralPath (Join-Path $stage $name) -Destination $ready
     }
 
     if (Test-Path -LiteralPath $dist) {

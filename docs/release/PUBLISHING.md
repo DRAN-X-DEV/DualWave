@@ -20,7 +20,7 @@ engineering history is private and must not be merged or pushed into this reposi
 6. Commit source changes, push the reviewed branch and tag the tested commit.
    Never force-push or include private historical commits.
 7. Create a GitHub Release for the tag. Upload the approved installer, portable ZIP,
-   SHA256SUMS.txt and SBOM. Mark beta releases as prereleases, never as stable latest.
+   SHA256SUMS.txt, DualWave.cdx.json, LICENSE.txt and THIRD_PARTY_NOTICES.md. Mark beta releases as prereleases, never as stable latest.
 8. Download every asset without authentication and compare SHA-256 checksums.
    After approving and verifying the public assets, refresh the public release metadata
    with `node scripts/site/check-release.mjs --refresh vVERSION` (Node.js 22 or later).

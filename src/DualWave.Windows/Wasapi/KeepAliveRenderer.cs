@@ -20,5 +20,13 @@ public sealed class KeepAliveRenderer : IDisposable
             catch (Exception) { Thread.Sleep(100); }
         }
     }
-    public void Dispose() { _stop.Cancel(); _thread.Join(TimeSpan.FromSeconds(2)); _endpoint.Dispose(); _stop.Dispose(); }
+    public void Dispose()
+    {
+        _stop.Cancel();
+        AudioWorkerShutdown.AfterExit(() =>
+        {
+            _endpoint.Dispose();
+            _stop.Dispose();
+        }, _thread);
+    }
 }
